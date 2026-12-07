@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Body-Nature · 人体器官知识库</title>
+<style>
+ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f8f7;color:#222}
+ header{padding:16px 20px;background:#2f6f5e;color:#fff}
+ header h1{margin:0;font-size:20px} header p{margin:4px 0 0;opacity:.85;font-size:14px}
+ main{display:flex;flex-wrap:wrap;gap:24px;max-width:960px;margin:0 auto;padding:20px}
+ .stage{flex:1 1 320px;text-align:center}
+ .tabs button{border:1px solid #2f6f5e;background:#fff;color:#2f6f5e;padding:6px 14px;margin:0 2px 10px;border-radius:16px;cursor:pointer}
+ .tabs button.on{background:#2f6f5e;color:#fff}
+ svg{max-width:300px;width:100%;height:auto}
+ .body{fill:#fbe9dc;stroke:#b98;stroke-width:2}
+ a .r{fill:#e07a5f;fill-opacity:.45;stroke:#c0503a;stroke-width:1.5;cursor:pointer;transition:.15s}
+ a:hover .r{fill-opacity:.85}
+ .internal a .r{fill:#6a8caf;stroke:#3b5f85}
+ .planned{fill:#bbb;fill-opacity:.25;stroke:#999;stroke-dasharray:4 3}
+ .hidden{display:none}
+ .list{flex:1 1 280px}
+ .list h2{font-size:16px;margin-top:0}
+ .list li{margin:6px 0}
+ .tag{font-size:12px;color:#888}
+ footer{text-align:center;color:#888;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>Body-Nature · 人体器官知识库</h1><p>点击人体上的部位，查看如何保护与提升它。长期维护，历史见 git。</p></header>
+<main>
+ <section class="stage">
+  <div class="tabs"><button data-l="all" class="on">全部</button><button data-l="external">外部</button><button data-l="internal">内部</button></div>
+  <svg id="body" viewBox="0 0 300 640" role="img" aria-label="人体示意图">
+   <g class="body">
+    <circle cx="150" cy="55" r="35"/><rect x="138" y="88" width="24" height="22"/>
+    <path d="M100 112 Q150 100 200 112 L215 270 L85 270 Z"/>
+    <path d="M100 112 L60 260 L78 266 L110 140 Z"/><path d="M200 112 L240 260 L222 266 L190 140 Z"/>
+    <path d="M90 268 L210 268 L195 340 L105 340 Z"/>
+    <path d="M105 340 L148 340 L142 600 L112 600 Z"/><path d="M152 340 L195 340 L188 600 L158 600 Z"/>
+   </g>
+   <g id="regions"></g>
+  </svg>
+  <p class="tag">虚线灰色区域：计划中，尚未建立文章</p>
+ </section>
+ <section class="list"><h2>已建立的器官</h2><ul id="done"></ul><h2>计划中</h2><ul id="todo"></ul></section>
+</main>
+<footer>新增器官：见 README.md</footer>
+<script>
+// 新增器官：在此数组加一项。page 为空表示"计划中"。
+const REGIONS=[
+ {name:"脸部皮肤",layer:"external",page:"organs/external/upper/face-skin.md",shape:'<ellipse cx="150" cy="57" rx="26" ry="30"/>'},
+ {name:"鼻（鼻呼吸）",layer:"internal",page:"organs/internal/respiratory/nose-breathing.md",shape:'<ellipse cx="150" cy="63" rx="6" ry="9"/>'},
+ {name:"肺",layer:"internal",page:"organs/internal/respiratory/lungs.md",shape:'<ellipse cx="127" cy="170" rx="22" ry="38"/><ellipse cx="173" cy="170" rx="22" ry="38"/>'},
+ {name:"腿部肌肉",layer:"external",page:"organs/external/lower/leg-muscles.md",shape:'<path d="M105 340 L148 340 L142 600 L112 600 Z"/><path d="M152 340 L195 340 L188 600 L158 600 Z"/>'},
+ {name:"大脑",layer:"internal",page:"",shape:'<ellipse cx="150" cy="38" rx="18" ry="10"/>'},
+ {name:"心脏",layer:"internal",page:"",shape:'<ellipse cx="160" cy="205" rx="12" ry="14"/>'},
+ {name:"胃与消化道",layer:"internal",page:"",shape:'<ellipse cx="140" cy="245" rx="22" ry="14"/>'},
+ {name:"上肢肌肉",layer:"external",page:"",shape:'<path d="M100 112 L60 260 L78 266 L110 140 Z"/><path d="M200 112 L240 260 L222 266 L190 140 Z"/>'}
+];
+const g=document.getElementById('regions'),done=document.getElementById('done'),todo=document.getElementById('todo');
+const viewer=p=>'viewer.html?p='+encodeURIComponent(p);
+REGIONS.forEach(r=>{
+ const el=document.createElementNS('http://www.w3.org/2000/svg',r.page?'a':'g');
+ el.dataset.layer=r.layer; el.setAttribute('class',r.layer);
+ if(r.page){el.setAttribute('href',viewer(r.page));el.setAttribute('aria-label',r.name);}
+ el.innerHTML=r.shape.replace(/<(ellipse|path)/g,'<$1 class="'+(r.page?'r':'planned')+'"')+'<title>'+r.name+(r.page?'':'（计划中）')+'</title>';
+ g.appendChild(el);
+ const li=document.createElement('li');
+ li.innerHTML=r.page?'<a href="'+viewer(r.page)+'">'+r.name+'</a> <span class="tag">'+(r.layer==='internal'?'内部':'外部')+'</span>':r.name;
+ (r.page?done:todo).appendChild(li);
+});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ g.childNodes.forEach(e=>e.classList.toggle('hidden',b.dataset.l!=='all'&&e.dataset.layer!==b.dataset.l));
+});
+</script>
+</body>
+</html>
