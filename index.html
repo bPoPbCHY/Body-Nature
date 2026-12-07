@@ -52,6 +52,17 @@
  .hint{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 0}
  .m3d .only2d{display:none!important}
  .m2d .only3d{display:none!important}
+ .tabs{display:flex;gap:6px;margin-bottom:10px}
+ .tabs button{flex:1;padding:8px 10px;border:1px solid var(--line);background:#f7f9f8;border-radius:10px;font-size:14px;cursor:pointer;color:var(--ink)}
+ .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+ .tabs button[data-t="habits"].on{background:#b4232a;border-color:#b4232a}
+ #habits{display:none} aside.th #habits{display:block} aside.th #organsPane{display:none}
+ #habits p.intro{font-size:13px;color:var(--muted);margin:2px 0 10px}
+ #habits ul{grid-template-columns:1fr}
+ #habits a{align-items:flex-start}
+ #habits a svg{color:#b4232a;background:#fbeeee;border-radius:8px;padding:3px;width:30px;height:30px}
+ #habits .orgs{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.5}
+ #habits .n{margin-left:auto;font-size:11px;color:#b4232a;background:#fbeeee;border-radius:20px;padding:1px 8px;white-space:nowrap;font-style:normal}
  footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 30px;line-height:1.8}
  footer a{color:var(--muted)}
 </style>
@@ -82,9 +93,16 @@
   <div id="tip"></div>
   <div class="legend" id="legend"></div>
  </section>
- <aside>
-  <input id="q" placeholder="搜索器官，例如：膝、肝、牙…" autocomplete="off">
-  <div id="list"></div>
+ <aside id="aside">
+  <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="habits">伤害身体的习惯</button></div>
+  <div id="organsPane">
+   <input id="q" placeholder="搜索器官，例如：膝、肝、牙…" autocomplete="off">
+   <div id="list"></div>
+  </div>
+  <div id="habits">
+   <p class="intro">吸烟、喝酒、熬夜……每一项都单独成文：伤害哪些器官、证据、怎么戒掉或减少。鼠标移到一项上，人体图会标出受影响的部位。</p>
+   <ul id="hlist"></ul>
+  </div>
  </aside>
 </div>
 <footer>
@@ -93,6 +111,7 @@
 </footer>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
 <script src="organs.js"></script>
+<script src="habits.js"></script>
 <script src="assets/body/muscles.js"></script>
 <script src="assets/icons/icons.js"></script>
 <script src="assets/body/body.js"></script>
@@ -141,7 +160,7 @@ function list(q) {
     }).join('') + '</ul>';
   });
   document.getElementById('list').innerHTML = html || '<p style="color:#888">没有找到</p>';
-  document.querySelectorAll('aside a').forEach(function (a) {
+  document.querySelectorAll('#list a').forEach(function (a) {
     var o = byId[a.dataset.id];
     a.onmouseenter = function () {
       var hasHere = nodes[o.id];
@@ -154,7 +173,7 @@ function list(q) {
 }
 document.getElementById('q').oninput = function (e) { list(e.target.value.trim().toLowerCase()); };
 document.getElementById('legend').innerHTML = Object.keys(SYSTEMS).map(function (k) { return '<span><i style="background:' + SYSTEMS[k].color + '"></i>' + SYSTEMS[k].name + '</span>'; }).join('');
-document.getElementById('count').textContent = '已收录 ' + ORGANS.length + ' 个器官与部位 · 点击人体或右侧列表查看如何保护与提升';
+document.getElementById('count').textContent = '已收录 ' + ORGANS.length + ' 个器官与部位、' + HABITS.length + ' 个伤害身体的习惯 · 点击人体或右侧列表查看如何保护与提升';
 render(); list('');
 
 // ---- 3D / 2D 切换 ----
@@ -214,6 +233,45 @@ document.getElementById('list').addEventListener('mouseover', function (e) {
 document.getElementById('list').addEventListener('mouseout', function (e) {
   var a = e.target.closest('a[data-id]'); if (a && window.V3 && window.V3.highlight) window.V3.highlight(a.dataset.id, false);
 });
+// ---- 伤害身体的习惯 ----
+var asideEl = document.getElementById('aside');
+function setTab(t) {
+  asideEl.classList.toggle('th', t === 'habits');
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
+  if (history.replaceState) history.replaceState(null, '', t === 'habits' ? '#habits' : location.pathname + location.search);
+}
+document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { setTab(b.dataset.t); }; });
+document.getElementById('hlist').innerHTML = HABITS.map(function (h) {
+  return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '" data-h="' + h.id + '"><svg viewBox="0 0 48 48">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small><span class="orgs">' +
+    h.organs.map(function (id) { return byId[id] ? byId[id].name : id; }).join(' · ') + '</span></span><em class="n">' + h.organs.length + ' 个部位</em></a></li>';
+}).join('');
+var habitOn = null;
+function habitHot(h, on) {
+  var is3d = stageEl.classList.contains('m3d') && window.V3 && window.V3.highlight;
+  if (on && is3d) {
+    var internal = h.organs.some(function (id) { return byId[id] && byId[id].layer === 'internal'; });
+    var b = document.querySelector('#layers3d button[data-k="organs"]');
+    if (internal && !b.classList.contains('on')) b.click();
+  }
+  if (on && !is3d) {
+    var front = h.organs.filter(function (id) { return byId[id] && byId[id].view === 'front'; }).length;
+    var v = front * 2 >= h.organs.length ? 'front' : 'back';
+    if (state.view !== v) document.querySelector('#view button[data-v="' + v + '"]').click();
+    if (state.layer !== 'all') document.querySelector('#layer button[data-l="all"]').click();
+  }
+  h.organs.forEach(function (id) {
+    if (is3d && (!window.V3.has || window.V3.has(id))) window.V3.highlight(id, on);
+    (nodes[id] || []).forEach(function (n) { n.classList.toggle('hot', on); });
+  });
+}
+document.getElementById('hlist').addEventListener('mouseover', function (e) {
+  var a = e.target.closest('a[data-h]'); if (!a) return;
+  var h = HABITS.find(function (x) { return x.id === a.dataset.h; });
+  if (habitOn === h) return; if (habitOn) habitHot(habitOn, false);
+  habitOn = h; habitHot(h, true);
+});
+document.getElementById('hlist').addEventListener('mouseleave', function () { if (habitOn) habitHot(habitOn, false); habitOn = null; });
+if (location.hash === '#habits') setTab('habits');
 setMode('3d');
 </script>
 </body>

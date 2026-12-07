@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+ #card{width:1200px;height:630px;display:flex;background:#fff;overflow:hidden}
+ .pic{width:470px;height:630px;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f3e9e9 75%)}
+ .pic svg{width:470px;height:630px;display:block}
+ .bn-muscle{mix-blend-mode:multiply;opacity:.75}
+ .bn-spot{fill-opacity:.45}
+ .info{flex:1;padding:56px 56px;display:flex;flex-direction:column;justify-content:center;position:relative}
+ .badge{width:112px;height:112px;border-radius:30px;display:flex;align-items:center;justify-content:center;margin-bottom:26px;background:#b4232a1a}
+ .badge svg{width:78px;height:78px;color:#b4232a}
+ .kicker{font-size:20px;color:#b4232a;letter-spacing:4px;margin-bottom:6px}
+ h1{font-size:60px;margin:0 0 4px;color:#1f2a2e;letter-spacing:2px}
+ .en{font-size:24px;color:#6b7a80;margin-bottom:22px}
+ .chips span{display:inline-block;font-size:17px;padding:5px 13px;border-radius:999px;margin:0 8px 8px 0;background:#f6eeee;color:#5a3a3c}
+ .brand{position:absolute;right:40px;bottom:28px;font-size:16px;color:#9aa7ab}
+ .bar{position:absolute;left:0;top:0;bottom:0;width:8px;background:#b4232a}
+</style></head><body>
+<div id="card"><div class="pic"><svg id="s" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="info"><div class="bar"></div><div class="badge" id="badge"></div><div class="kicker">伤害身体的习惯</div><h1 id="t"></h1><div class="en" id="en"></div><div class="chips" id="chips"></div><div class="brand">Body-Nature · 人体器官知识库</div></div></div>
+<script src="../organs.js"></script><script src="../habits.js"></script><script src="../assets/body/muscles.js"></script><script src="../assets/icons/icons.js"></script><script src="../assets/body/body.js"></script>
+<script>
+var id=new URLSearchParams(location.search).get('id');
+var h=HABITS.filter(function(x){return x.id===id})[0];
+var byId={};ORGANS.forEach(function(o){byId[o.id]=o});
+var s=document.getElementById('s');
+var r=BodyMap.draw(s,{view:'front',base:'../',only:h.organs});
+r.image.setAttribute('opacity','.6');
+s.setAttribute('viewBox','80 20 1205 2020');
+document.getElementById('badge').innerHTML='<svg viewBox="0 0 48 48">'+(ICONS[h.icon]||'')+'</svg>';
+document.getElementById('t').textContent=h.name;document.getElementById('en').textContent=h.en;
+document.getElementById('chips').innerHTML='<span style="background:#b4232a;color:#fff">影响 '+h.organs.length+' 个部位</span>'+h.organs.map(function(i){return '<span>'+byId[i].name+'</span>'}).join('');
+document.title='ready';
+</script></body></html>

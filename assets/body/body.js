@@ -37,7 +37,7 @@
     var nodes = {};
 
     window.ORGANS.forEach(function (o) {
-      if (opts.only && o.id !== opts.only) return;
+      if (opts.only && [].concat(opts.only).indexOf(o.id) < 0) return;
       var c = color(o);
       var g = el("g", { "class": "bn-organ bn-" + o.layer, "data-id": o.id }, null);
       var any = false;

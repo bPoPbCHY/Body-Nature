@@ -28,28 +28,44 @@
 <article id="c">加载中…</article>
 <div class="pager"><span id="prev"></span><span id="next"></span></div>
 <script src="organs.js"></script>
+<script src="habits.js"></script>
 <script src="assets/vendor/marked.umd.js"></script>
 <script>
 var p = new URLSearchParams(location.search).get('p') || '';
 var c = document.getElementById('c');
-var root = location.href.replace(/[^\/]*$/, '');
+var root = location.href.split(/[?#]/)[0].replace(/[^\/]*$/, '');
 function abs(u) { return new URL(u, root).href; }
 document.getElementById('home').href = abs('index.html');
 document.getElementById('gh').href = 'https://github.com/bPoPbCHY/Body-Nature/commits/main/' + p;
-var i = ORGANS.findIndex(function (o) { return o.path === p; });
+var list = ORGANS, i = ORGANS.findIndex(function (o) { return o.path === p; });
+if (i < 0) { list = window.HABITS || []; i = list.findIndex(function (o) { return o.path === p; }); }
 function link(o, t) { return o ? '<a href="' + abs('viewer.html?p=' + encodeURIComponent(o.path)) + '">' + t.replace('%', o.name) + '</a>' : ''; }
 if (i >= 0) {
-  var o = ORGANS[i];
-  document.getElementById('crumb').textContent = '/ ' + o.region + ' / ' + o.name;
-  document.documentElement.style.setProperty('--c', SYSTEMS[o.sys].color);
-  document.getElementById('prev').innerHTML = link(ORGANS[i - 1], '← %');
-  document.getElementById('next').innerHTML = link(ORGANS[i + 1], '% →');
+  var o = list[i];
+  if (list === ORGANS) {
+    document.getElementById('crumb').textContent = '/ ' + o.region + ' / ' + o.name;
+    document.documentElement.style.setProperty('--c', SYSTEMS[o.sys].color);
+  } else {
+    document.getElementById('crumb').textContent = '/ 伤害身体的习惯 / ' + o.name;
+    document.documentElement.style.setProperty('--c', '#b4232a');
+  }
+  document.getElementById('prev').innerHTML = link(list[i - 1], '← %');
+  document.getElementById('next').innerHTML = link(list[i + 1], '% →');
 }
-if (!/^organs\/[\w\-\/]+\.md$/.test(p) || p.indexOf('..') >= 0) { c.textContent = '无效的页面路径'; }
+// 文章里指向其他 md 的链接，改成在 viewer 里打开
+function fixLinks() {
+  c.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (/^[a-z]+:|^#/.test(h) || !/\.md(#.*)?$/.test(h)) return;
+    var u = new URL(h, abs(p)), rel = u.href.indexOf(root) === 0 ? u.href.slice(root.length).replace(/#.*$/, '') : '';
+    if (rel) a.href = abs('viewer.html?p=' + encodeURIComponent(decodeURIComponent(rel)));
+  });
+}
+if (!/^(organs|habits)\/[\w\-\/]+\.md$/.test(p) || p.indexOf('..') >= 0) { c.textContent = '无效的页面路径'; }
 else {
   var base = document.createElement('base'); base.href = abs(p.replace(/[^\/]+$/, '')); document.head.appendChild(base);
   fetch(abs(p)).then(function (r) { if (!r.ok) throw 0; return r.text(); })
-    .then(function (t) { c.innerHTML = marked.parse(t); document.title = ((c.querySelector('h1') || {}).textContent || '') + ' · Body-Nature'; })
+    .then(function (t) { c.innerHTML = marked.parse(t); fixLinks(); document.title = ((c.querySelector('h1') || {}).textContent || '') + ' · Body-Nature'; })
     .catch(function () { c.textContent = '读取失败：' + p + '（本地请用 python3 -m http.server 打开）'; });
 }
 </script>

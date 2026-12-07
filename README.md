@@ -2,7 +2,7 @@
 
 长期维护的个人身体管理知识库：**从头发、头皮到足部，每个器官或部位一个 Markdown 文件**，包含位置配图、如何保护、如何提升、何时就医和参考资料。用 git 记录每一次迭代。
 
-目前收录 45 个部位，按 **外部 / 内部** 和 **上半身 / 下半身** 分类。
+目前收录 45 个部位，按 **外部 / 内部** 和 **上半身 / 下半身** 分类；另有单独一栏 **伤害身体的习惯**（11 篇：吸烟、电子烟、饮酒、久坐、熬夜、高糖、高盐、日晒、看屏幕、噪音、长期压力），每篇写清伤害哪些器官、证据、怎么戒除或减少。
 
 ## 打开首页
 - 本地：在仓库根目录运行 `python3 -m http.server`，浏览器打开 http://localhost:8000
@@ -26,6 +26,9 @@ organs/
   external/lower/                外部·下半身：臀、髋、大腿、膝、小腿、脚踝、足
   internal/<系统>/               内部：nervous 神经、oral 口腔、respiratory 呼吸、circulatory 循环、reproductive 生殖、
                                  digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
+habits.js                        伤害身体的习惯清单（名称、图标、影响的器官 id）
+habits/<id>.md                   每个习惯一篇
+assets/habits/<id>.jpg           习惯影响部位示意图（tools/make_habit_cards.js 生成）
 assets/body/                     2D 人体插图、肌肉区域数据、绘图脚本；body3d.js 为 3D 人体
 assets/models/                   3D 人体模型（男、女，glb）
 assets/vendor/three/             three.js
@@ -44,6 +47,11 @@ index.html / viewer.html         首页与文章阅读页（纯静态，无需�
 3. 主图：在 Unsplash 挑一张图，把原图地址、照片页面、作者写进 `assets/photos/photos.js`，打开 `tools/fetch-photos.html` 一键下载后裁成 1500×1000 放进 `assets/photos/`。
 4. 位置图：`python3 -m http.server 8123` 后运行 `node tools/make_cards.js <id>`（需要 `npm i playwright`）。
 5. 提交，例如 `docs: 新增 脾脏`。
+
+## 新增一个习惯
+1. 在 `habits.js` 加一项：`id`、中英文名、md 路径、图标、`organs`（受影响器官的 id 列表）。
+2. 在 `habits/` 写 md，器官用相对链接，例如 `[肺](../organs/internal/respiratory/lungs.md)`，阅读页会自动变成站内跳转。
+3. `python3 -m http.server 8123` 后运行 `node tools/make_habit_cards.js <id>` 生成示意图。
 
 ## 内容原则
 - 健康建议必须有可靠来源（WHO、各国卫生机构、专业学会指南、同行评审研究），不确定的写“证据有限”，不编造。
