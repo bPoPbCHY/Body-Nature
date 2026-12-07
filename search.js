@@ -1,8 +1,8 @@
 // 模糊搜索：俗称、同义词、拼音、常见症状 → 器官 / 习惯。首页和阅读页目录共用。
 // 想让某个词能搜到某篇文章，就把词加到对应 id 后面（空格分隔）。
 window.ALIASES = {
-  "hair": "toufa 头毛 脱发 掉发 秃头 白发 发质 发际线",
-  "scalp": "toupi 头屑 头皮屑 头痒 脂溢 油头",
+  "hair": "toufa 洗头 洗发 烫发 染发 护发 头毛 脱发 掉发 秃头 白发 发质 发际线",
+  "scalp": "toupi 洗头 洗发水 头屑 头皮屑 头痒 脂溢 油头",
   "face-skin": "lianbu pifu 脸 面部 皮肤 痘痘 青春痘 粉刺 痤疮 皱纹 护肤 毛孔 斑 色斑 黑眼圈 skin",
   "eyes": "yanjing 眼 眼珠 视力 近视 远视 老花 干眼 眼睛干 散光 白内障 青光眼 eye",
   "ears": "erduo 耳 听力 耳鸣 耳聋 耳屎 中耳炎 ear",
@@ -56,6 +56,13 @@ window.ALIASES = {
   "sun": "rishai shaishang 晒 太阳 日晒 晒伤 晒黑 紫外线 防晒",
   "screens": "pingmu shouji 屏幕 手机 电脑 刷手机 看手机 低头族 蓝光",
   "noise": "zaoyin erji 噪音 耳机 大声 音量 吵",
+  "greasy": "zhongyou youni 油 油腻 重油 油炸 炸鸡 薯条 烧烤 肥肉 反式脂肪 油烟 外卖 地沟油 fried",
+  "hair-dye": "tangran tangfa ranfa piaofa 烫发 染发 漂发 烫头 染头 漂色 拉直 离子烫 头发毛躁 发质 洗头",
+  "early-sleep": "zaoshui zaoqi 早睡 早起 作息 规律 睡眠 睡觉 生物钟 sleep",
+  "breakfast": "zaocan jidan lanmei 早餐 早饭 鸡蛋 蛋 蓝莓 莓 牛奶 燕麦 蛋白质",
+  "nuts": "jianguo 坚果 核桃 杏仁 腰果 开心果 花生 零食",
+  "exercise": "yundong 运动 锻炼 健身 跑步 快走 走路 步数 力量训练 撸铁 游泳 骑车 workout",
+  "vegetables": "shucai shuiguo 蔬菜 水果 青菜 全谷物 粗粮 杂粮 膳食纤维 纤维 饮食 健康饮食",
   "stress": "yali 压力 焦虑 紧张 情绪 抑郁 内耗 累 精神压力"
 };
 // 返回是否命中：先找整词（名称、英文、俗称、拼音），再退而求其次做逐字容错匹配。
