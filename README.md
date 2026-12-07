@@ -1,38 +1,56 @@
 # Body-Nature · 人体器官知识库
 
-长期维护的个人知识库：**每个器官/部位一个 Markdown 文件**，包含示意图、如何保护、如何提升，并用 git 记录每次迭代。
+长期维护的个人身体管理知识库：**从头发、头皮到足部，每个器官或部位一个 Markdown 文件**，包含位置配图、如何保护、如何提升、何时就医和参考资料。用 git 记录每一次迭代。
 
-## 使用
-- 打开首页：本地运行 `python3 -m http.server` 后访问 `http://localhost:8000/`，或部署到 GitHub Pages（Settings → Pages → 选择分支根目录）。
-- 首页是可点击的人体 SVG，点击部位会通过 `viewer.html` 渲染对应的 md。
-- 也可以直接在 GitHub 上浏览 `organs/` 下的 md。
+目前收录 43 个部位，按 **外部 / 内部** 和 **上半身 / 下半身** 分类。
+
+## 打开首页
+- 本地：在仓库根目录运行 `python3 -m http.server`，浏览器打开 http://localhost:8000
+- 在线：GitHub 仓库 Settings → Pages → Deploy from a branch → `main` / `(root)`
+
+首页是可点击的人体解剖图：
+- **正面 / 背面** 切换
+- **全部 / 外部 / 内部器官** 图层切换（内部模式下人体变淡，显示内脏位置）
+- 肌肉区域可直接点击，其他部位用彩色圆点标出；右侧列表可搜索，悬停会在人体上高亮
 
 ## 目录结构
 ```
+organs.js                        器官清单（首页、配图共用的唯一数据源）
 organs/
-  external/{upper,lower}/        外部：上半身 / 下半身（皮肤、肌肉、骨骼等）
-  internal/<系统>/               内部：呼吸、循环、消化、神经…
-assets/organs/                   器官图片（优先自绘 SVG 或开源许可图并注明出处）
+  external/upper/                外部·上半身：头发、头皮、面部皮肤、眼、耳、唇、颈、肩、手臂、手腕、指甲、胸、核心、背
+  external/lower/                外部·下半身：臀、髋、大腿、膝、小腿、脚踝、足
+  internal/<系统>/               内部：nervous 神经、oral 口腔、respiratory 呼吸、circulatory 循环、
+                                 digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
+assets/body/                     人体插图与肌肉区域数据、绘图脚本
+assets/icons/                    器官图标
+assets/organs/<id>.png           每个器官的配图（自动生成）
+tools/make_cards.js              配图生成脚本
 template.md                      新器官模板
-index.html / viewer.html         首页与 md 渲染页（无需构建）
+index.html / viewer.html         首页与文章阅读页（纯静态，无需构建）
 ```
 
 ## 新增一个器官
-1. 复制 `template.md` 到合适目录，例如 `organs/internal/circulatory/heart.md`，填写各节。
-2. 把图片放进 `assets/organs/`，并在 md 里注明来源与许可。
-3. 在 `index.html` 的 `REGIONS` 数组里添加一项（`page` 填 md 路径；已有“计划中”的项把 `page` 补上即可）。
-4. 提交。
+1. 在 `organs.js` 的 `ORGANS` 里加一项：`id`、中英文名、md 路径、外部/内部、上/下半身、区域、系统、在人体图上的位置（`spots` 坐标或 `muscles` 肌肉分组）、图标。
+2. 复制 `template.md` 到对应目录，填写内容。
+3. 生成配图：`python3 -m http.server 8123` 后运行 `node tools/make_cards.js <id>`（需要 `npm i playwright`）。
+4. 提交，例如 `docs: 新增 脾脏`。
 
 ## 内容原则
-- 健康建议必须有来源（WHO、权威医学机构、综述等），不确定的内容写“证据有限”，不要编造。
-- 本库仅供学习，不能替代医生诊断。有症状请就医。
-- 每篇末尾维护“更新记录”。
+- 健康建议必须有可靠来源（WHO、各国卫生机构、专业学会指南、同行评审研究），不确定的写“证据有限”，不编造。
+- 写清楚何时就医，急症写明“立即就医 / 拨打 120”。
+- 本库仅供学习，不能替代医生诊断和治疗。
+- 每篇末尾维护“更新记录”；审阅确认后把状态改为“已审阅”。
+
+## 图片与许可
+- 人体插图与肌肉区域：[js-rich-body-highlighter](https://github.com/crmapache/js-rich-body-highlighter)，MIT 许可（见 `assets/body/LICENSE-js-rich-body-highlighter.txt`）
+- 器官图标：[Health Icons](https://healthicons.org)，CC0（见 `assets/icons/LICENSE-healthicons.txt`）
+- Markdown 渲染：[marked](https://github.com/markedjs/marked)，MIT
 
 ## 提交信息约定
-`类型: 简述`（中文），类型包括：
-- `docs`：新增/修改器官内容（例：`docs: 补充心脏运动建议`）
-- `feat`：首页/页面功能
+`类型: 简述`（中文）：
+- `docs`：新增或修改器官内容（例：`docs: 补充膝关节康复动作`）
+- `feat`：首页、页面功能
 - `fix`：纠错（内容或代码）
 - `chore`：结构、模板、杂项
 
-查看某个器官的迭代历史：`git log --follow -p organs/internal/respiratory/lungs.md`
+查看某个器官的迭代历史：`git log --follow -p organs/external/lower/knees.md`
