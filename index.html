@@ -5,75 +5,135 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Body-Nature · 人体器官知识库</title>
 <style>
- body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f8f7;color:#222}
- header{padding:16px 20px;background:#2f6f5e;color:#fff}
- header h1{margin:0;font-size:20px} header p{margin:4px 0 0;opacity:.85;font-size:14px}
- main{display:flex;flex-wrap:wrap;gap:24px;max-width:960px;margin:0 auto;padding:20px}
- .stage{flex:1 1 320px;text-align:center}
- .tabs button{border:1px solid #2f6f5e;background:#fff;color:#2f6f5e;padding:6px 14px;margin:0 2px 10px;border-radius:16px;cursor:pointer}
- .tabs button.on{background:#2f6f5e;color:#fff}
- svg{max-width:300px;width:100%;height:auto}
- .body{fill:#fbe9dc;stroke:#b98;stroke-width:2}
- a .r{fill:#e07a5f;fill-opacity:.45;stroke:#c0503a;stroke-width:1.5;cursor:pointer;transition:.15s}
- a:hover .r{fill-opacity:.85}
- a.internal .r{fill:#6a8caf;stroke:#3b5f85}
- .planned{fill:#bbb;fill-opacity:.25;stroke:#999;stroke-dasharray:4 3}
- .hidden{display:none}
- .list{flex:1 1 280px}
- .list h2{font-size:16px;margin-top:0}
- .list li{margin:6px 0}
- .tag{font-size:12px;color:#888}
- footer{text-align:center;color:#888;font-size:12px;padding:20px}
+ :root{--ink:#1f2a2e;--muted:#6b7a80;--line:#e3e8ea;--bg:#f4f6f5;--accent:#2f6f5e}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+ header{padding:22px 28px 14px;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+ header h1{margin:0;font-size:24px;letter-spacing:.5px}
+ header p{margin:0;color:var(--muted);font-size:14px}
+ .wrap{display:grid;grid-template-columns:minmax(320px,560px) minmax(300px,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:0 24px 32px}
+ @media(max-width:860px){.wrap{grid-template-columns:1fr}}
+ .stage{background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#eef2f1 70%);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
+ .controls{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+ .seg{display:inline-flex;background:#e7ecea;border-radius:999px;padding:3px}
+ .seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer}
+ .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+ svg#body{width:100%;height:auto;display:block;max-height:82vh}
+ .bn-body{transition:opacity .25s}
+ .bn-muscle{mix-blend-mode:multiply;opacity:.12;transition:opacity .15s;cursor:pointer}
+ .bn-spot{transition:all .15s;cursor:pointer}
+ .bn-icon{pointer-events:none;opacity:.9}
+ .bn-organ.hot .bn-muscle{opacity:.7}
+ .bn-organ.hot .bn-spot{fill-opacity:.55;filter:url(#glow)}
+ .mode-external .bn-internal{display:none}
+ .mode-internal .bn-external{display:none}
+ .mode-internal .bn-body{opacity:.45}
+ #tip{position:absolute;pointer-events:none;background:rgba(31,42,46,.92);color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;white-space:nowrap;transform:translate(-50%,-130%);display:none}
+ #tip small{opacity:.7;margin-left:6px}
+ .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin-top:8px}
+ .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+ aside{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:16px}
+ aside input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:6px}
+ aside h3{font-size:13px;color:var(--muted);margin:16px 0 6px;font-weight:600;letter-spacing:1px}
+ aside ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+ aside a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:10px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+ aside a:hover,aside a.hot{background:#f3f6f5;border-color:var(--line)}
+ aside a svg{width:26px;height:26px;flex:none}
+ aside a span{display:flex;flex-direction:column;line-height:1.2;font-size:14px}
+ aside a small{color:var(--muted);font-size:11px}
+ .tag{font-size:10px;padding:1px 6px;border-radius:6px;background:#eef1f0;color:var(--muted);margin-left:auto}
+ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 30px;line-height:1.8}
+ footer a{color:var(--muted)}
 </style>
 </head>
 <body>
-<header><h1>Body-Nature · 人体器官知识库</h1><p>点击人体上的部位，查看如何保护与提升它。长期维护，历史见 git。</p></header>
-<main>
+<header>
+ <h1>Body-Nature · 人体器官知识库</h1>
+ <p id="count"></p>
+</header>
+<div class="wrap">
  <section class="stage">
-  <div class="tabs"><button data-l="all" class="on">全部</button><button data-l="external">外部</button><button data-l="internal">内部</button></div>
-  <svg id="body" viewBox="0 0 300 640" role="img" aria-label="人体示意图">
-   <g class="body">
-    <circle cx="150" cy="55" r="35"/><rect x="138" y="88" width="24" height="22"/>
-    <path d="M100 112 Q150 100 200 112 L215 270 L85 270 Z"/>
-    <path d="M100 112 L60 260 L78 266 L110 140 Z"/><path d="M200 112 L240 260 L222 266 L190 140 Z"/>
-    <path d="M90 268 L210 268 L195 340 L105 340 Z"/>
-    <path d="M105 340 L148 340 L142 600 L112 600 Z"/><path d="M152 340 L195 340 L188 600 L158 600 Z"/>
-   </g>
-   <g id="regions"></g>
-  </svg>
-  <p class="tag">虚线灰色区域：计划中，尚未建立文章</p>
+  <div class="controls">
+   <div class="seg" id="view"><button data-v="front" class="on">正面</button><button data-v="back">背面</button></div>
+   <div class="seg" id="layer"><button data-l="all" class="on">全部</button><button data-l="external">外部</button><button data-l="internal">内部器官</button></div>
+  </div>
+  <svg id="body" role="img" aria-label="可点击的人体图"></svg>
+  <div id="tip"></div>
+  <div class="legend" id="legend"></div>
  </section>
- <section class="list"><h2>已建立的器官</h2><ul id="done"></ul><h2>计划中</h2><ul id="todo"></ul></section>
-</main>
-<footer>新增器官：见 README.md</footer>
+ <aside>
+  <input id="q" placeholder="搜索器官，例如：膝、肝、牙…" autocomplete="off">
+  <div id="list"></div>
+ </aside>
+</div>
+<footer>
+ 本站内容仅供个人学习，不能替代医生诊断。<br>
+ 人体插图：<a href="https://github.com/crmapache/js-rich-body-highlighter">js-rich-body-highlighter</a>（MIT）· 图标：<a href="https://healthicons.org">Health Icons</a>（CC0）· 新增器官见 README
+</footer>
+<script src="organs.js"></script>
+<script src="assets/body/muscles.js"></script>
+<script src="assets/icons/icons.js"></script>
+<script src="assets/body/body.js"></script>
 <script>
-// 新增器官：在此数组加一项。page 为空表示"计划中"。
-const REGIONS=[
- {name:"脸部皮肤",layer:"external",page:"organs/external/upper/face-skin.md",shape:'<ellipse cx="150" cy="57" rx="26" ry="30"/>'},
- {name:"鼻（鼻呼吸）",layer:"internal",page:"organs/internal/respiratory/nose-breathing.md",shape:'<ellipse cx="150" cy="63" rx="6" ry="9"/>'},
- {name:"肺",layer:"internal",page:"organs/internal/respiratory/lungs.md",shape:'<ellipse cx="127" cy="170" rx="22" ry="38"/><ellipse cx="173" cy="170" rx="22" ry="38"/>'},
- {name:"腿部肌肉",layer:"external",page:"organs/external/lower/leg-muscles.md",shape:'<path d="M105 340 L148 340 L142 600 L112 600 Z"/><path d="M152 340 L195 340 L188 600 L158 600 Z"/>'},
- {name:"大脑",layer:"internal",page:"",shape:'<ellipse cx="150" cy="38" rx="18" ry="10"/>'},
- {name:"心脏",layer:"internal",page:"",shape:'<ellipse cx="160" cy="205" rx="12" ry="14"/>'},
- {name:"胃与消化道",layer:"internal",page:"",shape:'<ellipse cx="140" cy="245" rx="22" ry="14"/>'},
- {name:"上肢肌肉",layer:"external",page:"",shape:'<path d="M100 112 L60 260 L78 266 L110 140 Z"/><path d="M200 112 L240 260 L222 266 L190 140 Z"/>'}
-];
-const g=document.getElementById('regions'),done=document.getElementById('done'),todo=document.getElementById('todo');
-const viewer=p=>'viewer.html?p='+encodeURIComponent(p);
-REGIONS.forEach(r=>{
- const el=document.createElementNS('http://www.w3.org/2000/svg',r.page?'a':'g');
- el.dataset.layer=r.layer; el.setAttribute('class',r.layer);
- if(r.page){el.setAttribute('href',viewer(r.page));el.setAttribute('aria-label',r.name);}
- el.innerHTML=r.shape.replace(/<(ellipse|path)/g,'<$1 class="'+(r.page?'r':'planned')+'"')+'<title>'+r.name+(r.page?'':'（计划中）')+'</title>';
- g.appendChild(el);
- const li=document.createElement('li');
- li.innerHTML=r.page?'<a href="'+viewer(r.page)+'">'+r.name+'</a> <span class="tag">'+(r.layer==='internal'?'内部':'外部')+'</span>':r.name;
- (r.page?done:todo).appendChild(li);
-});
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- g.childNodes.forEach(e=>e.classList.toggle('hidden',b.dataset.l!=='all'&&e.dataset.layer!==b.dataset.l));
-});
+var svg = document.getElementById('body'), tip = document.getElementById('tip'), stage = document.querySelector('.stage');
+var state = { view: 'front', layer: 'all' }, nodes = {};
+var byId = {}; ORGANS.forEach(function (o) { byId[o.id] = o; });
+function url(o) { return 'viewer.html?p=' + encodeURIComponent(o.path); }
+function iconSvg(o) { return '<svg viewBox="0 0 48 48" style="color:' + BodyMap.color(o) + '">' + (ICONS[o.icon] || '') + '</svg>'; }
+
+function hot(id, on) {
+  (nodes[id] || []).forEach(function (n) { n.classList.toggle('hot', on); });
+  var a = document.querySelector('aside a[data-id="' + id + '"]'); if (a) a.classList.toggle('hot', on);
+}
+function render() {
+  svg.setAttribute('class', 'mode-' + state.layer);
+  nodes = BodyMap.draw(svg, { view: state.view, onOrgan: function (o, n) {
+    n.addEventListener('mouseenter', function () { hot(o.id, true); });
+    n.addEventListener('mouseleave', function () { hot(o.id, false); tip.style.display = 'none'; });
+    n.addEventListener('mousemove', function (e) {
+      var r = stage.getBoundingClientRect();
+      tip.innerHTML = o.name + '<small>' + o.en + '</small>';
+      tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.display = 'block';
+    });
+    n.addEventListener('click', function () { location.href = url(o); });
+  } }).nodes;
+}
+function seg(id, key) {
+  document.querySelectorAll('#' + id + ' button').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('#' + id + ' button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      state[key] = b.dataset.v || b.dataset.l; render();
+    };
+  });
+}
+seg('view', 'view'); seg('layer', 'layer');
+
+// 右侧列表
+function list(q) {
+  var html = '';
+  REGIONS_ORDER.forEach(function (rg) {
+    var items = ORGANS.filter(function (o) { return o.region === rg && (!q || (o.name + o.en + o.id).toLowerCase().indexOf(q) >= 0); });
+    if (!items.length) return;
+    html += '<h3>' + rg + '</h3><ul>' + items.map(function (o) {
+      return '<li><a href="' + url(o) + '" data-id="' + o.id + '">' + iconSvg(o) + '<span>' + o.name + '<small>' + o.en + '</small></span><em class="tag">' + (o.layer === 'internal' ? '内' : '外') + '</em></a></li>';
+    }).join('') + '</ul>';
+  });
+  document.getElementById('list').innerHTML = html || '<p style="color:#888">没有找到</p>';
+  document.querySelectorAll('aside a').forEach(function (a) {
+    var o = byId[a.dataset.id];
+    a.onmouseenter = function () {
+      var hasHere = nodes[o.id];
+      if (!hasHere) { document.querySelector('#view button[data-v="' + o.view + '"]').click(); }
+      if (state.layer !== 'all' && state.layer !== o.layer) document.querySelector('#layer button[data-l="all"]').click();
+      hot(o.id, true);
+    };
+    a.onmouseleave = function () { hot(o.id, false); };
+  });
+}
+document.getElementById('q').oninput = function (e) { list(e.target.value.trim().toLowerCase()); };
+document.getElementById('legend').innerHTML = Object.keys(SYSTEMS).map(function (k) { return '<span><i style="background:' + SYSTEMS[k].color + '"></i>' + SYSTEMS[k].name + '</span>'; }).join('');
+document.getElementById('count').textContent = '已收录 ' + ORGANS.length + ' 个器官与部位 · 点击人体或右侧列表查看如何保护与提升';
+render(); list('');
 </script>
 </body>
 </html>

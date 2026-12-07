@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+ #card{width:1200px;height:630px;display:flex;background:#fff;overflow:hidden}
+ .pic{width:560px;height:630px;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#e9efed 75%)}
+ .pic svg{width:560px;height:630px;display:block}
+ .bn-muscle{mix-blend-mode:multiply;opacity:.72}
+ .bn-spot{fill-opacity:.35}
+ .info{flex:1;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;position:relative}
+ .badge{width:120px;height:120px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin-bottom:30px}
+ .badge svg{width:84px;height:84px}
+ h1{font-size:64px;margin:0 0 6px;color:#1f2a2e;letter-spacing:2px}
+ .en{font-size:26px;color:#6b7a80;margin-bottom:28px}
+ .chips span{display:inline-block;font-size:20px;padding:6px 16px;border-radius:999px;margin:0 10px 10px 0;background:#f0f3f2;color:#3b4a50}
+ .brand{position:absolute;right:40px;bottom:30px;font-size:16px;color:#9aa7ab}
+ .bar{position:absolute;left:0;top:0;bottom:0;width:8px}
+</style></head><body>
+<div id="card"><div class="pic"><svg id="s" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="info"><div class="bar" id="bar"></div><div class="badge" id="badge"></div><h1 id="t"></h1><div class="en" id="en"></div><div class="chips" id="chips"></div><div class="brand">Body-Nature · 人体器官知识库</div></div></div>
+<script src="../organs.js"></script><script src="../assets/body/muscles.js"></script><script src="../assets/icons/icons.js"></script><script src="../assets/body/body.js"></script>
+<script>
+var id=new URLSearchParams(location.search).get('id');
+var o=ORGANS.filter(function(x){return x.id===id})[0];
+var c=BodyMap.color(o), s=document.getElementById('s');
+var r=BodyMap.draw(s,{view:o.view,base:'../',only:o.id});
+if(o.layer==='internal') r.image.setAttribute('opacity','.55');
+// 计算高亮区域边界（像素坐标）
+var sb=s.getBoundingClientRect(), k=BodyMap.H/sb.height, ox=(sb.width-BodyMap.W/k)/2, box=null;
+var els=[].slice.call(s.querySelectorAll('.bn-muscle,.bn-spot'));function bw(n){var b=n.getBoundingClientRect();return b;}
+var xs=els.map(function(n){var b=bw(n);return (b.left+b.right)/2;});if((Math.max.apply(0,xs)-Math.min.apply(0,xs))*BodyMap.H/s.getBoundingClientRect().height>650)els=els.slice(0,1);
+els.forEach(function(n){var b=n.getBoundingClientRect();var x0=(b.left-sb.left-ox)*k,y0=(b.top-sb.top)*k,x1=(b.right-sb.left-ox)*k,y1=(b.bottom-sb.top)*k;
+ box=box?[Math.min(box[0],x0),Math.min(box[1],y0),Math.max(box[2],x1),Math.max(box[3],y1)]:[x0,y0,x1,y1];});
+var cx=(box[0]+box[2])/2, cy=(box[1]+box[3])/2, w=box[2]-box[0], h=box[3]-box[1];
+var pad=1.7, H=Math.max(h*pad, w*pad*630/560, 420), W=H*560/630;
+s.setAttribute('viewBox',[cx-W/2,cy-H/2,W,H].join(' '));
+document.getElementById('badge').style.background=c+'1f';
+document.getElementById('badge').innerHTML='<svg viewBox="0 0 48 48" style="color:'+c+'">'+(ICONS[o.icon]||'')+'</svg>';
+document.getElementById('bar').style.background=c;
+document.getElementById('t').textContent=o.name;document.getElementById('en').textContent=o.en;
+document.getElementById('chips').innerHTML=[o.layer==='internal'?'内部':'外部',o.half==='upper'?'上半身':'下半身',SYSTEMS[o.sys].name,o.region].map(function(t){return '<span>'+t+'</span>'}).join('');
+document.title='ready';
+</script></body></html>
