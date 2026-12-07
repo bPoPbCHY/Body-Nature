@@ -22,13 +22,32 @@
  figure.warn img{display:block;width:100%;max-height:620px;object-fit:contain;border:0;border-radius:0}
  figure.warn figcaption{background:#fff4f4;color:#5a1a1d;padding:12px 16px;font-size:15px;line-height:1.7}
  figure.warn figcaption b{color:#b4232a} figure.warn small{color:#8a6a6c} figure.warn a{color:#8a6a6c}
+ #side{position:fixed;left:0;top:45px;bottom:0;width:272px;background:#fff;border-right:1px solid var(--line);overflow:auto;padding:12px 12px 30px;box-sizing:border-box;font-size:14px;line-height:1.4;z-index:3}
+ #side .top{position:sticky;top:-12px;background:#fff;margin:-12px -12px 0;padding:12px 12px 6px;z-index:1}
+ #side .top b{display:block;font-size:13px;color:var(--muted);margin:0 4px 8px}
+ #side input{width:100%;box-sizing:border-box;padding:8px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:4px}
+ #side h4{margin:14px 6px 4px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1px}
+ #side h4.bad{color:#b4232a}
+ #side a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+ #side a:hover{background:#f2f6f5}
+ #side a.cur{background:var(--c,var(--accent));color:#fff}
+ #side a i{width:8px;height:8px;border-radius:50%;flex:none}
+ #side a small{color:var(--muted);font-size:11px;margin-left:auto}
+ #side a.cur small{color:rgba(255,255,255,.8)}
+ #tocbtn{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:14px;color:var(--accent);cursor:pointer}
+ #shade{display:none}
+ @media(min-width:1100px){body{padding-left:272px} #side{top:0;z-index:5}}
+ @media(max-width:640px){nav{gap:8px;padding:10px 12px;white-space:nowrap} #gh{display:none} #crumb{overflow:hidden;text-overflow:ellipsis}}
+ @media(max-width:1099px){#tocbtn{display:inline-block} #side{transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 24px rgba(0,0,0,.12);width:min(300px,85vw)}
+  body.toc #side{transform:none} body.toc #shade{display:block;position:fixed;inset:45px 0 0 0;background:rgba(0,0,0,.25);z-index:2}}
  .pager{max-width:820px;margin:0 auto 40px;display:flex;justify-content:space-between;font-size:14px}
  .pager a{color:var(--accent);text-decoration:none;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:10px}
  @media(max-width:640px){article{padding:18px;margin:10px;border-radius:12px}}
 </style>
 </head>
 <body>
-<nav><a id="home" href="index.html">← 人体图</a><span class="muted" id="crumb"></span><span class="sp"></span><a id="gh" target="_blank" rel="noopener">在 GitHub 查看历史</a></nav>
+<nav><button id="tocbtn">☰ 目录</button><a id="home" href="index.html">← 人体图</a><span class="muted" id="crumb"></span><span class="sp"></span><a id="gh" target="_blank" rel="noopener">在 GitHub 查看历史</a></nav>
+<aside id="side"><div class="top"><b>目录 · 点击切换</b><input id="sq" placeholder="搜索器官或习惯…" autocomplete="off"></div><div id="slist"></div></aside><div id="shade"></div>
 <article id="c">加载中…</article>
 <div class="pager"><span id="prev"></span><span id="next"></span></div>
 <script src="organs.js"></script>
@@ -72,6 +91,26 @@ else {
     .then(function (t) { c.innerHTML = marked.parse(t); fixLinks(); document.title = ((c.querySelector('h1') || {}).textContent || '') + ' · Body-Nature'; })
     .catch(function () { c.textContent = '读取失败：' + p + '（本地请用 python3 -m http.server 打开）'; });
 }
+// ---- 侧边目录 ----
+function sideList(q) {
+  function item(o, dot) {
+    return '<a href="' + abs('viewer.html?p=' + encodeURIComponent(o.path)) + '"' + (o.path === p ? ' class="cur"' : '') + '><i style="background:' + dot + '"></i>' + o.name + '<small>' + (o.layer ? (o.layer === 'internal' ? '内' : '外') : '') + '</small></a>';
+  }
+  function hit(o) { return !q || (o.name + o.en + o.id).toLowerCase().indexOf(q) >= 0; }
+  var html = '';
+  REGIONS_ORDER.forEach(function (rg) {
+    var items = ORGANS.filter(function (o) { return o.region === rg && hit(o); });
+    if (items.length) html += '<h4>' + rg + '</h4>' + items.map(function (o) { return item(o, SYSTEMS[o.sys].color); }).join('');
+  });
+  var hs = (window.HABITS || []).filter(hit);
+  if (hs.length) html += '<h4 class="bad">伤害身体的习惯</h4>' + hs.map(function (h) { return item(h, '#b4232a'); }).join('');
+  document.getElementById('slist').innerHTML = html || '<p style="color:#888;padding:6px">没有找到</p>';
+}
+sideList('');
+document.getElementById('sq').oninput = function (e) { sideList(e.target.value.trim().toLowerCase()); };
+var curA = document.querySelector('#side a.cur'); if (curA) curA.scrollIntoView({ block: 'center' });
+document.getElementById('tocbtn').onclick = function () { document.body.classList.toggle('toc'); };
+document.getElementById('shade').onclick = function () { document.body.classList.remove('toc'); };
 </script>
 </body>
 </html>
