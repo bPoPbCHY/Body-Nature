@@ -32,6 +32,13 @@
 - 也支持 OpenAI 兼容接口（LM Studio 默认 http://localhost:1234，需要在 LM Studio 里打开 Enable CORS）
 - 如果网站不是从 localhost 打开的（比如 GitHub Pages），Ollama 需要允许跨域：`OLLAMA_ORIGINS="*" ollama serve`，Mac 应用版运行 `launchctl setenv OLLAMA_ORIGINS "*"` 后重启 Ollama
 
+## 离线记笔记（想加 / 想改的内容）
+没网的时候也能记，联网后交给 Claude 处理：
+- **网站里**：顶栏的 ✎ 按钮打开笔记。可以选类型（新增内容 / 补充修改 / 图片 / 界面 / Bug / 其他），在文章页会自动关联当前文章；先在文章里选中一段文字再打开，会自动引用那段。支持编辑、删除、标记已处理，红色数字是未处理条数。
+- 笔记存在**当前浏览器**里（和打开网站的地址绑定：http://localhost:8000 和 GitHub Pages 上的笔记互不相通）。联网后点 ⤓ 导出成 .md，或点复制，发给 Claude 即可。
+- **仓库里**：也可以直接写在根目录的 `INBOX.md`（PyCharm 里就能改），下次说「处理一下 INBOX.md」。
+- 网站所有资源（3D 模型、three.js、marked、图标、图片）都在仓库里，离线用 `python3 -m http.server` 打开即可；只有“问 AI”需要本机 Ollama 在运行。
+
 ## 目录结构
 ```
 organs.js                        器官清单（首页、配图共用的唯一数据源）
@@ -42,6 +49,8 @@ organs/
                                  digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
 search.js                        模糊搜索：俗称、同义词、拼音、常见症状（想让某个词搜得到，就加在这里）
 assets/chat.js / chat.css       “问 AI”对话框：本地检索 + 连接本机 Ollama / LM Studio
+assets/notes.js / notes.css     离线笔记（存浏览器，可导出 md）
+INBOX.md                         想加/想改的内容收件箱（手写版笔记）
 habits.js                        习惯清单（名称、图标、相关器官 id；kind: "good" 为好习惯，"posture" 为体态，其余为坏习惯）
 habits/<id>.md                   每个习惯一篇
 assets/habits/<id>.jpg           习惯影响部位示意图（tools/make_habit_cards.js 生成）

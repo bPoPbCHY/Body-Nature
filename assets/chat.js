@@ -210,7 +210,7 @@
   function useCur() { var c = el && el.querySelector('#ai-cur'); return !!(c && c.checked); }
   function toggle() {
     var open = el.classList.toggle('open');
-    if (open) { renderChat(); ping(); buildIndex(); setTimeout(function () { $('#ai-q').focus(); }, 250); }
+    if (open) { var nb = document.getElementById('nb'); if (nb && nb.classList.contains('open')) document.getElementById('nbbtn').click(); renderChat(); ping(); buildIndex(); setTimeout(function () { $('#ai-q').focus(); }, 250); }
   }
   function view(v) {
     ['chat', 'list', 'set'].forEach(function (x) { $('#ai-' + x).classList.toggle('on', x === v); });
