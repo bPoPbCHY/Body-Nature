@@ -124,14 +124,20 @@
       : fetch(url('/v1/models')).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) { return (j.data || []).map(function (m) { return m.id; }); });
     return p;
   }
+  var noThink = {};
   function stream(messages, onDelta, signal) {
     var isO = set.api === 'ollama';
     var body = isO ? { model: set.model, messages: messages, stream: true, options: { temperature: +set.temperature } }
       : { model: set.model, messages: messages, stream: true, temperature: +set.temperature };
-    if (isO && set.think) body.think = true;
-    if (isO && !set.think) body.think = undefined;
+    // Qwen3 等模型在 Ollama 里默认会先“思考”很久（不显示），所以关掉思考时要明确传 think:false
+    if (isO) body.think = !!set.think;
+    if (isO && noThink[set.model]) delete body.think;
     return fetch(url(isO ? '/api/chat' : '/v1/chat/completions'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: signal })
       .then(function (r) {
+        if (!r.ok && isO && 'think' in body && r.status === 400) return r.text().then(function (t) {
+          if (!/think/i.test(t)) { var e = new Error(t); e.status = 400; throw e; }
+          noThink[set.model] = 1; return stream(messages, onDelta, signal);   // 模型不支持 think 参数，去掉重试
+        });
         if (!r.ok) return r.text().then(function (t) { var e = new Error(t || ('HTTP ' + r.status)); e.status = r.status; throw e; });
         var rd = r.body.getReader(), dec = new TextDecoder(), buf = '';
         function pump() {
@@ -145,7 +151,7 @@
               try {
                 var j = JSON.parse(ln);
                 if (j.error) throw new Error(typeof j.error === 'string' ? j.error : (j.error.message || 'error'));
-                if (isO) onDelta((j.message && j.message.content) || '', (j.message && j.message.thinking) || '');
+                if (isO) onDelta((j.message && j.message.content) || '', (j.message && j.message.thinking) || '', j.done ? j : null);
                 else { var d = (j.choices && j.choices[0] && j.choices[0].delta) || {}; onDelta(d.content || '', d.reasoning_content || d.reasoning || ''); }
               } catch (e) { if (e.message && !/JSON/.test(e.message)) throw e; }
             });
@@ -235,7 +241,8 @@
       var s = (m.sources || [])[+n - 1]; if (!s) return all;
       return '<a class="cite" href="' + viewUrl(s.path) + '" title="《' + esc(s.title) + '》· ' + esc(s.sec) + '">' + n + '</a>';
     });
-    if (body || !m.error) html += '<div class="bubble">' + (body || '<span class="ai-typing"><span></span><span></span><span></span></span>') + '</div>';
+    if (body || !m.error) html += '<div class="bubble">' + (body || '<span class="ai-typing"><span></span><span></span><span></span></span><small class="ai-wait">' + esc(m._wait || '') + '</small>') + '</div>';
+    if (m.stat && m.content) html += '<div class="ai-stat">' + esc(m.stat) + '</div>';
     if (m.error) html += '<div class="ai-err" ' + (body ? 'style="margin-top:8px"' : '') + '>' + m.error + '</div>';
     if (m.sources && m.sources.length && m.content) {
       var seen = {};
@@ -290,7 +297,7 @@
       '<label>模型</label><div class="row"><input id="s-model" list="s-models" value="' + esc(set.model) + '"><datalist id="s-models"></datalist></div><div class="hint" id="s-mhint">点“测试连接”可以列出本机已有的模型</div>' +
       '<label>检索段落数</label><input id="s-topk" type="number" min="2" max="12" value="' + set.topk + '"><div class="hint">每次从知识库里取几段给模型参考，越多越全面但越慢</div>' +
       '<label>温度</label><input id="s-temp" type="number" min="0" max="1.5" step="0.1" value="' + set.temperature + '">' +
-      '<label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="s-think" style="width:auto"' + (set.think ? ' checked' : '') + '>显示模型思考过程（仅 Ollama 且模型支持时有效）</label>' +
+      '<label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="s-think" style="width:auto"' + (set.think ? ' checked' : '') + '>让模型先“思考”再回答（明显更慢；关闭时会让 Qwen3 等模型跳过思考）</label>' +
       '<div class="btns"><button class="ai-btn primary" id="s-save">保存</button><button class="ai-btn" id="s-test">测试连接</button><button class="ai-btn" id="s-reset">恢复默认</button></div>' +
       '<div class="status" id="s-status"></div>' +
       '<div class="hint" style="margin-top:16px">知识库索引：<span id="s-idx">' + (IDX ? IDX.chunks.length + ' 段（来自 ' + docs().length + ' 篇文章）' : '尚未建立，首次提问时自动建立') + '</span></div>';
@@ -328,13 +335,25 @@
     c.updated = Date.now(); save(); renderChat();
     var node = function () { return $('#ai-chat .ai-msg.bot[data-i="' + (c.messages.length - 1) + '"]'); };
     busy = new AbortController(); $('#ai-send').innerHTML = I.stop; $('#ai-send').title = '停止';
-    var raw = '', t0 = 0;
+    var raw = '', t0 = 0, tick = 0;
     need('assets/vendor/marked.umd.js', function () { return !!window.marked; }).catch(function () {})
       .then(function () { return buildIndex(); })
       .then(function () {
         var ctx = retrieve(q, set.topk);
         bot.sources = ctx.map(function (x) { return { title: x.doc.title, path: x.doc.path, sec: x.sec }; });
-        return stream(buildMessages(history, q, ctx), function (d, th) {
+        var t1 = Date.now(), seenThink = false;
+        tick = setInterval(function () {
+          if (bot.content) return;
+          var sec = Math.round((Date.now() - t1) / 1000);
+          bot._wait = (seenThink && !set.think ? '模型思考中' : '模型正在阅读 ' + ctx.length + ' 段资料') + ' · ' + sec + ' 秒';
+          var n = node(); if (n) { var w = n.querySelector('.ai-wait'); if (w) w.textContent = bot._wait; }
+        }, 500);
+        return stream(buildMessages(history, q, ctx), function (d, th, fin) {
+          if (fin && fin.eval_count) {
+            var pe = (fin.prompt_eval_duration || 0) / 1e9, ev = (fin.eval_duration || 0) / 1e9;
+            bot.stat = '用时 ' + ((Date.now() - t1) / 1000).toFixed(1) + ' 秒 · 读资料 ' + (fin.prompt_eval_count || 0) + ' tokens / ' + pe.toFixed(1) + ' 秒 · 生成 ' + (ev ? (fin.eval_count / ev).toFixed(1) : '?') + ' tokens/秒';
+          }
+          if (th) seenThink = true;
           raw += d; if (th) bot.thinking += th;
           // 有的模型把思考过程放在 <think>…</think> 里
           var m = raw.match(/^\s*<think>([\s\S]*?)(<\/think>|$)/);
@@ -349,7 +368,8 @@
         else bot.error = '<b>出错了</b>：' + esc(e.message || e);
       })
       .then(function () {
-        if (!set.think && !bot.thinking) delete bot.thinking;
+        clearInterval(tick); delete bot._wait;
+        if (!set.think) delete bot.thinking;
         busy = null; $('#ai-send').innerHTML = I.send; $('#ai-send').title = '发送（Enter）';
         c.updated = Date.now(); save();
         var n = node(); if (n) n.innerHTML = renderBot(bot); scrollEnd();
