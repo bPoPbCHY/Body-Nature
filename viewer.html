@@ -70,6 +70,19 @@
  .pager a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--c,var(--accent))}
  .pager a::before{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-bottom:2px}
  #prev a::before{content:"上一篇"} #next a::before{content:"下一篇"} #next a{text-align:right}
+ .fnav{position:fixed;top:50%;z-index:12;width:56px;height:56px;margin-top:-28px;border-radius:999px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--ink2);box-shadow:var(--shadow);text-decoration:none;transition:transform .2s var(--ease),color .2s,border-color .2s,box-shadow .2s}
+ .fnav svg{width:24px;height:24px}
+ .fnav:hover{color:var(--c,var(--accent));border-color:var(--c,var(--accent));box-shadow:var(--shadow-lg)}
+ #fprev:hover{transform:translateX(-3px)} #fnext:hover{transform:translateX(3px)}
+ .fnav span{position:absolute;top:50%;transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow);border-radius:14px;padding:8px 14px;white-space:nowrap;transition:opacity .2s,transform .2s var(--ease);line-height:1.35}
+ .fnav span small{display:block;font-size:11.5px;color:var(--muted)} .fnav span b{font-size:15px;color:var(--ink)}
+ #fprev span{left:66px} #fnext span{right:66px;text-align:right}
+ .fnav:hover span{opacity:1;transform:translateY(-50%) scale(1)}
+ .fnav[hidden]{display:none}
+ #fprev{left:calc(280px + (100vw - 280px - 780px) / 4 - 28px)} #fnext{right:calc((100vw - 280px - 780px) / 4 - 28px)}
+ @media(max-width:1239px) and (min-width:1100px){.fnav{display:none}}
+ @media(max-width:1099px){#fprev{left:calc((100vw - 780px) / 4 - 28px)} #fnext{right:calc((100vw - 780px) / 4 - 28px)}}
+ @media(max-width:959px){.fnav{top:auto;bottom:18px;margin-top:0;width:48px;height:48px} #fprev{left:16px} #fnext{right:16px} .fnav span{display:none} #totop{bottom:78px;right:16px}}
  #totop{position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:var(--shadow)}
  #totop.show{opacity:1;pointer-events:auto}
  @media(min-width:1100px){body{padding-left:280px} #side{top:0;z-index:25}}
@@ -85,6 +98,7 @@
 <aside id="side"><div class="top"><b>目录</b><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" placeholder="搜索器官或习惯…" autocomplete="off"></label></div><div id="slist"></div></aside><div id="shade"></div>
 <main><article id="c">加载中…</article>
 <div class="pager"><span id="prev"></span><span id="next"></span></div></main>
+<a class="fnav" id="fprev" hidden aria-label="上一篇"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span><small>上一篇</small><b></b></span></a><a class="fnav" id="fnext" hidden aria-label="下一篇"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><span><small>下一篇</small><b></b></span></a>
 <button class="iconbtn" id="totop" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 <script src="organs.js"></script>
 <script src="habits.js"></script>
@@ -112,6 +126,16 @@ if (i >= 0) {
   }
   document.getElementById('prev').innerHTML = link(list[i - 1], '← %');
   document.getElementById('next').innerHTML = link(list[i + 1], '% →');
+  [['fprev', list[i - 1]], ['fnext', list[i + 1]]].forEach(function (x) {
+    var el = document.getElementById(x[0]), t = x[1]; if (!t) return;
+    el.href = abs('viewer.html?p=' + encodeURIComponent(t.path)); el.title = t.name; el.querySelector('b').textContent = t.name; el.hidden = false;
+  });
+  // 键盘 ← → 也能切换
+  addEventListener('keydown', function (e) {
+    if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+    var el = document.getElementById(e.key === 'ArrowLeft' ? 'fprev' : e.key === 'ArrowRight' ? 'fnext' : '');
+    if (el && !el.hidden) location.href = el.href;
+  });
 }
 // 文章里指向其他 md 的链接，改成在 viewer 里打开
 function fixLinks() {
