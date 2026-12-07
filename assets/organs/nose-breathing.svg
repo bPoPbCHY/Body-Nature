@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="sans-serif" font-size="13">
+<title>鼻腔与气道示意图（自绘）</title>
+<rect width="400" height="260" fill="#fff"/>
+<path d="M60 200 C60 90 120 40 200 40 C260 40 280 80 280 110 L330 150 L300 165 L270 150 L250 190 L120 190 Z" fill="#fde7e0" stroke="#a66" stroke-width="2"/>
+<path d="M290 148 C230 130 170 130 110 150" stroke="#c33" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c33"/></marker></defs>
+<text x="290" y="205">鼻孔（空气入口）</text>
+<text x="130" y="120" fill="#c33">鼻腔：过滤 · 加温 · 加湿</text>
+<text x="70" y="225" fill="#555">→ 经咽、喉进入气管与肺</text>
+<text x="20" y="250" fill="#666">示意图，非精确解剖比例</text>
+</svg>
