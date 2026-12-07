@@ -43,6 +43,15 @@
  aside a span{display:flex;flex-direction:column;line-height:1.2;font-size:14px}
  aside a small{color:var(--muted);font-size:11px}
  .tag{font-size:10px;padding:1px 6px;border-radius:6px;background:#eef1f0;color:var(--muted);margin-left:auto}
+ .sp{flex:1}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chips button,.ghost{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12px;cursor:pointer}
+ .chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+ #stage3d{position:relative;height:min(78vh,760px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#e6ecea 80%)}
+ #status3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;pointer-events:none}
+ .hint{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 0}
+ .m3d .only2d{display:none!important}
+ .m2d .only3d{display:none!important}
  footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 30px;line-height:1.8}
  footer a{color:var(--muted)}
 </style>
@@ -53,12 +62,23 @@
  <p id="count"></p>
 </header>
 <div class="wrap">
- <section class="stage">
+ <section class="stage m3d" id="stage">
   <div class="controls">
-   <div class="seg" id="view"><button data-v="front" class="on">正面</button><button data-v="back">背面</button></div>
-   <div class="seg" id="layer"><button data-l="all" class="on">全部</button><button data-l="external">外部</button><button data-l="internal">内部器官</button></div>
+   <div class="seg" id="mode"><button data-m="3d" class="on">3D</button><button data-m="2d">2D</button></div>
+   <span class="sp"></span>
+   <div class="seg only2d" id="view"><button data-v="front" class="on">正面</button><button data-v="back">背面</button></div>
+   <div class="seg only2d" id="layer"><button data-l="all" class="on">全部</button><button data-l="external">外部</button><button data-l="internal">内部器官</button></div>
+   <div class="seg only3d" id="sex"><button data-s="male" class="on">男</button><button data-s="female">女</button></div>
   </div>
-  <svg id="body" role="img" aria-label="可点击的人体图"></svg>
+  <div class="controls only3d">
+   <div class="chips" id="layers3d">
+    <button data-k="skin" class="on">皮肤</button><button data-k="muscles">肌肉</button><button data-k="skeleton">骨骼</button><button data-k="organs">内脏</button><button data-k="vessels">血管</button><button data-k="nerves">神经</button>
+   </div>
+   <span class="sp"></span><button class="ghost" id="reset3d">复位</button>
+  </div>
+  <div id="stage3d" class="only3d"><div id="status3d">正在加载 3D 模型…</div></div>
+  <p class="hint only3d">拖动旋转 · 滚轮缩放 · 右键平移 · 点击部位查看文章</p>
+  <div class="only2d"><svg id="body" role="img" aria-label="可点击的人体图"></svg></div>
   <div id="tip"></div>
   <div class="legend" id="legend"></div>
  </section>
@@ -69,8 +89,9 @@
 </div>
 <footer>
  本站内容仅供个人学习，不能替代医生诊断。<br>
- 人体插图：<a href="https://github.com/crmapache/js-rich-body-highlighter">js-rich-body-highlighter</a>（MIT）· 图标：<a href="https://healthicons.org">Health Icons</a>（CC0）· 新增器官见 README
+ 3D 模型：<a href="https://github.com/MervinR07/open-anatomy-3d">open-anatomy-3d</a>（CC BY 4.0，改编自 BodyParts3D © DBCLS、HuBMAP 人类参考图谱、MakeHuman）· 2D 插图：<a href="https://github.com/crmapache/js-rich-body-highlighter">js-rich-body-highlighter</a>（MIT）· 照片：Unsplash· 图标：<a href="https://healthicons.org">Health Icons</a>（CC0）· 新增器官见 README
 </footer>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
 <script src="organs.js"></script>
 <script src="assets/body/muscles.js"></script>
 <script src="assets/icons/icons.js"></script>
@@ -135,6 +156,65 @@ document.getElementById('q').oninput = function (e) { list(e.target.value.trim()
 document.getElementById('legend').innerHTML = Object.keys(SYSTEMS).map(function (k) { return '<span><i style="background:' + SYSTEMS[k].color + '"></i>' + SYSTEMS[k].name + '</span>'; }).join('');
 document.getElementById('count').textContent = '已收录 ' + ORGANS.length + ' 个器官与部位 · 点击人体或右侧列表查看如何保护与提升';
 render(); list('');
+
+// ---- 3D / 2D 切换 ----
+var stageEl = document.getElementById('stage');
+function setMode(m) {
+  stageEl.classList.toggle('m3d', m === '3d'); stageEl.classList.toggle('m2d', m === '2d');
+  document.querySelectorAll('#mode button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === m); });
+  if (m === '3d' && !window.V3) start3d();
+}
+document.querySelectorAll('#mode button').forEach(function (b) { b.onclick = function () { setMode(b.dataset.m); }; });
+function showTip(o, e) {
+  if (!o) { tip.style.display = 'none'; return; }
+  var r = stage.getBoundingClientRect();
+  tip.innerHTML = '<img src="assets/photos/' + o.id + '.jpg" alt="">' + o.name + '<small>' + o.en + '</small>';
+  tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.display = 'block';
+}
+function start3d() {
+  var st = document.getElementById('status3d');
+  if (location.protocol === 'file:') { st.textContent = '3D 需要通过网页服务打开（在文件夹里运行 python3 -m http.server），已切换到 2D'; setMode('2d'); return; }
+  window.V3 = 'loading';
+  import('./assets/body/body3d.js').then(function (mod) {
+    return mod.mount(document.getElementById('stage3d'), {
+      onStatus: function (t) { st.textContent = t; st.style.display = t ? 'flex' : 'none'; },
+      onOrgan: function (id) { location.href = url(byId[id]); },
+      onHover: function (id, e) {
+        document.querySelectorAll('aside a.hot').forEach(function (a) { a.classList.remove('hot'); });
+        if (id) { var a = document.querySelector('aside a[data-id="' + id + '"]'); if (a) a.classList.add('hot'); }
+        showTip(id && byId[id], e);
+      }
+    });
+  }).then(function (v) { window.V3 = v; }).catch(function (err) {
+    console.error(err); st.textContent = '3D 加载失败，已切换到 2D'; window.V3 = null; setMode('2d');
+  });
+}
+document.querySelectorAll('#sex button').forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll('#sex button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    if (window.V3 && window.V3.setSex) window.V3.setSex(b.dataset.s);
+  };
+});
+document.querySelectorAll('#layers3d button').forEach(function (b) {
+  b.onclick = function () {
+    b.classList.toggle('on'); var l = {}; l[b.dataset.k] = b.classList.contains('on');
+    if (window.V3 && window.V3.setLayers) window.V3.setLayers(l);
+  };
+});
+document.getElementById('reset3d').onclick = function () { if (window.V3 && window.V3.reset) window.V3.reset(); };
+// 列表悬停时 3D 中同步高亮
+document.getElementById('list').addEventListener('mouseover', function (e) {
+  var a = e.target.closest('a[data-id]'); if (!a || !window.V3 || !window.V3.highlight || !stageEl.classList.contains('m3d')) return;
+  var o = byId[a.dataset.id];
+  if (o.layer === 'internal') { ['organs'].forEach(function (k) { var b = document.querySelector('#layers3d button[data-k="' + k + '"]'); if (!b.classList.contains('on')) b.click(); }); }
+  if (/female/.test(o.id) && window.V3.sex !== 'female') document.querySelector('#sex button[data-s="female"]').click();
+  if (/^male/.test(o.id) && window.V3.sex !== 'male') document.querySelector('#sex button[data-s="male"]').click();
+  window.V3.highlight(o.id, true);
+});
+document.getElementById('list').addEventListener('mouseout', function (e) {
+  var a = e.target.closest('a[data-id]'); if (a && window.V3 && window.V3.highlight) window.V3.highlight(a.dataset.id, false);
+});
+setMode('3d');
 </script>
 </body>
 </html>

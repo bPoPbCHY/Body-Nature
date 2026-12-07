@@ -8,7 +8,12 @@
 - 本地：在仓库根目录运行 `python3 -m http.server`，浏览器打开 http://localhost:8000
 - 在线：GitHub 仓库 Settings → Pages → Deploy from a branch → `main` / `(root)`
 
-首页是可点击的人体解剖图：
+首页默认是 **可 360° 旋转的 3D 人体**（需要通过 http 服务打开）：
+- 拖动旋转、滚轮缩放、右键平移；鼠标悬停显示部位名称和照片，点击打开文章
+- **男 / 女** 两个模型切换
+- 图层开关：皮肤、肌肉、骨骼、内脏、血管、神经，可自由组合（打开内部图层时皮肤自动变半透明）
+
+也可以切换到 **2D** 解剖图：
 - **正面 / 背面** 切换
 - **全部 / 外部 / 内部器官** 图层切换（内部模式下人体变淡，显示内脏位置）
 - 肌肉区域可直接点击，其他部位用彩色圆点标出；右侧列表可搜索，悬停会在人体上高亮
@@ -21,7 +26,9 @@ organs/
   external/lower/                外部·下半身：臀、髋、大腿、膝、小腿、脚踝、足
   internal/<系统>/               内部：nervous 神经、oral 口腔、respiratory 呼吸、circulatory 循环、reproductive 生殖、
                                  digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
-assets/body/                     人体插图与肌肉区域数据、绘图脚本
+assets/body/                     2D 人体插图、肌肉区域数据、绘图脚本；body3d.js 为 3D 人体
+assets/models/                   3D 人体模型（男、女，glb）
+assets/vendor/three/             three.js
 assets/icons/                    器官图标
 assets/photos/<id>.jpg           每个器官的主图（Unsplash 高清照片，1500×1000）
 assets/photos/photos.js          主图来源清单（作者、原图链接）
@@ -45,6 +52,8 @@ index.html / viewer.html         首页与文章阅读页（纯静态，无需�
 - 每篇末尾维护“更新记录”；审阅确认后把状态改为“已审阅”。
 
 ## 图片与许可
+- 3D 人体模型：[open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d)，CC BY 4.0。Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0); female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by open-anatomy-3d, CC BY 4.0. 本仓库未修改模型文件，仅重新着色显示。
+- 3D 渲染：[three.js](https://threejs.org)，MIT
 - 器官主图：[Unsplash](https://unsplash.com) 照片，[Unsplash License](https://unsplash.com/license)（可免费使用和修改），每篇文章内注明摄影师与原图链接
 - 人体插图与肌肉区域：[js-rich-body-highlighter](https://github.com/crmapache/js-rich-body-highlighter)，MIT 许可（见 `assets/body/LICENSE-js-rich-body-highlighter.txt`）
 - 器官图标：[Health Icons](https://healthicons.org)，CC0（见 `assets/icons/LICENSE-healthicons.txt`）
