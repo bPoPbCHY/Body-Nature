@@ -4,23 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Body-Nature · 人体器官知识库</title>
+<link rel="stylesheet" href="assets/ui.css">
+<script>(function(){var t=localStorage.getItem('bn-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
 <style>
- :root{--ink:#1f2a2e;--muted:#6b7a80;--line:#e3e8ea;--bg:#f4f6f5;--accent:#2f6f5e}
- *{box-sizing:border-box}
- body{margin:0;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
- header{padding:22px 28px 14px;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
- header h1{margin:0;font-size:24px;letter-spacing:.5px}
- header p{margin:0;color:var(--muted);font-size:14px}
- .wrap{display:grid;grid-template-columns:minmax(320px,560px) minmax(300px,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:0 24px 32px}
- @media(max-width:860px){.wrap{grid-template-columns:1fr}}
- .stage{background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#eef2f1 70%);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
- .controls{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
- .seg{display:inline-flex;background:#e7ecea;border-radius:999px;padding:3px}
- .seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer}
- .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
- svg#body{width:100%;height:auto;display:block;max-height:82vh}
+ .hero{max-width:1320px;margin:0 auto;padding:26px 28px 18px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;animation:rise .5s var(--ease) both}
+ .hero h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spacing:1px;line-height:1.2}
+ .hero h1 em{font-style:normal;color:var(--accent)}
+ .hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+ .stats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+ .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;box-shadow:var(--shadow-sm);min-width:92px}
+ .stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+ .stat span{font-size:12px;color:var(--muted)}
+ .stat.bad b{color:var(--bad)} .stat.good b{color:var(--good)} .stat.org b{color:var(--accent)}
+ .wrap{display:grid;grid-template-columns:minmax(340px,600px) minmax(320px,1fr);gap:22px;max-width:1320px;margin:0 auto;padding:0 28px 36px}
+ @media(max-width:900px){.wrap{grid-template-columns:1fr;padding:0 14px 28px} .hero{padding:18px 16px 12px} .hero h1{font-size:26px} .stats{margin-left:0;gap:8px} .stat{min-width:0;padding:6px 12px} .stat b{font-size:19px} #stage3d{height:62vh}}
+ .stage,aside{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);animation:rise .6s var(--ease) both}
+ aside{animation-delay:.08s}
+ .stage{padding:14px;position:relative}
+ .controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+ .seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+ .seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer;transition:all .2s var(--ease);font-weight:500}
+ .seg button:hover{color:var(--ink)}
+ .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+ svg#body{width:100%;height:auto;display:block;max-height:80vh}
+ .only2d svg#body{background:var(--stage);border-radius:var(--r)}
  .bn-body{transition:opacity .25s}
+ [data-theme=dark] .bn-body{filter:brightness(.92) contrast(1.05)}
  .bn-muscle{mix-blend-mode:multiply;opacity:.12;transition:opacity .15s;cursor:pointer}
+ [data-theme=dark] .bn-muscle{mix-blend-mode:normal;opacity:.18}
  .bn-spot{transition:all .15s;cursor:pointer}
  .bn-icon{pointer-events:none;opacity:.9}
  .bn-organ.hot .bn-muscle{opacity:.7}
@@ -28,52 +39,57 @@
  .mode-external .bn-internal{display:none}
  .mode-internal .bn-external{display:none}
  .mode-internal .bn-body{opacity:.45}
- #tip{position:absolute;pointer-events:none;background:rgba(31,42,46,.92);color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;white-space:nowrap;transform:translate(-50%,-112%);display:none}
+ #tip{position:absolute;pointer-events:none;background:rgba(18,26,24,.94);color:#fff;padding:8px 10px;border-radius:12px;font-size:13px;white-space:nowrap;transform:translate(-50%,-112%);display:none;box-shadow:var(--shadow-lg);z-index:5}
  #tip small{opacity:.7;margin-left:6px}
- #tip img{display:block;width:180px;height:120px;object-fit:cover;border-radius:6px;margin:2px 0 6px}
- .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin-top:8px}
- .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
- aside{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:16px}
- aside input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:6px}
- aside h3{font-size:13px;color:var(--muted);margin:16px 0 6px;font-weight:600;letter-spacing:1px}
- aside ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
- aside a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:10px;color:var(--ink);text-decoration:none;border:1px solid transparent}
- aside a:hover,aside a.hot{background:#f3f6f5;border-color:var(--line)}
- aside a svg{width:26px;height:26px;flex:none}
- aside a span{display:flex;flex-direction:column;line-height:1.2;font-size:14px}
- aside a small{color:var(--muted);font-size:11px}
- .tag{font-size:10px;padding:1px 6px;border-radius:6px;background:#eef1f0;color:var(--muted);margin-left:auto}
- .sp{flex:1}
+ #tip img{display:block;width:200px;height:130px;object-fit:cover;border-radius:8px;margin:0 0 6px}
+ .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:12px 4px 2px}
+ .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+ aside{padding:16px;max-height:calc(100vh - 96px);overflow:auto;position:sticky;top:76px;scrollbar-width:thin}
+ aside h3{font-size:12px;color:var(--muted);margin:18px 4px 8px;font-weight:600;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+ aside h3::after{content:"";flex:1;height:1px;background:var(--line)}
+ aside ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+ aside a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card2);transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s,background .18s}
+ aside a:hover,aside a.hot{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line2);background:var(--card)}
+ aside a svg{width:30px;height:30px;flex:none;padding:4px;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent)}
+ aside a span{display:flex;flex-direction:column;line-height:1.25;font-size:14px;font-weight:500;min-width:0}
+ aside a small{color:var(--muted);font-size:11px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tag{font-size:10px;padding:2px 7px;border-radius:999px;background:var(--bg2);color:var(--muted);margin-left:auto;font-style:normal;flex:none}
  .chips{display:flex;flex-wrap:wrap;gap:6px}
- .chips button,.ghost{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12px;cursor:pointer}
+ .chips button,.ghost{border:1px solid var(--line2);background:var(--card);color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12px;cursor:pointer;transition:all .2s var(--ease)}
+ .chips button:hover,.ghost:hover{color:var(--ink);border-color:var(--ink2)}
  .chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
- #stage3d{position:relative;height:min(78vh,760px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#e6ecea 80%)}
+ [data-theme=dark] .chips button.on{color:#0e1312}
+ #stage3d{position:relative;height:min(76vh,760px);border-radius:var(--r);overflow:hidden;background:var(--stage)}
  #status3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;pointer-events:none}
- .hint{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 0}
+ .hint{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
  .m3d .only2d{display:none!important}
  .m2d .only3d{display:none!important}
- .tabs{display:flex;gap:6px;margin-bottom:10px}
- .tabs button{flex:1;padding:8px 10px;border:1px solid var(--line);background:#f7f9f8;border-radius:10px;font-size:14px;cursor:pointer;color:var(--ink)}
- .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
- .tabs button[data-t="habits"].on{background:#b4232a;border-color:#b4232a}
- #habits,#goods{display:none} aside.th #habits,aside.tg #goods{display:block} aside.th #organsPane,aside.tg #organsPane{display:none}
- .tabs button[data-t="goods"].on{background:#2f7d4f;border-color:#2f7d4f}
- #habits p.intro,#goods p.intro{font-size:13px;color:var(--muted);margin:2px 0 10px}
+ .tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--bg2);border:1px solid var(--line);padding:4px;border-radius:14px;position:sticky;top:-16px;z-index:2}
+ .tabs button{flex:1;padding:8px 10px;border:0;background:transparent;border-radius:10px;font-size:14px;cursor:pointer;color:var(--muted);font-weight:500;transition:all .2s var(--ease)}
+ .tabs button:hover{color:var(--ink)}
+ .tabs button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+ .tabs button[data-t="habits"].on{color:var(--bad)}
+ .tabs button[data-t="goods"].on{color:var(--good)}
+ #habits,#goods{display:none} aside.th #habits,aside.tg #goods{display:block;animation:rise .35s var(--ease) both} aside.th #organsPane,aside.tg #organsPane{display:none}
+ #habits p.intro,#goods p.intro{font-size:13px;color:var(--muted);margin:0 4px 12px;line-height:1.7}
  #habits ul,#goods ul{grid-template-columns:1fr}
- #habits a,#goods a{align-items:flex-start}
- #habits a svg{color:#b4232a;background:#fbeeee;border-radius:8px;padding:3px;width:30px;height:30px}
- #habits .orgs,#goods .orgs{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.5}
- #goods a svg{color:#2f7d4f;background:#eaf4ee;border-radius:8px;padding:3px;width:30px;height:30px}
- #goods .n{margin-left:auto;font-size:11px;color:#2f7d4f;background:#eaf4ee;border-radius:20px;padding:1px 8px;white-space:nowrap;font-style:normal}
- #habits .n{margin-left:auto;font-size:11px;color:#b4232a;background:#fbeeee;border-radius:20px;padding:1px 8px;white-space:nowrap;font-style:normal}
- footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 30px;line-height:1.8}
+ #habits a,#goods a{align-items:flex-start;padding:12px}
+ #habits a svg,#goods a svg{width:38px;height:38px;padding:6px;border-radius:12px}
+ #habits a svg{color:var(--bad);background:var(--bad-soft)} #goods a svg{color:var(--good);background:var(--good-soft)}
+ #habits a:hover{border-color:color-mix(in srgb,var(--bad) 35%,transparent)} #goods a:hover{border-color:color-mix(in srgb,var(--good) 35%,transparent)}
+ #habits span,#goods span{font-size:15px}
+ #habits .orgs,#goods .orgs{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.6;font-weight:400}
+ #habits .n,#goods .n{margin-left:auto;font-size:11px;border-radius:999px;padding:2px 9px;white-space:nowrap;font-style:normal;font-weight:600;flex:none}
+ #habits .n{color:var(--bad);background:var(--bad-soft)} #goods .n{color:var(--good);background:var(--good-soft)}
+ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 20px 36px;line-height:1.9;max-width:900px;margin:0 auto}
  footer a{color:var(--muted)}
 </style>
 </head>
 <body>
-<header>
- <h1>Body-Nature · 人体器官知识库</h1>
- <p id="count"></p>
+<div class="topbar"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7.5v7M7 10l5-1.5 5 1.5M9.5 21l2.5-6.5 2.5 6.5"/></svg></span><span><b>Body-Nature</b><small>人体器官知识库</small></span></a><span class="sp"></span><button class="iconbtn" id="theme" title="切换深色 / 浅色"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+<header class="hero">
+ <div><h1>了解身体，<em>长期主义</em>地照顾它</h1><p id="count"></p></div>
+ <div class="stats" id="stats"></div>
 </header>
 <div class="wrap">
  <section class="stage m3d" id="stage">
@@ -99,7 +115,7 @@
  <aside id="aside">
   <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="habits">坏习惯</button><button data-t="goods">好习惯</button></div>
   <div id="organsPane">
-   <input id="q" placeholder="搜索：脖子、肚子、近视、熬夜、yao…" autocomplete="off">
+   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="搜索：脖子、肚子、近视、熬夜、yao…" autocomplete="off"></label>
    <div id="list"></div>
   </div>
   <div id="habits">
@@ -188,7 +204,15 @@ function list(q) {
 }
 document.getElementById('q').oninput = function (e) { list(e.target.value.trim().toLowerCase()); };
 document.getElementById('legend').innerHTML = Object.keys(SYSTEMS).map(function (k) { return '<span><i style="background:' + SYSTEMS[k].color + '"></i>' + SYSTEMS[k].name + '</span>'; }).join('');
-document.getElementById('count').textContent = '已收录 ' + ORGANS.length + ' 个器官与部位、' + HABITS.filter(function (h) { return h.kind !== 'good'; }).length + ' 个坏习惯、' + HABITS.filter(function (h) { return h.kind === 'good'; }).length + ' 个好习惯 · 点击人体或右侧列表查看如何保护与提升';
+document.getElementById('count').textContent = '从头发到脚，每个部位一篇：它在哪、做什么、怎么保护和提升。点击人体或右侧列表开始。';
+(function () {
+  var bad = HABITS.filter(function (h) { return h.kind !== 'good'; }).length, good = HABITS.length - bad;
+  document.getElementById('stats').innerHTML = '<div class="stat org"><b>' + ORGANS.length + '</b><span>器官与部位</span></div><div class="stat bad"><b>' + bad + '</b><span>伤害身体的习惯</span></div><div class="stat good"><b>' + good + '</b><span>好习惯与好食物</span></div>';
+})();
+document.getElementById('theme').onclick = function () {
+  var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; localStorage.setItem('bn-theme', t);
+};
 render(); list('');
 
 // ---- 3D / 2D 切换 ----
