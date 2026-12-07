@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+ #card{width:1200px;padding:44px 48px 40px;box-sizing:border-box;background:linear-gradient(160deg,#eef7f2,#f7faf8 60%);color:#17201e}
+ .head{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+ .badge{width:72px;height:72px;border-radius:22px;background:#2f7d4f1a;display:grid;place-items:center}
+ .badge svg{width:50px;height:50px;color:#2f7d4f}
+ h1{margin:0;font-size:40px;letter-spacing:2px}
+ .sub{color:#5d6b68;font-size:19px;margin-top:4px}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+ .s{background:#fff;border:1px solid rgba(23,32,30,.08);border-radius:22px;padding:20px 20px 18px;box-shadow:0 10px 30px -14px rgba(20,30,28,.18)}
+ .s .n{display:flex;align-items:center;gap:12px}
+ .s .n i{font-style:normal;width:34px;height:34px;border-radius:999px;background:#2f7d4f;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+ .s .n b{font-size:46px;color:#2f7d4f;line-height:1}
+ .s p{margin:12px 0 0;font-size:18px;line-height:1.55;color:#33403d}
+ .s.tip{background:#2f7d4f;color:#fff;border:0}
+ .s.tip p{color:#e9f5ee} .s.tip b{color:#fff;font-size:24px}
+ .foot{margin-top:20px;font-size:15px;color:#8a9693;text-align:right}
+</style></head><body>
+<div id="card">
+ <div class="head"><div class="badge" id="badge"></div><div><h1>七步洗手法</h1><div class="sub">流水打湿 → 抹肥皂 → 7 步揉搓（至少 20 秒）→ 流水冲净 → 擦干</div></div></div>
+ <div class="grid" id="g"></div>
+ <div class="foot">参照 WHO 洗手步骤 · Body-Nature 人体器官知识库</div>
+</div>
+<script src="../assets/icons/icons.js"></script>
+<script>
+var S=[['内','掌心对掌心，相互揉搓'],['外','掌心搓另一只手的手背，手指交叉，两手交换'],['夹','掌心相对，十指交叉，沿指缝来回搓'],['弓','弯曲手指，指背在另一掌心里转动搓'],['大','握住另一只手的大拇指旋转搓，两手交换'],['立','五个指尖并拢，在另一掌心里旋转搓'],['腕','握住另一只手的手腕旋转搓，两手交换']];
+document.getElementById('badge').innerHTML='<svg viewBox="0 0 48 48">'+ICONS['wash-hands']+'</svg>';
+document.getElementById('g').innerHTML=S.map(function(x,i){return '<div class="s"><div class="n"><i>'+(i+1)+'</i><b>'+x[0]+'</b></div><p>'+x[1]+'</p></div>'}).join('')+
+ '<div class="s tip"><div class="n"><b>记口诀</b></div><p>内、外、夹、弓、大、立、腕<br>饭前便后、回家后、咳嗽后都要洗</p></div>';
+document.title='ready';
+</script></body></html>

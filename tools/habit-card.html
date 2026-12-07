@@ -24,15 +24,15 @@
 var id=new URLSearchParams(location.search).get('id');
 var h=HABITS.filter(function(x){return x.id===id})[0];
 var byId={};ORGANS.forEach(function(o){byId[o.id]=o});
-var good=h.kind==='good',R=document.documentElement.style;
-R.setProperty('--k',good?'#2f7d4f':'#b4232a');R.setProperty('--k2',good?'#2f7d4f1a':'#b4232a1a');R.setProperty('--bg',good?'#e6f1ea':'#f3e9e9');R.setProperty('--chip',good?'#eaf4ee':'#f6eeee');R.setProperty('--chipc',good?'#2d4a38':'#5a3a3c');
-document.getElementById('kick').textContent=good?'好习惯与好食物':'伤害身体的习惯';
+var good=h.kind==='good',pos=h.kind==='posture',R=document.documentElement.style;
+var P=pos?['#4f5bd5','#4f5bd51a','#e9eafb','#eef0fc','#33386e']:good?['#2f7d4f','#2f7d4f1a','#e6f1ea','#eaf4ee','#2d4a38']:['#b4232a','#b4232a1a','#f3e9e9','#f6eeee','#5a3a3c'];R.setProperty('--k',P[0]);R.setProperty('--k2',P[1]);R.setProperty('--bg',P[2]);R.setProperty('--chip',P[3]);R.setProperty('--chipc',P[4]);
+document.getElementById('kick').textContent=pos?'体态':good?'好习惯与好食物':'伤害身体的习惯';
 var s=document.getElementById('s');
 var r=BodyMap.draw(s,{view:'front',base:'../',only:h.organs});
 r.image.setAttribute('opacity','.6');
 s.setAttribute('viewBox','80 20 1205 2020');
 document.getElementById('badge').innerHTML='<svg viewBox="0 0 48 48">'+(ICONS[h.icon]||'')+'</svg>';
 document.getElementById('t').textContent=h.name;document.getElementById('en').textContent=h.en;
-document.getElementById('chips').innerHTML='<span style="background:var(--k);color:#fff">'+(good?'受益 ':'影响 ')+h.organs.length+' 个部位</span>'+h.organs.map(function(i){return '<span>'+byId[i].name+'</span>'}).join('');
+document.getElementById('chips').innerHTML='<span style="background:var(--k);color:#fff">'+(pos?'涉及 ':good?'受益 ':'影响 ')+h.organs.length+' 个部位</span>'+h.organs.map(function(i){return '<span>'+byId[i].name+'</span>'}).join('');
 document.title='ready';
 </script></body></html>

@@ -6,7 +6,7 @@ window.ALIASES = {
   "face-skin": "lianbu pifu 脸 面部 皮肤 痘痘 青春痘 粉刺 痤疮 皱纹 护肤 毛孔 斑 色斑 黑眼圈 skin",
   "eyes": "yanjing 眼 眼珠 视力 近视 远视 老花 干眼 眼睛干 散光 白内障 青光眼 eye",
   "ears": "erduo 耳 听力 耳鸣 耳聋 耳屎 中耳炎 ear",
-  "nose": "bizi 鼻 鼻子 呼吸 鼻炎 鼻塞 过敏 打鼾 打呼噜 口呼吸",
+  "nose": "bizi 打鼾 张嘴睡觉 口呼吸 鼻 鼻子 呼吸 鼻炎 鼻塞 过敏 打鼾 打呼噜 口呼吸",
   "lips": "zuichun 嘴 唇 嘴巴 嘴唇干 口唇 唇裂",
   "teeth": "yachi 牙 牙齿 蛀牙 龋齿 牙疼 牙痛 刷牙 智齿 tooth",
   "gums": "yaying 牙床 牙周 牙周炎 牙龈出血 牙龈萎缩 口臭",
@@ -63,6 +63,15 @@ window.ALIASES = {
   "nuts": "jianguo 坚果 核桃 杏仁 腰果 开心果 花生 零食",
   "exercise": "yundong 运动 锻炼 健身 跑步 快走 走路 步数 力量训练 撸铁 游泳 骑车 workout",
   "vegetables": "shucai shuiguo 蔬菜 水果 青菜 全谷物 粗粮 杂粮 膳食纤维 纤维 饮食 健康饮食",
+  "toilet-sitting": "cesuo dabian 厕所 上厕所 大便 拉屎 马桶 蹲坑 痔疮 便秘 便血 肛门 玩手机 久坐",
+  "handwashing": "xishou 洗手 七步洗手法 手卫生 肥皂 洗手液 免洗 病菌 细菌 传染",
+  "nasal-sleep": "bihuxi koahuxi 鼻呼吸 口呼吸 张嘴睡觉 打鼾 打呼噜 嘴贴 封嘴 睡眠呼吸暂停 口干",
+  "brushing": "shuaya yaxian 刷牙 牙刷 牙膏 牙线 牙间刷 冲牙器 含氟 巴氏刷牙法 口臭 蛀牙 洗牙",
+  "forward-head": "titai ditou 体态 低头 低头族 头前伸 乌龟颈 颈前伸 富贵包 玩手机 颈椎",
+  "rounded-shoulders": "titai yuanjian tuobei 体态 圆肩 驼背 含胸 弓背 高低肩 肩膀内扣",
+  "pelvic-tilt": "titai pengu 体态 骨盆前倾 骨盆 塌腰 翘臀 小肚子 腰酸",
+  "crossed-legs": "titai erlangtui 体态 跷二郎腿 翘二郎腿 跷腿 坐姿 腿麻",
+  "shoulder-bag": "titai beibao 体态 单肩包 背包 书包 高低肩 斜挎包 包太重",
   "stress": "yali 压力 焦虑 紧张 情绪 抑郁 内耗 累 精神压力"
 };
 // 返回是否命中：先找整词（名称、英文、俗称、拼音），再退而求其次做逐字容错匹配。
