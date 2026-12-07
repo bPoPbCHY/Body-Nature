@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/sun.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>没涂防晒暴晒后第三天的肩膀：严重晒伤起水泡。童年和青少年时期晒伤次数越多，日后患黑色素瘤的风险越高。<br><small>图：Axelv / <a href="https://commons.wikimedia.org/wiki/File:Sunburn_blisters.jpg">Wikimedia Commons</a>（CC BY-SA 3.0）</small></figcaption>
+</figure>
+
 ![过度日晒影响的部位](../assets/habits/sun.jpg)
 
 *图：圆点标出的是过度日晒主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -32,3 +37,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

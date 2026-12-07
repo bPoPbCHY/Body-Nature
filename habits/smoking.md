@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/smoking.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>长期吸烟者的肺（尸检切面）：一个个黑洞是被破坏的肺泡（肺气肿），黑色是沉积的焦油和碳颗粒。<br><small>图：Dr. Edwin P. Ewing, Jr. / CDC / <a href="https://commons.wikimedia.org/wiki/File:Centrilobular_emphysema_865_lores.jpg">Wikimedia Commons</a>（公有领域）</small></figcaption>
+</figure>
+
 ![吸烟影响的部位](../assets/habits/smoking.jpg)
 
 *图：圆点标出的是吸烟主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -53,3 +58,4 @@ WHO 数据：烟草每年导致全球 **800 多万人死亡**，其中约 130 �
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

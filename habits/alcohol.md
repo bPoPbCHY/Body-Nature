@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/alcohol.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>酒精性肝硬化的肝脏：表面布满疙瘩一样的结节，原本柔软光滑的肝变硬、变形，这种损伤基本不可逆。<br><small>图：Amadalvarez / <a href="https://commons.wikimedia.org/wiki/File:Cirrosi_micronodular.1427.jpg">Wikimedia Commons</a>（CC BY-SA 4.0）</small></figcaption>
+</figure>
+
 ![饮酒影响的部位](../assets/habits/alcohol.jpg)
 
 *图：圆点标出的是饮酒主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -46,3 +51,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/sugar.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>严重蛀牙：糖被口腔细菌分解成酸，一点点把牙釉质蚀穿，最后变黑、崩掉。<br><small>图：Ickyvickywiki / <a href="https://commons.wikimedia.org/wiki/File:Dental_Caries_2_.jpg">Wikimedia Commons</a>（CC BY-SA 4.0）</small></figcaption>
+</figure>
+
 ![高糖饮食影响的部位](../assets/habits/sugar.jpg)
 
 *图：圆点标出的是高糖饮食主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -37,3 +42,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

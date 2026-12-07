@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/vaping.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>美国 CDC 关于“电子烟相关肺损伤（EVALI）”的示意图：2019 年美国有 2800 多人因此住院，68 人死亡。<br><small>图：CDC / <a href="https://commons.wikimedia.org/wiki/File:Lung_Injury_Associated_with_E-cigarette_or_Vaping_Products.jpg">Wikimedia Commons</a>（公有领域）</small></figcaption>
+</figure>
+
 ![电子烟影响的部位](../assets/habits/vaping.jpg)
 
 *图：圆点标出的是电子烟主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -40,3 +45,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

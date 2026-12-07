@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/screens.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>干眼症的眼睛（右半）和正常眼睛（左半）对比：盯屏幕时眨眼次数会减少一半左右，泪膜蒸发，眼睛发红、干涩。<br><small>图：Petra Sochová / <a href="https://commons.wikimedia.org/wiki/File:%C4%8Cerven%C3%A9_oko.jpg">Wikimedia Commons</a>（CC BY-SA 4.0）</small></figcaption>
+</figure>
+
 ![长时间看屏幕影响的部位](../assets/habits/screens.jpg)
 
 *图：圆点标出的是长时间看屏幕主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -34,3 +39,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

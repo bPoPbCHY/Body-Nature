@@ -63,6 +63,7 @@ index.html / viewer.html         首页与文章阅读页（纯静态，无需�
 - 3D 人体模型：[open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d)，CC BY 4.0。Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0); female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by open-anatomy-3d, CC BY 4.0. 本仓库未修改模型文件，仅重新着色显示。
 - 3D 渲染：[three.js](https://threejs.org)，MIT
 - 器官主图：[Unsplash](https://unsplash.com) 照片，[Unsplash License](https://unsplash.com/license)（可免费使用和修改），每篇文章内注明摄影师与原图链接
+- 习惯警示图：来自 [Wikimedia Commons](https://commons.wikimedia.org)（公有领域、CC0、CC BY 或 CC BY-SA），作者、许可和原图链接见每篇文章图注和 `assets/habits/photos.js`；已缩放为最长边 1500 像素。重新下载用 `tools/fetch-habit-photos.html`
 - 人体插图与肌肉区域：[js-rich-body-highlighter](https://github.com/crmapache/js-rich-body-highlighter)，MIT 许可（见 `assets/body/LICENSE-js-rich-body-highlighter.txt`）
 - 器官图标：[Health Icons](https://healthicons.org)，CC0（见 `assets/icons/LICENSE-healthicons.txt`）
 - Markdown 渲染：[marked](https://github.com/markedjs/marked)，MIT

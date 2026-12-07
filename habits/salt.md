@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/salt.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>脑出血患者的大脑切面（巴黎萨尔佩特里耶医院 1912 年标本）：深色部分是破裂血管涌出的血。长期高盐→高血压，是脑出血最主要的原因。<br><small>图：Selbymay / <a href="https://commons.wikimedia.org/wiki/File:Coupe_d%E2%80%99un_cerveau_pr%C3%A9sentant_une_h%C3%A9morragie_c%C3%A9r%C3%A9brale_avec_inondation_ventriculaire.jpg">Wikimedia Commons</a>（CC BY-SA 4.0）</small></figcaption>
+</figure>
+
 ![高盐饮食影响的部位](../assets/habits/salt.jpg)
 
 *图：圆点标出的是高盐饮食主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -35,3 +40,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

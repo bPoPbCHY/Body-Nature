@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/stress.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>斑秃（俗称“鬼剃头”）：头发成片脱落。它属于自身免疫问题，长期压力和重大精神打击常常是诱因。<br><small>图：Kevlaraz / <a href="https://commons.wikimedia.org/wiki/File:Alopecia_areata_bald_spot.jpg">Wikimedia Commons</a>（CC0）</small></figcaption>
+</figure>
+
 ![长期压力影响的部位](../assets/habits/stress.jpg)
 
 *图：圆点标出的是长期压力主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -40,3 +45,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

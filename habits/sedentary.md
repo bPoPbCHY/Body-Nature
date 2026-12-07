@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/sedentary.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>被剖开的主动脉，内壁布满动脉粥样硬化斑块。久坐不动、肥胖和高血糖都会加速这一过程，它是心梗和中风的根源。<br><small>图：CDC PHIL / <a href="https://commons.wikimedia.org/wiki/File:Atherosclerosis,_aorta,_gross_pathology_PHIL_846_lores.jpg">Wikimedia Commons</a>（公有领域）</small></figcaption>
+</figure>
+
 ![久坐不动影响的部位](../assets/habits/sedentary.jpg)
 
 *图：圆点标出的是久坐不动主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -35,3 +40,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图

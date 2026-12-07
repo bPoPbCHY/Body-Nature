@@ -6,6 +6,11 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
+<figure class="warn">
+<img src="../assets/habits/warn/sleep-loss.jpg" alt="警示图">
+<figcaption><b>⚠ 警示：</b>疲劳驾驶是车祸的重要原因：连续 17～19 小时不睡，反应能力就相当于血液酒精浓度 0.05% 的醉驾状态。<br><small>图：Shuets Udono / <a href="https://commons.wikimedia.org/wiki/File:Japanese_car_accident.jpg">Wikimedia Commons</a>（CC BY-SA 2.0）</small></figcaption>
+</figure>
+
 ![熬夜与睡眠不足影响的部位](../assets/habits/sleep-loss.jpg)
 
 *图：圆点标出的是熬夜与睡眠不足主要影响的部位（示意图），点下面的器官名可直接跳到对应文章*
@@ -37,3 +42,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：加入警示图
