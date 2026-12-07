@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![肺的位置](../../../assets/organs/lungs.png)
+![肺](../../../assets/photos/lungs.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@averey](https://unsplash.com/@averey) / [Unsplash](https://unsplash.com/photos/selective-focus-photography-of-anatomy-lungs-Pw9aFhc92P8)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![肺的位置](../../../assets/organs/lungs.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 肺负责气体交换：吸入氧气、排出二氧化碳。肺功能在 20 多岁达到顶峰后随年龄缓慢下降，**吸烟、空气污染和反复感染会显著加快这一过程**。
@@ -41,3 +49,4 @@
 
 ## 更新记录
 - 2026-12-07：按新模板重写，配图更新
+- 2026-12-07：主图换成高清照片，位置图折叠显示

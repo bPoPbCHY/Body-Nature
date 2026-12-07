@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![手臂肌肉的位置](../../../assets/organs/arms.png)
+![手臂肌肉](../../../assets/photos/arms.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@buduczki](https://unsplash.com/@buduczki) / [Unsplash](https://unsplash.com/photos/man-in-black-tank-top-with-tattoo-on-arm-XbQrJfKbAYs)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![手臂肌肉的位置](../../../assets/organs/arms.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 手臂肌肉让我们能推、拉、提、抓。握力不只是“力气大”的标志，**大型研究发现握力较低与全因死亡和心血管风险较高相关**（相关不等于因果，但它是很好的整体健康指标）[1]。
@@ -42,3 +50,4 @@ WHO 建议每周至少 2 天进行涉及主要肌群的力量训练 [2]。手臂
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![腹部核心的位置](../../../assets/organs/core.png)
+![腹部核心](../../../assets/photos/core.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@annes02](https://unsplash.com/@annes02) / [Unsplash](https://unsplash.com/photos/a-woman-in-a-black-top-is-leaning-on-a-ledge-xSu67DzS0rs)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![腹部核心的位置](../../../assets/organs/core.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 “核心”不只是腹肌，而是包裹躯干的一圈肌肉：腹直肌、腹内外斜肌、腹横肌、竖脊肌、多裂肌、膈肌和盆底肌。它们像一个“圆柱体”，负责**稳定脊柱、传递上下肢力量**。另外，腹部脂肪（腰围）是代谢健康的重要指标。
@@ -42,3 +50,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

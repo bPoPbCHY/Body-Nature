@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![盆底肌的位置](../../../assets/organs/pelvic-floor.png)
+![盆底肌](../../../assets/photos/pelvic-floor.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@aminebenmohamed](https://unsplash.com/@aminebenmohamed) / [Unsplash](https://unsplash.com/photos/a-woman-sitting-on-the-floor-holding-a-steering-wheel-Opuuyk1cn-o)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![盆底肌的位置](../../../assets/organs/pelvic-floor.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 盆底肌像一张“吊床”托住膀胱、肠道（女性还有子宫），控制排尿、排便，并参与性功能和核心稳定。男女都有盆底肌，**怀孕分娩、衰老、肥胖、慢性咳嗽便秘、前列腺手术**都可能削弱它。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![胃的位置](../../../assets/organs/stomach.png)
+![胃](../../../assets/photos/stomach.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@julientromeur](https://unsplash.com/@julientromeur) / [Unsplash](https://unsplash.com/photos/a-skeleton-with-a-purple-ring-around-its-neck-1OSlpktSvEQ)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![胃的位置](../../../assets/organs/stomach.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 胃是消化道中最宽的部分，用胃酸和消化酶初步分解食物。中国是胃癌高发国家，**幽门螺杆菌感染、高盐腌制饮食、吸烟**是重要的可干预因素。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

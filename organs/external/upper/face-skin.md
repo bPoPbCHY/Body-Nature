@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![面部皮肤的位置](../../../assets/organs/face-skin.png)
+![面部皮肤](../../../assets/photos/face-skin.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@fleuraimeekaan](https://unsplash.com/@fleuraimeekaan) / [Unsplash](https://unsplash.com/photos/woman-in-white-tank-top-w4Dj3MshHQ0)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![面部皮肤的位置](../../../assets/organs/face-skin.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 皮肤是人体最大的器官，面部皮肤直接暴露在阳光、风和污染中，也是衰老迹象最先显现的地方。管理核心：**防晒、温和清洁、保湿、规律作息、不吸烟**。
@@ -42,3 +50,4 @@
 
 ## 更新记录
 - 2026-12-07：按新模板重写，配图更新
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![头发的位置](../../../assets/organs/hair.png)
+![头发](../../../assets/photos/hair.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@alipzn](https://unsplash.com/@alipzn) / [Unsplash](https://unsplash.com/photos/topless-woman-with-eyes-closed-3w14X-Yxffk)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![头发的位置](../../../assets/organs/hair.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 头发由毛囊长出，本身是没有生命的角蛋白结构，所以“养头发”实际上是在照顾毛囊和头皮，并减少对发干的物理、化学损伤。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![大脑的位置](../../../assets/organs/brain.png)
+![大脑](../../../assets/photos/brain.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@lisaleo](https://unsplash.com/@lisaleo) / [Unsplash](https://unsplash.com/photos/a-close-up-of-a-plastic-brain-model-JkAxfH5ktpw)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![大脑的位置](../../../assets/organs/brain.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 大脑只占体重约 2%，却消耗约 20% 的能量。认知能力随年龄变化，但**约 45% 的痴呆病例与可改变的危险因素有关**，也就是说，生活方式对大脑长期健康影响很大 [1]。
@@ -50,3 +58,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![甲状腺的位置](../../../assets/organs/thyroid.png)
+![甲状腺](../../../assets/photos/thyroid.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@alancalvert](https://unsplash.com/@alancalvert) / [Unsplash](https://unsplash.com/photos/woman-in-red-and-white-dress-DuEHkSHvXUQ)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![甲状腺的位置](../../../assets/organs/thyroid.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 甲状腺是颈前部的蝴蝶形腺体，分泌的甲状腺激素调节新陈代谢、心率、体温和能量水平。甲状腺问题很常见，女性更多见。
@@ -39,3 +47,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

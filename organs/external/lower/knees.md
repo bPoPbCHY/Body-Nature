@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![膝关节的位置](../../../assets/organs/knees.png)
+![膝关节](../../../assets/photos/knees.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@sezha72](https://unsplash.com/@sezha72) / [Unsplash](https://unsplash.com/photos/human-legs-bent-at-knees-_XxH_mV8dnk)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![膝关节的位置](../../../assets/organs/knees.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 膝关节是人体最大、最复杂的关节之一，承受走路时约 2–3 倍、上下楼时更多倍的体重负荷。膝骨关节炎非常常见，而**加强大腿肌肉和控制体重**是保护膝盖最有效的两件事。
@@ -41,3 +49,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

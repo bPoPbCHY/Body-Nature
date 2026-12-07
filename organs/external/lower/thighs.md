@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![大腿肌肉的位置](../../../assets/organs/thighs.png)
+![大腿肌肉](../../../assets/photos/thighs.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@sporlab](https://unsplash.com/@sporlab) / [Unsplash](https://unsplash.com/photos/pair-of-blue-and-white-adidas-running-shoes-XiZ7pRvCzro)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![大腿肌肉的位置](../../../assets/organs/thighs.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 大腿肌肉是人体最大的肌群之一，负责走、跑、跳、蹲、起立。大腿力量和肌肉量对**血糖代谢、膝关节保护以及年老后的独立生活能力**都非常重要。
@@ -47,3 +55,4 @@ WHO 建议：成人每周 150–300 分钟中等强度有氧活动，加上每�
 
 ## 更新记录
 - 2026-12-07：按新模板重写，配图更新
+- 2026-12-07：主图换成高清照片，位置图折叠显示

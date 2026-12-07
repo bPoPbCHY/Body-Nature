@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![大肠的位置](../../../assets/organs/large-intestine.png)
+![大肠](../../../assets/photos/large-intestine.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@dosejuice](https://unsplash.com/@dosejuice) / [Unsplash](https://unsplash.com/photos/sliced-fruit-and-vegetables-sTPy-oeA3h0)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![大肠的位置](../../../assets/organs/large-intestine.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 大肠（结肠和直肠）吸收水分、形成粪便，也是肠道菌群最主要的“居所”。**结直肠癌是中国常见癌症之一，但通过筛查可以早发现甚至预防**（切除息肉可阻止其癌变）。
@@ -39,3 +47,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![肩部的位置](../../../assets/organs/shoulders.png)
+![肩部](../../../assets/photos/shoulders.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@lgnwvr](https://unsplash.com/@lgnwvr) / [Unsplash](https://unsplash.com/photos/a-woman-holding-two-dumbs-in-her-hands-V2F0K0FuwPM)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![肩部的位置](../../../assets/organs/shoulders.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 肩关节是人体活动范围最大的关节，代价是稳定性较差，主要依靠周围肌肉（尤其是肩袖）来稳定。肩部力量好，提重物、举手过头、游泳打球都更安全。
@@ -43,3 +51,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

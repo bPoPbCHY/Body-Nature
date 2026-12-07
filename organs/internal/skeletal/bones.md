@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![骨骼与骨密度的位置](../../../assets/organs/bones.png)
+![骨骼与骨密度](../../../assets/photos/bones.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@www_minimalist_art](https://unsplash.com/@www_minimalist_art) / [Unsplash](https://unsplash.com/photos/skeleton-resting-its-head-on-its-hand-gRHELTHBeDk)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![骨骼与骨密度的位置](../../../assets/organs/bones.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 成人约有 206 块骨头。骨骼是“活的”组织，一直在分解与重建。**骨量在 30 岁左右达到峰值，之后逐渐下降**，女性绝经后下降更快。骨质疏松没有症状，第一次“发现”往往就是骨折。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

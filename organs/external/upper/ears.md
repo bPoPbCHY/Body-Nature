@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![耳朵的位置](../../../assets/organs/ears.png)
+![耳朵](../../../assets/photos/ears.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@antonioaaaraujo](https://unsplash.com/@antonioaaaraujo) / [Unsplash](https://unsplash.com/photos/a-close-up-of-a-person-wearing-a-pair-of-earrings-Nudzg5imIjk)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![耳朵的位置](../../../assets/organs/ears.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 耳朵负责听觉和平衡。噪声造成的听力损伤是**永久性但可预防的**，而中年听力损失还是痴呆的可干预危险因素之一 [3]。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

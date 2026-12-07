@@ -2,7 +2,7 @@
 // 新增器官：在这里加一项，然后写对应的 md，再运行 tools/make_cards.js 生成配图。
 //
 // 字段说明
-//   id     英文短名，也是配图文件名 assets/organs/<id>.png
+//   id     英文短名，也是位置图 assets/organs/<id>.jpg 与主图 assets/photos/<id>.jpg 的文件名
 //   name   中文名            en   英文名
 //   path   md 路径
 //   layer  external 外部 / internal 内部

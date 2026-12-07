@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![舌头的位置](../../../assets/organs/tongue.png)
+![舌头](../../../assets/photos/tongue.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@silverkblack](https://unsplash.com/@silverkblack) / [Unsplash](https://unsplash.com/photos/young-woman-winks-and-sticks-tongue-out-playfully-XDUGMtqaE2E)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![舌头的位置](../../../assets/organs/tongue.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 舌头是一块由多组肌肉构成的灵活器官，负责味觉、咀嚼、吞咽和说话。它的外观也常常能反映口腔卫生和一些健康问题。
@@ -37,3 +45,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

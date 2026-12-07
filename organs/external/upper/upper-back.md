@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![背部肌肉的位置](../../../assets/organs/upper-back.png)
+![背部肌肉](../../../assets/photos/upper-back.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@nigelm23](https://unsplash.com/@nigelm23) / [Unsplash](https://unsplash.com/photos/topless-man-with-black-background-_nUKpvm9I0w)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![背部肌肉的位置](../../../assets/organs/upper-back.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 背部肌肉是身体“拉”的引擎，也是对抗久坐、低头造成的圆肩驼背的关键。很多人练胸多、练背少，导致肌力失衡。
@@ -41,3 +49,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

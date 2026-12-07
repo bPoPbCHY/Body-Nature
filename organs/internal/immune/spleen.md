@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![脾脏的位置](../../../assets/organs/spleen.png)
+![脾脏](../../../assets/photos/spleen.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@unkn0wncat](https://unsplash.com/@unkn0wncat) / [Unsplash](https://unsplash.com/photos/brown-and-beige-floral-boots-RkdEJR2z6pM)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![脾脏的位置](../../../assets/organs/spleen.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 脾脏是人体最大的淋巴器官，负责过滤血液、清除衰老的红细胞，并在对抗某些细菌感染中发挥重要作用。它平时默默工作，最需要注意的是**外伤保护**和**脾切除后的感染预防**。
@@ -37,3 +45,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![足部的位置](../../../assets/organs/feet.png)
+![足部](../../../assets/photos/feet.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@janromero](https://unsplash.com/@janromero) / [Unsplash](https://unsplash.com/photos/person-foot-on-brown-rock-DL4DDQb8yjc)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![足部的位置](../../../assets/organs/feet.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 每只脚有 26 块骨头、30 多个关节和 100 多条肌肉、肌腱、韧带，一生中要走过很长的路。足部问题会影响走路姿势，连带膝、髋和腰。**糖尿病人的足部护理尤其关键**。
@@ -41,3 +49,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

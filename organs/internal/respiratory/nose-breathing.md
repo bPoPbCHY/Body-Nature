@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![鼻子与鼻呼吸的位置](../../../assets/organs/nose.png)
+![鼻子与鼻呼吸](../../../assets/photos/nose.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@zulfugarkarimov](https://unsplash.com/@zulfugarkarimov) / [Unsplash](https://unsplash.com/photos/close-up-profile-of-a-womans-mouth-and-chin-cGUuNMJvkmE)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![鼻子与鼻呼吸的位置](../../../assets/organs/nose.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 鼻子是呼吸的第一道关口。安静状态下用鼻子呼吸，空气经过鼻腔被**过滤、加温、加湿**后再进入肺部；鼻子也负责嗅觉。
@@ -41,3 +49,4 @@
 
 ## 更新记录
 - 2026-12-07：按新模板重写，配图更新
+- 2026-12-07：主图换成高清照片，位置图折叠显示

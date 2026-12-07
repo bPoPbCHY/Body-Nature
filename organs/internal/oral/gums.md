@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![牙龈的位置](../../../assets/organs/gums.png)
+![牙龈](../../../assets/photos/gums.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@dentistozkanguner](https://unsplash.com/@dentistozkanguner) / [Unsplash](https://unsplash.com/photos/close-up-of-a-persons-mouth-oJFXtJPV9Pg)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![牙龈的位置](../../../assets/organs/gums.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 牙龈和下方的牙周组织把牙齿固定在颌骨上。**牙周病是成年人失牙的主要原因**，早期（牙龈炎）可逆，发展成牙周炎后骨质流失通常不可逆。
@@ -37,3 +45,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

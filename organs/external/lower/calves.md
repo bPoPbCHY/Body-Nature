@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![小腿的位置](../../../assets/organs/calves.png)
+![小腿](../../../assets/photos/calves.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@brechtcorbeel](https://unsplash.com/@brechtcorbeel) / [Unsplash](https://unsplash.com/photos/detailed-anatomical-view-of-human-leg-muscles-and-bones-Y_jgGGI56lo)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![小腿的位置](../../../assets/organs/calves.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 小腿肌肉被称为“第二心脏”：它们收缩时挤压深静脉，把血液泵回心脏。小腿力量还决定了走路推进、跑跳和平衡能力。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

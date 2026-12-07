@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![手与手腕的位置](../../../assets/organs/hands-wrists.png)
+![手与手腕](../../../assets/photos/hands-wrists.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@thephotographermom](https://unsplash.com/@thephotographermom) / [Unsplash](https://unsplash.com/photos/a-close-up-of-a-person-with-a-wrist-tattoo-SE7gaKWKw2k)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![手与手腕的位置](../../../assets/organs/hands-wrists.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 双手由 27 块骨头（每只手）和大量小肌肉、肌腱、神经组成，是最精细的工具。手的健康包括：**灵活、有力、干净、无痛**。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

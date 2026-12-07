@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![胸部肌肉的位置](../../../assets/organs/chest.png)
+![胸部肌肉](../../../assets/photos/chest.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@gardpro](https://unsplash.com/@gardpro) / [Unsplash](https://unsplash.com/photos/a-man-doing-push-ups-in-a-gym-qlid9Lys8r0)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![胸部肌肉的位置](../../../assets/organs/chest.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 胸部肌肉主要是胸大肌和胸小肌，负责推的动作和手臂内收。良好的胸肌力量对日常推门、从地上撑起身体、保护肩关节都有帮助。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

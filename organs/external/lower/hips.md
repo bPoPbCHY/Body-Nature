@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![髋关节的位置](../../../assets/organs/hips.png)
+![髋关节](../../../assets/photos/hips.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@gmb](https://unsplash.com/@gmb) / [Unsplash](https://unsplash.com/photos/a-man-sitting-on-the-floor-doing-a-yoga-pose-awmtK7YypaA)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![髋关节的位置](../../../assets/organs/hips.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 髋关节是连接躯干和下肢的“球窝关节”，承受着体重的数倍负荷。对老年人来说，**髋部骨折是最严重的跌倒后果之一**；对久坐人群来说，髋部灵活度下降常带来腰痛和动作代偿。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

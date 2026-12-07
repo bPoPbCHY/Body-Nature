@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![臀部肌肉的位置](../../../assets/organs/glutes.png)
+![臀部肌肉](../../../assets/photos/glutes.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@wolfart32](https://unsplash.com/@wolfart32) / [Unsplash](https://unsplash.com/photos/athletic-woman-in-pink-performs-a-deep-squat-outdoors-JrtgvmKrmfM)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![臀部肌肉的位置](../../../assets/organs/glutes.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 臀部肌肉是人体最强大的肌群之一，负责站起、爬楼、跑跳，也稳定骨盆和膝关节。久坐会让臀肌“沉睡”，与腰痛、膝痛常有关联。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

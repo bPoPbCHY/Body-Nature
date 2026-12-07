@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![器官名称的位置](../../../assets/organs/<id>.png)
+![器官名称](../../../assets/photos/<id>.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@作者](https://unsplash.com/@作者) / [Unsplash](照片页面链接)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![器官名称的位置](../../../assets/organs/<id>.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 一两句话：这是什么，为什么值得长期管理。

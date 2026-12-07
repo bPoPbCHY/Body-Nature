@@ -23,7 +23,9 @@ organs/
                                  digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
 assets/body/                     人体插图与肌肉区域数据、绘图脚本
 assets/icons/                    器官图标
-assets/organs/<id>.png           每个器官的配图（自动生成）
+assets/photos/<id>.jpg           每个器官的主图（Unsplash 高清照片，1500×1000）
+assets/photos/photos.js          主图来源清单（作者、原图链接）
+assets/organs/<id>.jpg           每个器官在人体上的位置图（自动生成）
 tools/make_cards.js              配图生成脚本
 template.md                      新器官模板
 index.html / viewer.html         首页与文章阅读页（纯静态，无需构建）
@@ -32,8 +34,9 @@ index.html / viewer.html         首页与文章阅读页（纯静态，无需�
 ## 新增一个器官
 1. 在 `organs.js` 的 `ORGANS` 里加一项：`id`、中英文名、md 路径、外部/内部、上/下半身、区域、系统、在人体图上的位置（`spots` 坐标或 `muscles` 肌肉分组）、图标。
 2. 复制 `template.md` 到对应目录，填写内容。
-3. 生成配图：`python3 -m http.server 8123` 后运行 `node tools/make_cards.js <id>`（需要 `npm i playwright`）。
-4. 提交，例如 `docs: 新增 脾脏`。
+3. 主图：在 Unsplash 挑一张图，把原图地址、照片页面、作者写进 `assets/photos/photos.js`，打开 `tools/fetch-photos.html` 一键下载后裁成 1500×1000 放进 `assets/photos/`。
+4. 位置图：`python3 -m http.server 8123` 后运行 `node tools/make_cards.js <id>`（需要 `npm i playwright`）。
+5. 提交，例如 `docs: 新增 脾脏`。
 
 ## 内容原则
 - 健康建议必须有可靠来源（WHO、各国卫生机构、专业学会指南、同行评审研究），不确定的写“证据有限”，不编造。
@@ -42,6 +45,7 @@ index.html / viewer.html         首页与文章阅读页（纯静态，无需�
 - 每篇末尾维护“更新记录”；审阅确认后把状态改为“已审阅”。
 
 ## 图片与许可
+- 器官主图：[Unsplash](https://unsplash.com) 照片，[Unsplash License](https://unsplash.com/license)（可免费使用和修改），每篇文章内注明摄影师与原图链接
 - 人体插图与肌肉区域：[js-rich-body-highlighter](https://github.com/crmapache/js-rich-body-highlighter)，MIT 许可（见 `assets/body/LICENSE-js-rich-body-highlighter.txt`）
 - 器官图标：[Health Icons](https://healthicons.org)，CC0（见 `assets/icons/LICENSE-healthicons.txt`）
 - Markdown 渲染：[marked](https://github.com/markedjs/marked)，MIT

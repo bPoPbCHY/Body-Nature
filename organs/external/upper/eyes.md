@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![眼睛的位置](../../../assets/organs/eyes.png)
+![眼睛](../../../assets/photos/eyes.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：Unsplash 摄影师 / [Unsplash](https://unsplash.com/photos/selective-focus-of-blue-eyed-person-UbJMy92p8wk)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![眼睛的位置](../../../assets/organs/eyes.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 眼睛把光线转化为神经信号，是我们获取外界信息最主要的感官。长期管理的重点：**用眼习惯、防紫外线、定期检查、控制全身慢病**。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![血管与血压的位置](../../../assets/organs/blood-vessels.png)
+![血管与血压](../../../assets/photos/blood-vessels.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@mockupgraphics](https://unsplash.com/@mockupgraphics) / [Unsplash](https://unsplash.com/photos/blood-pressure-monitor-with-grey-cuff-i1iqQRLULlg)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![血管与血压的位置](../../../assets/organs/blood-vessels.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 血管网络把血液输送到全身每个细胞，总长度可绕地球两圈以上。**高血压**是血管最大的敌人，它通常没有症状，却是中风、心梗、肾衰竭的主要危险因素，被称为“沉默的杀手” [1]。
@@ -43,3 +51,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

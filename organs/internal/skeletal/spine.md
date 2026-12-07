@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![脊柱与下背的位置](../../../assets/organs/spine.png)
+![脊柱与下背](../../../assets/photos/spine.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@chuttersnap](https://unsplash.com/@chuttersnap) / [Unsplash](https://unsplash.com/photos/white-and-yellow-ice-cream-with-cone-1eL99eGXp0g)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![脊柱与下背的位置](../../../assets/organs/spine.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 脊柱由 33 块左右的椎骨和椎间盘构成，既要承重、又要活动，还要保护脊髓。腰痛是全球导致失能的首要原因之一，但**大多数腰痛不是严重疾病，保持活动比卧床休息恢复得更好** [1][2]。
@@ -41,3 +49,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

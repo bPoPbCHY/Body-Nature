@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![胆囊的位置](../../../assets/organs/gallbladder.png)
+![胆囊](../../../assets/photos/gallbladder.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@aakashdhage](https://unsplash.com/@aakashdhage) / [Unsplash](https://unsplash.com/photos/a-detailed-diagram-of-the-human-digestive-system-bye_nDbQqEw)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![胆囊的位置](../../../assets/organs/gallbladder.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 胆囊是储存和浓缩胆汁的小囊，进食（尤其是油脂）后收缩，把胆汁排入肠道帮助消化脂肪。最常见的问题是**胆结石**。
@@ -37,3 +45,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![咽喉与声带的位置](../../../assets/organs/throat-voice.png)
+![咽喉与声带](../../../assets/photos/throat-voice.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@othentikisra](https://unsplash.com/@othentikisra) / [Unsplash](https://unsplash.com/photos/bokeh-photography-of-condenser-microphone-Y20JJ_ddy9M)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![咽喉与声带的位置](../../../assets/organs/throat-voice.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 咽喉是呼吸和吞咽的共同通道，喉部的声带通过振动发声。教师、销售、主播等用嗓多的人尤其需要“护嗓”。
@@ -38,3 +46,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

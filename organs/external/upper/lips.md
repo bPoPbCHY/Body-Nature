@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![嘴唇的位置](../../../assets/organs/lips.png)
+![嘴唇](../../../assets/photos/lips.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@justatony](https://unsplash.com/@justatony) / [Unsplash](https://unsplash.com/photos/a-close-up-of-a-womans-lips-and-nose-iVGmPVoi8Rk)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![嘴唇的位置](../../../assets/organs/lips.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 嘴唇的皮肤很薄、没有皮脂腺和汗腺，因此容易干裂、晒伤。下唇长期日晒还是唇部皮肤癌的高发部位。
@@ -36,3 +44,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![胰腺的位置](../../../assets/organs/pancreas.png)
+![胰腺](../../../assets/photos/pancreas.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@towfiqu999999](https://unsplash.com/@towfiqu999999) / [Unsplash](https://unsplash.com/photos/white-digital-device-beside-white-pen-ZJaK9jQXeDA)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![胰腺的位置](../../../assets/organs/pancreas.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 胰腺有两种身份：**外分泌**——分泌消化酶帮助消化蛋白质、脂肪和碳水；**内分泌**——胰岛分泌胰岛素和胰高血糖素调节血糖。因此它与消化和糖尿病都密切相关。
@@ -40,3 +48,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

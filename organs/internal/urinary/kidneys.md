@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![肾脏的位置](../../../assets/organs/kidneys.png)
+![肾脏](../../../assets/photos/kidneys.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@averey](https://unsplash.com/@averey) / [Unsplash](https://unsplash.com/photos/kidney-scale-model-in-hand-sRXCFkJahGk)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![肾脏的位置](../../../assets/organs/kidneys.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 两个肾脏每天过滤约 180 升血液，排出废物和多余水分，还调节血压、维持电解质平衡、促进红细胞生成和骨骼健康。慢性肾病早期几乎没有症状，**很多人在肾功能已经大量丧失后才发现** [1]。
@@ -39,3 +47,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

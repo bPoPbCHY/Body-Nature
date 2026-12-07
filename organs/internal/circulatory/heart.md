@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![心脏的位置](../../../assets/organs/heart.png)
+![心脏](../../../assets/photos/heart.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@heyquilia](https://unsplash.com/@heyquilia) / [Unsplash](https://unsplash.com/photos/anatomical-human-heart-model-MEbT27ZrtdE)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![心脏的位置](../../../assets/organs/heart.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 心脏是一个拳头大小的肌肉泵，每天跳动约 10 万次。心血管疾病是中国和全球居民的首要死因，但**大部分风险来自可以改变的生活方式和指标**。
@@ -45,3 +53,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

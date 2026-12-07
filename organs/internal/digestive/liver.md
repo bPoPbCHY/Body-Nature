@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![肝脏的位置](../../../assets/organs/liver.png)
+![肝脏](../../../assets/photos/liver.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@europeana](https://unsplash.com/@europeana) / [Unsplash](https://unsplash.com/photos/a-drawing-of-a-human-head-and-neck-_TmpQnqS2ng)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![肝脏的位置](../../../assets/organs/liver.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 肝脏是人体最大的实质器官，承担 500 多种功能：代谢营养、解毒、合成蛋白质、分泌胆汁、储存糖原。肝脏“不会喊痛”，很多肝病早期没有症状，所以**定期检查和预防**尤其重要。
@@ -39,3 +47,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示

@@ -6,9 +6,17 @@
 >
 > 本文仅供学习，不能替代医生的诊断和治疗。
 
-![膀胱的位置](../../../assets/organs/bladder.png)
+![膀胱](../../../assets/photos/bladder.jpg)
 
-*配图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0），由本仓库 tools/make_cards.js 生成。*
+*照片：[@manuschwendener](https://unsplash.com/@manuschwendener) / [Unsplash](https://unsplash.com/photos/clear-drinking-glass-filled-with-water-zFEY4DP4h6c)（Unsplash License）*
+
+<details><summary>在人体上的位置</summary>
+
+![膀胱的位置](../../../assets/organs/bladder.jpg)
+
+*位置图：人体插图来自 js-rich-body-highlighter（MIT），图标来自 Health Icons（CC0）。*
+
+</details>
 
 ## 概述
 膀胱是储存尿液的肌性囊袋，成人一般能储存 400–500 毫升。良好的排尿习惯、充足饮水和不吸烟，是保护膀胱的三件大事。
@@ -42,3 +50,4 @@
 
 ## 更新记录
 - 2026-12-07：创建
+- 2026-12-07：主图换成高清照片，位置图折叠显示
