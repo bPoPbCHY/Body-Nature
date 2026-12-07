@@ -13,12 +13,12 @@
 </style>
 </head>
 <body>
-<nav><a href="index.html">← 返回人体图</a></nav>
+<nav><a id="home" href="index.html">← 返回人体图</a></nav>
 <article id="c">加载中…</article>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="assets/vendor/marked.umd.js"></script>
 <script>
 const p=new URLSearchParams(location.search).get('p')||'';
-const c=document.getElementById('c');
+const c=document.getElementById('c');const home=document.getElementById('home');home.href=new URL('index.html',location.href).href;
 if(!/^organs\/[\w\-\/]+\.md$/.test(p)||p.includes('..')){c.textContent='无效的页面路径';}
 else{
  const base=document.createElement('base');base.href=new URL(p.replace(/[^\/]+$/,''),location.href).href;document.head.appendChild(base);
