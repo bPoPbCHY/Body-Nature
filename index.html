@@ -96,7 +96,7 @@
  <aside id="aside">
   <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="habits">伤害身体的习惯</button></div>
   <div id="organsPane">
-   <input id="q" placeholder="搜索器官，例如：膝、肝、牙…" autocomplete="off">
+   <input id="q" placeholder="搜索：脖子、肚子、近视、熬夜、yao…" autocomplete="off">
    <div id="list"></div>
   </div>
   <div id="habits">
@@ -112,6 +112,7 @@
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
 <script src="organs.js"></script>
 <script src="habits.js"></script>
+<script src="search.js"></script>
 <script src="assets/body/muscles.js"></script>
 <script src="assets/icons/icons.js"></script>
 <script src="assets/body/body.js"></script>
@@ -153,14 +154,18 @@ seg('view', 'view'); seg('layer', 'layer');
 function list(q) {
   var html = '';
   REGIONS_ORDER.forEach(function (rg) {
-    var items = ORGANS.filter(function (o) { return o.region === rg && (!q || (o.name + o.en + o.id).toLowerCase().indexOf(q) >= 0); });
+    var items = ORGANS.filter(function (o) { return o.region === rg && fuzzyMatch(o, q); });
     if (!items.length) return;
     html += '<h3>' + rg + '</h3><ul>' + items.map(function (o) {
       return '<li><a href="' + url(o) + '" data-id="' + o.id + '">' + iconSvg(o) + '<span>' + o.name + '<small>' + o.en + '</small></span><em class="tag">' + (o.layer === 'internal' ? '内' : '外') + '</em></a></li>';
     }).join('') + '</ul>';
   });
-  document.getElementById('list').innerHTML = html || '<p style="color:#888">没有找到</p>';
-  document.querySelectorAll('#list a').forEach(function (a) {
+  var hs = q ? HABITS.filter(function (h) { return fuzzyMatch(h, q); }) : [];
+  if (hs.length) html += '<h3 style="color:#b4232a">伤害身体的习惯</h3><ul>' + hs.map(function (h) {
+    return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '"><svg viewBox="0 0 48 48" style="color:#b4232a">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small></span></a></li>';
+  }).join('') + '</ul>';
+  document.getElementById('list').innerHTML = html || '<p style="color:#888">没有找到，换个说法试试，比如“脖子”“肚子”“熬夜”</p>';
+  document.querySelectorAll('#list a[data-id]').forEach(function (a) {
     var o = byId[a.dataset.id];
     a.onmouseenter = function () {
       var hasHere = nodes[o.id];

@@ -26,6 +26,7 @@ organs/
   external/lower/                外部·下半身：臀、髋、大腿、膝、小腿、脚踝、足
   internal/<系统>/               内部：nervous 神经、oral 口腔、respiratory 呼吸、circulatory 循环、reproductive 生殖、
                                  digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
+search.js                        模糊搜索：俗称、同义词、拼音、常见症状（想让某个词搜得到，就加在这里）
 habits.js                        伤害身体的习惯清单（名称、图标、影响的器官 id）
 habits/<id>.md                   每个习惯一篇
 assets/habits/<id>.jpg           习惯影响部位示意图（tools/make_habit_cards.js 生成）

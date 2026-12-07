@@ -52,6 +52,7 @@
 <div class="pager"><span id="prev"></span><span id="next"></span></div>
 <script src="organs.js"></script>
 <script src="habits.js"></script>
+<script src="search.js"></script>
 <script src="assets/vendor/marked.umd.js"></script>
 <script>
 var p = new URLSearchParams(location.search).get('p') || '';
@@ -96,7 +97,7 @@ function sideList(q) {
   function item(o, dot) {
     return '<a href="' + abs('viewer.html?p=' + encodeURIComponent(o.path)) + '"' + (o.path === p ? ' class="cur"' : '') + '><i style="background:' + dot + '"></i>' + o.name + '<small>' + (o.layer ? (o.layer === 'internal' ? '内' : '外') : '') + '</small></a>';
   }
-  function hit(o) { return !q || (o.name + o.en + o.id).toLowerCase().indexOf(q) >= 0; }
+  function hit(o) { return fuzzyMatch(o, q); }
   var html = '';
   REGIONS_ORDER.forEach(function (rg) {
     var items = ORGANS.filter(function (o) { return o.region === rg && hit(o); });
