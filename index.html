@@ -81,6 +81,20 @@
  #habits .orgs,#goods .orgs{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.6;font-weight:400}
  #habits .n,#goods .n{margin-left:auto;font-size:11px;border-radius:999px;padding:2px 9px;white-space:nowrap;font-style:normal;font-weight:600;flex:none}
  #habits .n{color:var(--bad);background:var(--bad-soft)} #goods .n{color:var(--good);background:var(--good-soft)}
+ .stage-head{display:flex;align-items:center;gap:12px;padding:4px 6px 12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+ .stage-head h2{margin:0;font-family:var(--serif);font-size:22px;letter-spacing:2px;color:var(--ink);white-space:nowrap}
+ .stage-head .sub{font-size:12px;color:var(--muted);letter-spacing:1px}
+ #now{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 6px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);transition:all .2s var(--ease);max-width:60%;overflow:hidden}
+ #now .ic{width:34px;height:34px;border-radius:999px;display:grid;place-items:center;background:var(--card);flex:none}
+ #now .ic svg{width:24px;height:24px}
+ #now b{font-size:17px;color:var(--ink);white-space:nowrap} #now small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #now.on{background:color-mix(in srgb,var(--oc) 14%,var(--card));border-color:var(--oc);box-shadow:0 0 0 3px color-mix(in srgb,var(--oc) 18%,transparent)}
+ #now.on b{color:var(--oc)}
+ #now .idle{font-size:13px;color:var(--muted);padding-left:8px;white-space:nowrap}
+ aside a.hot{background:color-mix(in srgb,var(--oc,var(--accent)) 16%,var(--card))!important;border-color:var(--oc,var(--accent))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--oc,var(--accent)) 22%,transparent),var(--shadow)!important;transform:translateY(-2px) scale(1.04)!important;z-index:1;position:relative}
+ aside a.hot span{color:var(--oc,var(--accent))}
+ #tip{font-size:15px;font-weight:600;padding:8px 12px 10px}
+ @media(max-width:600px){#now{max-width:none;margin-left:0} .stage-head{flex-wrap:wrap}}
  footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 20px 36px;line-height:1.9;max-width:900px;margin:0 auto}
  footer a{color:var(--muted)}
 </style>
@@ -93,6 +107,7 @@
 </header>
 <div class="wrap">
  <section class="stage m3d" id="stage">
+  <div class="stage-head"><div><h2>人体探索图</h2><div class="sub">移动鼠标认识部位 · 点击进入文章</div></div><div id="now"><span class="idle">把鼠标移到人体上试试 →</span></div></div>
   <div class="controls">
    <div class="seg" id="mode"><button data-m="3d" class="on">3D</button><button data-m="2d">2D</button></div>
    <span class="sp"></span>
@@ -148,7 +163,25 @@ function iconSvg(o) { return '<svg viewBox="0 0 48 48" style="color:' + BodyMap.
 
 function hot(id, on) {
   (nodes[id] || []).forEach(function (n) { n.classList.toggle('hot', on); });
-  var a = document.querySelector('aside a[data-id="' + id + '"]'); if (a) a.classList.toggle('hot', on);
+  markList(on ? id : null);
+}
+// 指向某个部位：标题栏显示名字，右侧列表醒目高亮并滚动到可见位置
+var nowEl = document.getElementById('now'), listScrollT = 0;
+function markList(id, fromList) {
+  document.querySelectorAll('#list a.hot').forEach(function (a) { if (a.dataset.id !== id) a.classList.remove('hot'); });
+  var o = id && byId[id];
+  if (!o) { nowEl.classList.remove('on'); nowEl.innerHTML = '<span class="idle">把鼠标移到人体上试试 →</span>'; return; }
+  nowEl.style.setProperty('--oc', BodyMap.color(o)); nowEl.classList.add('on');
+  nowEl.innerHTML = '<span class="ic" style="color:' + BodyMap.color(o) + '"><svg viewBox="0 0 48 48">' + (ICONS[o.icon] || '') + '</svg></span><span style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><b>' + o.name + '</b><small>' + o.en + ' · ' + o.region + '</small></span>';
+  var a = document.querySelector('#list a[data-id="' + id + '"]'); if (!a) return;
+  a.classList.add('hot');
+  if (fromList) return;
+  clearTimeout(listScrollT);
+  listScrollT = setTimeout(function () {
+    var box = document.getElementById('aside'), top = a.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    if (a.getBoundingClientRect().top < box.getBoundingClientRect().top + 110 || a.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom - 20)
+      box.scrollTo({ top: top - box.clientHeight / 2 + a.offsetHeight / 2, behavior: 'smooth' });
+  }, 120);
 }
 function render() {
   svg.setAttribute('class', 'mode-' + state.layer);
@@ -180,7 +213,7 @@ function list(q) {
     var items = ORGANS.filter(function (o) { return o.region === rg && fuzzyMatch(o, q); });
     if (!items.length) return;
     html += '<h3>' + rg + '</h3><ul>' + items.map(function (o) {
-      return '<li><a href="' + url(o) + '" data-id="' + o.id + '">' + iconSvg(o) + '<span>' + o.name + '<small>' + o.en + '</small></span><em class="tag">' + (o.layer === 'internal' ? '内' : '外') + '</em></a></li>';
+      return '<li><a href="' + url(o) + '" data-id="' + o.id + '" style="--oc:' + BodyMap.color(o) + '">' + iconSvg(o) + '<span>' + o.name + '<small>' + o.en + '</small></span><em class="tag">' + (o.layer === 'internal' ? '内' : '外') + '</em></a></li>';
     }).join('') + '</ul>';
   });
   var hs = q ? HABITS.filter(function (h) { return fuzzyMatch(h, q); }) : [];
@@ -197,7 +230,7 @@ function list(q) {
       var hasHere = nodes[o.id];
       if (!hasHere) { document.querySelector('#view button[data-v="' + o.view + '"]').click(); }
       if (state.layer !== 'all' && state.layer !== o.layer) document.querySelector('#layer button[data-l="all"]').click();
-      hot(o.id, true);
+      (nodes[o.id] || []).forEach(function (n) { n.classList.add('hot'); }); markList(o.id, true);
     };
     a.onmouseleave = function () { hot(o.id, false); };
   });
@@ -238,8 +271,7 @@ function start3d() {
       onStatus: function (t) { st.textContent = t; st.style.display = t ? 'flex' : 'none'; },
       onOrgan: function (id) { location.href = url(byId[id]); },
       onHover: function (id, e) {
-        document.querySelectorAll('aside a.hot').forEach(function (a) { a.classList.remove('hot'); });
-        if (id) { var a = document.querySelector('aside a[data-id="' + id + '"]'); if (a) a.classList.add('hot'); }
+        markList(id || null);
         showTip(id && byId[id], e);
       }
     });
