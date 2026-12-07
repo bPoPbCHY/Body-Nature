@@ -26,7 +26,8 @@ window.SYSTEMS = {
   digestive:   { name: "消化",       color: "#d98b26" },
   endocrine:   { name: "内分泌",     color: "#b0569b" },
   immune:      { name: "免疫",       color: "#5f8f2f" },
-  urinary:     { name: "泌尿与盆底", color: "#2f8f7f" }
+  urinary:     { name: "泌尿与盆底", color: "#2f8f7f" },
+  reproductive:{ name: "生殖",       color: "#c0507e" }
 };
 
 window.REGIONS_ORDER = ["头面部", "口腔", "颈部", "肩与上肢", "躯干", "胸腔内脏", "腹腔内脏", "盆腔", "下肢", "全身"];
@@ -73,8 +74,10 @@ window.ORGANS = [
   { id: "small-intestine", name: "小肠", en: "Small intestine", path: "organs/internal/digestive/small-intestine.md", layer: "internal", half: "lower", region: "腹腔内脏", sys: "digestive", view: "front", spots: [[683, 870, 50]], icon: "intestine" },
   { id: "large-intestine", name: "大肠", en: "Large intestine", path: "organs/internal/digestive/large-intestine.md", layer: "internal", half: "lower", region: "腹腔内脏", sys: "digestive", view: "front", spots: [[588, 880, 26], [778, 880, 26]], icon: "colon" },
   // ---------- 盆腔 ----------
-  { id: "bladder", name: "膀胱", en: "Bladder", path: "organs/internal/urinary/bladder.md", layer: "internal", half: "lower", region: "盆腔", sys: "urinary", view: "front", spots: [[683, 975, 28]], icon: "bladder" },
-  { id: "pelvic-floor", name: "盆底肌", en: "Pelvic floor", path: "organs/internal/urinary/pelvic-floor.md", layer: "internal", half: "lower", region: "盆腔", sys: "urinary", view: "front", spots: [[683, 1035, 24]], icon: "body" },
+  { id: "bladder", name: "膀胱", en: "Bladder", path: "organs/internal/urinary/bladder.md", layer: "internal", half: "lower", region: "盆腔", sys: "urinary", view: "front", spots: [[683, 950, 24]], icon: "bladder" },
+  { id: "male-reproductive", name: "男性生殖系统", en: "Male reproductive system", path: "organs/internal/reproductive/male.md", layer: "internal", half: "lower", region: "盆腔", sys: "reproductive", view: "front", spots: [[720, 1000, 18]], icon: "testicles" },
+  { id: "female-reproductive", name: "女性生殖系统", en: "Female reproductive system", path: "organs/internal/reproductive/female.md", layer: "internal", half: "lower", region: "盆腔", sys: "reproductive", view: "front", spots: [[646, 1000, 18]], icon: "female-reproductive_system" },
+  { id: "pelvic-floor", name: "盆底肌", en: "Pelvic floor", path: "organs/internal/urinary/pelvic-floor.md", layer: "internal", half: "lower", region: "盆腔", sys: "urinary", view: "front", spots: [[683, 1040, 18]], icon: "body" },
   // ---------- 下肢 ----------
   { id: "glutes", name: "臀部肌肉", en: "Glutes", path: "organs/external/lower/glutes.md", layer: "external", half: "lower", region: "下肢", sys: "muscle", view: "back", spots: [], muscles: ["glutes"], icon: "running" },
   { id: "hips", name: "髋关节", en: "Hips", path: "organs/external/lower/hips.md", layer: "external", half: "lower", region: "下肢", sys: "joint", view: "front", spots: [[520, 960, 34], [846, 960, 34]], icon: "joints" },

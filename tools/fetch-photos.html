@@ -3,6 +3,7 @@
 <style>body{font-family:-apple-system,"PingFang SC",sans-serif;max-width:640px;margin:60px auto;color:#1f2a2e;line-height:1.7}button{font-size:18px;padding:12px 26px;border:0;border-radius:12px;background:#2f6f5e;color:#fff;cursor:pointer}#log{margin-top:18px;font-size:13px;color:#6b7a80;white-space:pre-wrap}</style></head>
 <body>
 <h2>下载 Body-Nature 器官照片</h2>
+<p>只下载部分图片：在地址后加 <code>?ids=id1,id2</code>。</p>
 <p>点击按钮，会从 Unsplash 下载所有器官主图（每张最长边 1600 像素），打包成 <b>body-nature-photos.zip</b> 保存到“下载”文件夹。</p>
 <button id="go">一键下载</button>
 <div id="log"></div>
@@ -11,6 +12,7 @@
 <script>
 document.getElementById('go').onclick = async function () {
   var log = document.getElementById('log'), zip = new JSZip(), ids = Object.keys(PHOTOS), ok = 0;
+  var only = new URLSearchParams(location.search).get('ids'); if (only) ids = only.split(',');
   this.disabled = true;
   for (var i = 0; i < ids.length; i++) {
     var id = ids[i];

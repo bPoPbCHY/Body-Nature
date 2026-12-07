@@ -66,6 +66,11 @@ window.PHOTOS={
   "page": "https://unsplash.com/photos/person-foot-on-brown-rock-DL4DDQb8yjc",
   "author": "janromero"
  },
+ "female-reproductive": {
+  "src": "https://images.unsplash.com/photo-1715523520976-1bc0867e6f90",
+  "page": "https://unsplash.com/photos/a-pencil-drawing-of-a-bat-hanging-upside-down-JGl41dJ_ky8",
+  "author": "europeana"
+ },
  "gallbladder": {
   "src": "https://images.unsplash.com/photo-1743767587835-7a80fe384236",
   "page": "https://unsplash.com/photos/a-detailed-diagram-of-the-human-digestive-system-bye_nDbQqEw",
@@ -130,6 +135,11 @@ window.PHOTOS={
   "src": "https://images.unsplash.com/photo-1555708982-8645ec9ce3cc",
   "page": "https://unsplash.com/photos/selective-focus-photography-of-anatomy-lungs-Pw9aFhc92P8",
   "author": "averey"
+ },
+ "male-reproductive": {
+  "src": "https://images.unsplash.com/photo-1715526411331-4947f75eb25f",
+  "page": "https://unsplash.com/photos/a-pencil-drawing-of-a-breast-U66MzlWfAX4",
+  "author": "europeana"
  },
  "nails": {
   "src": "https://images.unsplash.com/photo-1630843599725-32ead7671867",

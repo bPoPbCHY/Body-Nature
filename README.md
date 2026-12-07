@@ -2,7 +2,7 @@
 
 长期维护的个人身体管理知识库：**从头发、头皮到足部，每个器官或部位一个 Markdown 文件**，包含位置配图、如何保护、如何提升、何时就医和参考资料。用 git 记录每一次迭代。
 
-目前收录 43 个部位，按 **外部 / 内部** 和 **上半身 / 下半身** 分类。
+目前收录 45 个部位，按 **外部 / 内部** 和 **上半身 / 下半身** 分类。
 
 ## 打开首页
 - 本地：在仓库根目录运行 `python3 -m http.server`，浏览器打开 http://localhost:8000
@@ -19,7 +19,7 @@ organs.js                        器官清单（首页、配图共用的唯一�
 organs/
   external/upper/                外部·上半身：头发、头皮、面部皮肤、眼、耳、唇、颈、肩、手臂、手腕、指甲、胸、核心、背
   external/lower/                外部·下半身：臀、髋、大腿、膝、小腿、脚踝、足
-  internal/<系统>/               内部：nervous 神经、oral 口腔、respiratory 呼吸、circulatory 循环、
+  internal/<系统>/               内部：nervous 神经、oral 口腔、respiratory 呼吸、circulatory 循环、reproductive 生殖、
                                  digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
 assets/body/                     人体插图与肌肉区域数据、绘图脚本
 assets/icons/                    器官图标
