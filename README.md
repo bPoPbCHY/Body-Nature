@@ -18,6 +18,20 @@
 - **全部 / 外部 / 内部器官** 图层切换（内部模式下人体变淡，显示内脏位置）
 - 肌肉区域可直接点击，其他部位用彩色圆点标出；右侧列表可搜索，悬停会在人体上高亮
 
+## 问 AI（本地模型 + 本地检索）
+首页和文章页顶栏的 **问 AI** 按钮会打开对话框，用你电脑上的大模型、根据本知识库的内容回答：
+1. 打开 Ollama（应用或终端 `ollama serve`），确认模型已下载：`ollama list`
+2. 在仓库根目录运行 `python3 -m http.server`，浏览器打开 http://localhost:8000 （不要直接双击 html 文件）
+3. 点 **问 AI**，右上角齿轮里填模型名（默认 `qwen3.8-27b-uncensored`），点“测试连接”
+
+工作方式：
+- 检索在浏览器里完成（`assets/chat.js`，BM25 关键词检索，中文按字和词组切分，支持同义词），不需要额外的向量模型；每次取最相关的几段（默认 6 段）连同问题一起发给模型
+- 回答里的 [1] [2] 可以点击，跳到对应文章；下方列出全部来源
+- 对话历史保存在**当前浏览器**的 localStorage 里（可查看、继续、删除），不会上传；换浏览器或清除网站数据后就没了
+- 在文章页提问时，默认优先参考当前这篇
+- 也支持 OpenAI 兼容接口（LM Studio 默认 http://localhost:1234，需要在 LM Studio 里打开 Enable CORS）
+- 如果网站不是从 localhost 打开的（比如 GitHub Pages），Ollama 需要允许跨域：`OLLAMA_ORIGINS="*" ollama serve`，Mac 应用版运行 `launchctl setenv OLLAMA_ORIGINS "*"` 后重启 Ollama
+
 ## 目录结构
 ```
 organs.js                        器官清单（首页、配图共用的唯一数据源）
@@ -27,6 +41,7 @@ organs/
   internal/<系统>/               内部：nervous 神经、oral 口腔、respiratory 呼吸、circulatory 循环、reproductive 生殖、
                                  digestive 消化、endocrine 内分泌、immune 免疫、urinary 泌尿与盆底、skeletal 骨骼
 search.js                        模糊搜索：俗称、同义词、拼音、常见症状（想让某个词搜得到，就加在这里）
+assets/chat.js / chat.css       “问 AI”对话框：本地检索 + 连接本机 Ollama / LM Studio
 habits.js                        习惯清单（名称、图标、相关器官 id；kind: "good" 为好习惯，"posture" 为体态，其余为坏习惯）
 habits/<id>.md                   每个习惯一篇
 assets/habits/<id>.jpg           习惯影响部位示意图（tools/make_habit_cards.js 生成）
