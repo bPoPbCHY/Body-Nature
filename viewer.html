@@ -77,6 +77,10 @@
  #side a small{color:var(--muted);font-size:11px;margin-left:auto}
  #side a.cur small{color:rgba(255,255,255,.8)}
  #tocbtn{display:none}
+ .backbtn{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none;transition:all .2s var(--ease)}
+ .backbtn svg{width:20px;height:20px}
+ .backbtn:hover{color:var(--accent);border-color:var(--accent);transform:translateX(-2px)}
+ @media(max-width:600px){.backbtn span{display:none}.backbtn{padding:0;width:36px;justify-content:center}}
  #shade{display:none}
  .pager{max-width:780px;margin:22px auto 48px;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 0}
  .pager span:empty{visibility:hidden}
@@ -122,7 +126,7 @@
 </head>
 <body>
 <div id="progress"></div>
-<nav class="topbar"><button class="iconbtn" id="tocbtn" title="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><a class="brand" id="home" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7.5v7M7 10l5-1.5 5 1.5M9.5 21l2.5-6.5 2.5 6.5"/></svg></span><span><b>Body-Nature</b></span></a><span class="crumb" id="crumb"></span><span class="sp"></span><a class="pill" id="gh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>修改历史</a><button class="iconbtn" id="theme" title="切换深色 / 浅色"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav>
+<nav class="topbar"><button class="iconbtn" id="tocbtn" title="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button class="backbtn" id="backbtn" title="返回上一页（Alt + ←）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>返回</span></button><a class="brand" id="home" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7.5v7M7 10l5-1.5 5 1.5M9.5 21l2.5-6.5 2.5 6.5"/></svg></span><span><b>Body-Nature</b></span></a><span class="crumb" id="crumb"></span><span class="sp"></span><a class="pill" id="gh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>修改历史</a><button class="iconbtn" id="theme" title="切换深色 / 浅色"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav>
 <aside id="side"><div class="top"><b>目录</b><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" placeholder="搜索器官或习惯…" autocomplete="off"></label></div><div id="slist"></div></aside><div id="shade"></div>
 <main><article id="c">加载中…</article>
 <div class="pager"><span id="prev"></span><span id="next"></span></div></main>
@@ -176,6 +180,16 @@ function fixLinks() {
     if (rel) a.href = abs('viewer.html?p=' + encodeURIComponent(decodeURIComponent(rel)));
   });
 }
+// ---- 返回按钮：站内跳转过来就退回上一页，否则回首页 ----
+(function () {
+  var b = document.getElementById('backbtn');
+  function back() {
+    var ref = document.referrer, same = ref && ref.indexOf(location.origin) === 0;
+    if (same && history.length > 1) history.back(); else location.href = abs('index.html');
+  }
+  b.onclick = back;
+  b.title = document.referrer && document.referrer.indexOf(location.origin) === 0 ? '返回上一页（Alt + ←）' : '回到首页';
+})();
 // ---- 男生的朝圣之路：路线导航条 ----
 function questBar() {
   var hs = (window.HABITS || []).filter(function (h) { return h.kind === 'growth'; });
