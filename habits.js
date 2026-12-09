@@ -29,7 +29,11 @@ window.HABITS = [
   { id: "pelvic-tilt", kind: "posture", name: "骨盆前倾", en: "Anterior pelvic tilt", path: "habits/pelvic-tilt.md", icon: "body", organs: ["hips","glutes","core","spine","thighs"] },
   { id: "crossed-legs", kind: "posture", name: "跷二郎腿", en: "Crossing legs", path: "habits/crossed-legs.md", icon: "joints", organs: ["hips","spine","knees","calves","blood-vessels"] },
   { id: "shoulder-bag", kind: "posture", name: "长期单肩背包", en: "One-shoulder bags", path: "habits/shoulder-bag.md", icon: "back-pain", organs: ["shoulders","neck","upper-back","spine","hands-wrists"] },
-  { id: "leaving-home", kind: "growth", name: "走出原生家庭：心理上的独立", en: "Leaving home, growing up", path: "habits/leaving-home.md", icon: "people", organs: ["brain","heart","blood-vessels"] },
-  { id: "self-improvement", kind: "growth", name: "持续提升自己", en: "Self-improvement", path: "habits/self-improvement.md", icon: "weights", organs: ["brain","heart","lungs","bones","core","thighs"] },
-  { id: "no-simping", kind: "growth", name: "不讨好、不当“舔狗”", en: "Stop people-pleasing in love", path: "habits/no-simping.md", icon: "psychology", organs: ["brain","heart","blood-vessels"] }
+  { id: "pilgrimage", kind: "growth", featured: true, name: "男生的朝圣之路（总览）", en: "A man's pilgrimage", path: "habits/pilgrimage.md", icon: "people", organs: ["brain","heart","blood-vessels","lungs"] },
+  { id: "leaving-home", kind: "growth", station: 1, name: "离家：走出原生家庭", en: "Leaving home, growing up", path: "habits/leaving-home.md", icon: "people", organs: ["brain","heart","blood-vessels"] },
+  { id: "self-improvement", kind: "growth", station: 2, name: "立身：持续提升自己", en: "Self-improvement", path: "habits/self-improvement.md", icon: "weights", organs: ["brain","heart","lungs","bones","core","thighs"] },
+  { id: "emotions", kind: "growth", station: 3, name: "炼心：管理情绪，学会求助", en: "Emotions & asking for help", path: "habits/emotions.md", icon: "mental-health", organs: ["brain","heart","blood-vessels","stomach","large-intestine"] },
+  { id: "no-simping", kind: "growth", station: 4, name: "择偶：不讨好、不当“舔狗”", en: "Stop people-pleasing in love", path: "habits/no-simping.md", icon: "psychology", organs: ["brain","heart","blood-vessels"] },
+  { id: "relationships", kind: "growth", station: 5, name: "相守：经营亲密关系", en: "Making love last", path: "habits/relationships.md", icon: "heart", organs: ["brain","heart","blood-vessels","male-reproductive","female-reproductive"] },
+  { id: "purpose", kind: "growth", station: 6, name: "担当：找到方向与责任", en: "Purpose & responsibility", path: "habits/purpose.md", icon: "award-trophy", organs: ["brain","heart","blood-vessels"] }
 ];

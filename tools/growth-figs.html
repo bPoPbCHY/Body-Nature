@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<!-- “男生的朝圣之路”图解：node tools/make_growth_figs.js 渲染成 assets/growth/<id>.jpg -->
+<style>
+html,body{margin:0;background:#fff}
+body{width:1600px;height:900px;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#2b2118}
+#f{width:1600px;height:900px;position:relative;overflow:hidden;background:linear-gradient(135deg,#fbf6ec,#f3e6cf)}
+.ttl{position:absolute;left:70px;top:52px}
+.ttl small{display:block;font-size:24px;letter-spacing:6px;color:#b7791f;font-weight:600}
+.ttl b{display:block;font-size:54px;margin-top:6px;letter-spacing:1px}
+.ttl i{display:block;font-style:normal;font-size:24px;color:#7a6650;margin-top:10px}
+svg text{font-family:inherit}
+.brand{position:absolute;right:56px;bottom:34px;font-size:20px;color:#a08a6e}
+</style></head><body><div id="f"></div>
+<script>
+var A='#b7791f',D='#7a4a0c',INK='#2b2118',MU='#7a6650',BG='#fffaf0';
+function T(small,big,sub){return '<div class="ttl"><small>'+small+'</small><b>'+big+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>';}
+function svg(inner){return '<svg width="1600" height="900" viewBox="0 0 1600 900" style="position:absolute;inset:0">'+inner+'</svg>';}
+function box(x,y,w,h,fill,stroke,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||22)+'" fill="'+fill+'" stroke="'+(stroke||'none')+'" stroke-width="3"/>';}
+function tx(x,y,s,size,color,weight,anchor){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+(color||INK)+'" font-weight="'+(weight||400)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>';}
+function lines(x,y,arr,size,color,lh,anchor,weight){return arr.map(function(s,i){return tx(x,y+i*(lh||size*1.45),s,size,color,weight,anchor);}).join('');}
+
+var F={
+roadmap:function(){
+  var st=[['1','离家','走出原生家庭',200,690],['2','立身','持续提升自己',440,520],['3','炼心','管理情绪、学会求助',700,660],['4','择偶','不讨好、不当舔狗',960,480],['5','相守','经营亲密关系',1200,640],['6','担当','找到方向与责任',1400,440]];
+  var p='M90 800 C 160 760, 170 700, 200 690 S 380 540, 440 520 S 640 680, 700 660 S 900 470, 960 480 S 1140 660, 1200 640 S 1360 460, 1400 440 L 1520 330';
+  var s='<path d="'+p+'" fill="none" stroke="#e7d3ae" stroke-width="44" stroke-linecap="round"/><path d="'+p+'" fill="none" stroke="'+A+'" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>';
+  st.forEach(function(a){
+    var x=a[3],y=a[4];
+    s+='<circle cx="'+x+'" cy="'+y+'" r="46" fill="'+A+'" stroke="#fff" stroke-width="8"/>'+tx(x,y+16,a[0],44,'#fff',700);
+    s+=tx(x,y-74,a[1],40,INK,800)+tx(x,y+96,a[2],23,MU,500);
+  });
+  s+='<line x1="1520" y1="330" x2="1520" y2="250" stroke="'+D+'" stroke-width="5"/><path d="M1520 250 l50 18 l-50 18 z" fill="'+D+'"/>'+tx(1500,262,'归来：成为别人的榜样',24,D,700,'end');
+  s+=tx(90,850,'出发',24,MU,600,'start');
+  return T('BODY-NATURE · 重点专题','男生的朝圣之路','离开熟悉的地方，经历考验，带着本事回来')+svg(s);
+},
+differentiation:function(){
+  var s='<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d9826b"/><stop offset=".5" stop-color="#e9c46a"/><stop offset="1" stop-color="#8aa6c1"/></linearGradient></defs>';
+  s+=box(120,330,1360,56,'url(#g)',null,28);
+  s+='<path d="M800 300 l-26 -40 h52 z" fill="'+INK+'"/>'+tx(800,240,'自我分化：亲近，又独立',36,INK,800);
+  var cols=[[260,'情感融合','#b5533a',['父母一不高兴，我就推翻决定','大事小事都要家里拍板','30 岁还靠家里给生活费','把家里的焦虑当成自己的']],[800,'分化良好',D,['听取意见，但自己做决定','经济、生活自己负责','父母不满意时难受但不慌','能和家人平等、轻松相处']],[1340,'情感切断','#3f6a8f',['拉黑、不回家来“证明独立”','一提到家就愤怒或逃避','表面独立，内心仍被牵动','往往在新关系里重演旧模式']]];
+  cols.forEach(function(c){s+=tx(c[0],450,c[1],34,c[2],800)+lines(c[0],510,c[3],25,INK,46);});
+  s+=tx(800,800,'切断不等于独立：两头都是“没分化好”，目标是中间这一段',26,MU,500);
+  return T('第 1 站 · 离家','从“融合”到“分化”','Bowen 家庭系统理论')+svg(s);
+},
+pillars:function(){
+  var p=[['身体','#2f7d4f',['每周 150 分钟有氧','每周 2 次力量训练','每晚睡够 7 小时','少酒、不烟']],['本事','#4f5bd5',['选 1–2 项深挖','每天 30 分钟刻意练习','每月做出一个作品','找到能给反馈的人']],['钱','#b7791f',['先存 3–6 个月应急金','每月记账','不碰消费贷','收入的 10% 投资自己']],['人际','#b4232a',['3–5 个能说真话的朋友','每周至少见一次人','主动联系，不等别人','给家人固定的时间']]];
+  var s='';
+  p.forEach(function(c,i){var x=95+i*360;s+=box(x,270,330,520,'#fff',c[1]+'55')+'<rect x="'+x+'" y="270" width="330" height="96" rx="22" fill="'+c[1]+'"/><rect x="'+x+'" y="330" width="330" height="36" fill="'+c[1]+'"/>'+tx(x+165,335,c[0],44,'#fff',800);
+    c[2].forEach(function(t,j){s+='<circle cx="'+(x+40)+'" cy="'+(432+j*92)+'" r="9" fill="'+c[1]+'"/>'+tx(x+62,442+j*92,t,26,INK,500,'start');});});
+  return T('第 2 站 · 立身','四根柱子','少一根，房子就会歪')+svg(s);
+},
+emotions:function(){
+  var st=[['觉察','身体先知道：心跳、胸闷、拳头握紧',380,330],['命名','说出它：我现在是“委屈”还是“愤怒”',1220,330],['接纳','允许它存在，不评判、不压下去',1220,700],['行动','再决定怎么做：说出来、运动、求助',380,700]];
+  var s='<circle cx="800" cy="515" r="150" fill="#fff" stroke="'+A+'" stroke-width="4"/>'+lines(800,490,['情绪','不是敌人'],40,D,56,'middle',800);
+  ['M585 330 H1005','M1220 405 V615','M1015 700 H605','M380 625 V415'].forEach(function(d){s+='<path d="'+d+'" stroke="'+A+'" stroke-width="6" fill="none" marker-end="url(#ar)"/>';});
+  s+='<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="'+A+'"/></marker></defs>';
+  st.forEach(function(a,i){s+=box(a[2]-200,a[3]-70,400,140,'#fff',A+'66')+tx(a[2],a[3]-14,(i+1)+'. '+a[0],38,D,800)+tx(a[2],a[3]+36,a[1],21,INK,500);});
+  return T('第 3 站 · 炼心','情绪处理四步','给情绪“起名字”本身就能让它降温')+svg(s);
+},
+attachment:function(){
+  var s='<line x1="800" y1="240" x2="800" y2="860" stroke="'+MU+'" stroke-width="3"/><line x1="330" y1="550" x2="1270" y2="550" stroke="'+MU+'" stroke-width="3"/>';
+  var q=[[565,395,'安全型','#2f7d4f',['能亲近也能独处','喜欢就说，拒绝也接受']],[1035,395,'焦虑型','#b4232a',['怕被抛弃，反复确认','容易变成“舔狗”']],[565,705,'回避型','#3f6a8f',['一靠近就想逃','不表达需要']],[1035,705,'混乱型','#6b4f8f',['又想靠近又害怕','关系忽冷忽热']]];
+  q.forEach(function(a){s+=box(a[0]-215,a[1]-130,430,260,'#fff',a[3]+'66')+tx(a[0],a[1]-50,a[2],40,a[3],800)+lines(a[0],a[1]+10,a[4],25,INK,44);});
+  s+=tx(1290,560,'焦虑高 →',24,MU,600,'start')+tx(800,880,'回避高 ↓',24,MU,600)+tx(70,800,'依恋风格可以改变：',24,D,700,'start')+tx(70,838,'靠一段安全的关系',22,MU,500,'start')+tx(70,870,'和自我觉察',22,MU,500,'start');
+  return T('第 4 站 · 择偶','你是哪种依恋风格？','Hazan & Shaver, 1987')+svg(s);
+},
+horsemen:function(){
+  var r=[['批评','攻击人格：“你就是自私”','温和开头：“我有点难过，因为…”'],['蔑视','翻白眼、讽刺、嘲笑','表达欣赏，记住对方的好'],['防御','“又不是我的错”','承担一部分：“这点我确实没做好”'],['冷战','沉默、走开、不回应','说“我需要 20 分钟冷静，等下回来谈”']];
+  var s=box(110,240,1380,92,D,null,18)+tx(330,300,'关系杀手',32,'#fff',800)+tx(700,300,'长什么样',32,'#fff',800)+tx(1180,300,'解药',32,'#fff',800);
+  r.forEach(function(a,i){var y=350+i*122;s+=box(110,y,1380,108,i%2?'#fff':'#fffaf0',A+'44',18)+tx(330,y+68,a[0],38,'#b4232a',800)+tx(700,y+66,a[1],25,INK,500)+tx(1180,y+66,a[2],25,'#2f7d4f',600);});
+  return T('第 5 站 · 相守','“四骑士”与解药','Gottman 夫妻研究：这四种互动最能预测分手')+svg(s);
+},
+purpose:function(){
+  var s='<circle cx="660" cy="430" r="200" fill="#e9c46a55" stroke="'+A+'" stroke-width="4"/><circle cx="920" cy="430" r="200" fill="#8aa6c155" stroke="#3f6a8f" stroke-width="4"/><circle cx="790" cy="640" r="200" fill="#d9826b55" stroke="#b5533a" stroke-width="4"/>';
+  s+=lines(590,400,['我擅长的','（能力）'],30,D,44,'middle',800)+lines(995,400,['别人需要的','（价值）'],30,'#2e5577',44,'middle',800)+lines(790,720,['我在乎的','（热情）'],30,'#8a3a26',44,'middle',800);
+  s+='<circle cx="790" cy="505" r="56" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+tx(790,516,'方向',30,INK,800);
+  s+=lines(1180,420,['不用一开始就找到“使命”','先在交集里做一件小事','做着做着，方向会越来越清楚'],26,MU,48,'start',500);
+  return T('第 6 站 · 担当','方向在三个圈的交集里','有目标感的人更长寿、更少抑郁')+svg(s);
+}
+};
+var id=new URLSearchParams(location.search).get('f');
+document.getElementById('f').innerHTML=F[id]()+'<div class="brand">Body-Nature · 男生的朝圣之路</div>';
+document.title='ready';
+</script></body></html>

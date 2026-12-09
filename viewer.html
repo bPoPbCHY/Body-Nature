@@ -9,6 +9,18 @@
 <link rel="stylesheet" href="assets/notes.css">
 <script>(function(){var t=localStorage.getItem('bn-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
 <style>
+ .qbar{margin:4px 0 22px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#8a5612,#c98a2b);color:#fff}
+ .qbar .qk{font-size:12px;letter-spacing:3px;font-weight:700;color:#ffe2a8;margin-bottom:8px}
+ .qbar ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+ .qbar a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff !important;text-decoration:none !important;font-size:14px;font-weight:600;border:0 !important}
+ .qbar a b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25);font-size:12px}
+ .qbar li.on a{background:#fff;color:#7a4a0c !important} .qbar li.on a b{background:#ffe2a8}
+ #c .video{margin:22px 0;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+ #c .video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+ #c .vcap{background:var(--card2);color:var(--muted);font-size:13px;line-height:1.7;padding:10px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px}
+ #c table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+ #c th,#c td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+ #c th{background:var(--card2)}
  body{line-height:1.85}
  .topbar{padding:10px 20px;gap:12px;font-size:14px}
  .topbar .brand b{font-size:15px}
@@ -164,11 +176,22 @@ function fixLinks() {
     if (rel) a.href = abs('viewer.html?p=' + encodeURIComponent(decodeURIComponent(rel)));
   });
 }
+// ---- 男生的朝圣之路：路线导航条 ----
+function questBar() {
+  var hs = (window.HABITS || []).filter(function (h) { return h.kind === 'growth'; });
+  var me = hs.filter(function (h) { return h.path === p; })[0]; if (!me) return;
+  var nav = document.createElement('nav'); nav.className = 'qbar';
+  nav.innerHTML = '<div class="qk">★ 男生的朝圣之路</div><ol>' + hs.map(function (h) {
+    var t = h.station ? h.name.split('：')[0] : '总览';
+    return '<li class="' + (h === me ? 'on' : '') + '"><a href="' + abs('viewer.html?p=' + encodeURIComponent(h.path)) + '">' + (h.station ? '<b>' + h.station + '</b>' : '<b>★</b>') + t + '</a></li>';
+  }).join('') + '</ol>';
+  var h1 = c.querySelector('h1'); if (h1) h1.parentNode.insertBefore(nav, h1.nextSibling);
+}
 if (!/^(organs|habits)\/[\w\-\/]+\.md$/.test(p) || p.indexOf('..') >= 0) { c.textContent = '无效的页面路径'; }
 else {
   var base = document.createElement('base'); base.href = abs(p.replace(/[^\/]+$/, '')); document.head.appendChild(base);
   fetch(abs(p)).then(function (r) { if (!r.ok) throw 0; return r.text(); })
-    .then(function (t) { c.innerHTML = marked.parse(t); fixLinks(); document.title = ((c.querySelector('h1') || {}).textContent || '') + ' · Body-Nature'; })
+    .then(function (t) { c.innerHTML = marked.parse(t); fixLinks(); questBar(); document.title = ((c.querySelector('h1') || {}).textContent || '') + ' · Body-Nature'; })
     .catch(function () { c.textContent = '读取失败：' + p + '（本地请用 python3 -m http.server 打开）'; });
 }
 // ---- 侧边目录 ----

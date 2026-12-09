@@ -104,6 +104,25 @@
  @media(max-width:600px){#now{max-width:none;margin-left:0} .stage-head{flex-wrap:wrap}}
  footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 20px 36px;line-height:1.9;max-width:900px;margin:0 auto}
  footer a{color:var(--muted)}
+ /* 重点专题：男生的朝圣之路 */
+ .quest{max-width:1320px;margin:0 auto 22px;padding:0 28px;animation:rise .55s var(--ease) both}
+ .quest-in{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:26px 28px;display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:26px;align-items:center;color:#fff8ec;background:radial-gradient(120% 140% at 0% 0%,#c98a2b 0%,#8a5612 45%,#3d2408 100%);box-shadow:var(--shadow-lg)}
+ .quest-in::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+ .quest .k{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:3px;font-weight:700;color:#ffe2a8;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+ .quest h2{font-family:var(--serif);font-size:34px;margin:10px 0 6px;letter-spacing:2px;color:#fff}
+ .quest p{margin:0 0 16px;font-size:14px;line-height:1.75;color:#f5e3c4}
+ .quest .cta{display:flex;gap:10px;flex-wrap:wrap}
+ .quest .cta a{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:transform .2s var(--ease)}
+ .quest .cta a:hover{transform:translateY(-2px)}
+ .quest .cta .p{background:#fff;color:#7a4a0c} .quest .cta .s{border:1px solid rgba(255,255,255,.45);color:#fff}
+ .stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+ .stations a{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;transition:background .2s,transform .2s var(--ease)}
+ .stations a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+ .stations b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffe2a8;color:#7a4a0c;font-size:16px}
+ .stations span{font-size:16px;font-weight:700;line-height:1.3}
+ .stations small{display:block;font-size:12px;font-weight:400;color:#f2d9ae;margin-top:2px}
+ @media(max-width:900px){.quest{padding:0 14px}.quest-in{grid-template-columns:1fr;padding:20px}.stations{grid-template-columns:1fr 1fr}.quest h2{font-size:28px}}
+ @media(max-width:520px){.stations{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -112,6 +131,11 @@
  <div><h1>了解身体，<em>长期主义</em>地照顾它</h1><p id="count"></p></div>
  <div class="stats" id="stats"></div>
 </header>
+<section class="quest" id="quest"><div class="quest-in">
+ <div><span class="k">★ 重点专题</span><h2>男生的朝圣之路</h2><p>离开熟悉的家，经历考验，带着本事回来。六站路线：离家、立身、炼心、择偶、相守、担当，每一站都有图解、视频和能马上用的做法。</p>
+ <div class="cta"><a class="p" href="viewer.html?p=habits%2Fpilgrimage.md">从总览开始 →</a><a class="s" href="viewer.html?p=habits%2Fleaving-home.md">直接去第 1 站</a></div></div>
+ <ul class="stations" id="stations"></ul>
+</div></section>
 <div class="wrap">
  <section class="stage m3d" id="stage">
   <div class="stage-head"><div><h2>人体探索图</h2><div class="sub">移动鼠标认识部位 · 点击进入文章</div></div><div id="now"><span class="idle">把鼠标移到人体上试试 →</span></div></div>
@@ -135,7 +159,7 @@
   <div class="legend" id="legend"></div>
  </section>
  <aside id="aside">
-  <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="habits">坏习惯</button><button data-t="goods">好习惯</button><button data-t="posture">体态</button><button data-t="growth">成长</button></div>
+  <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="growth">★ 朝圣之路</button><button data-t="habits">坏习惯</button><button data-t="goods">好习惯</button><button data-t="posture">体态</button></div>
   <div id="organsPane">
    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="搜索：脖子、肚子、近视、熬夜、yao…" autocomplete="off"></label>
    <div id="list"></div>
@@ -153,7 +177,7 @@
    <ul id="plist"></ul>
   </div>
   <div id="growth">
-   <p class="intro">男生的“朝圣之路”：走出原生家庭、持续提升自己、不讨好别人。每篇都讲清楚心理学怎么说、和身体有什么关系、具体怎么做。</p>
+   <p class="intro">本站重点专题。男生的“朝圣之路”分六站：离家、立身、炼心、择偶、相守、担当。每篇都有图解、TED 演讲视频、自测和具体做法，也讲清楚和身体的关系。先读总览，找到自己最需要的那一站。</p>
    <ul id="rlist"></ul>
   </div>
  </aside>
@@ -339,6 +363,10 @@ document.getElementById('hlist').innerHTML = habitItems(HABITS.filter(function (
 document.getElementById('glist').innerHTML = habitItems(HABITS.filter(function (h) { return h.kind === 'good'; }), true);
 document.getElementById('plist').innerHTML = habitItems(HABITS.filter(function (h) { return h.kind === 'posture'; }), false);
 document.getElementById('rlist').innerHTML = habitItems(HABITS.filter(function (h) { return h.kind === 'growth'; }), false);
+document.getElementById('stations').innerHTML = HABITS.filter(function (h) { return h.station; }).map(function (h) {
+  var t = h.name.split('：');
+  return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '"><b>' + h.station + '</b><span>' + t[0] + '<small>' + (t[1] || h.en) + '</small></span></a></li>';
+}).join('');
 var habitOn = null;
 function habitHot(h, on) {
   var is3d = stageEl.classList.contains('m3d') && window.V3 && window.V3.highlight;

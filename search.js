@@ -74,6 +74,10 @@ window.ALIASES = {
   "shoulder-bag": "titai beibao 体态 单肩包 背包 书包 高低肩 斜挎包 包太重",
   "stress": "yali 压力 焦虑 紧张 情绪 抑郁 内耗 累 精神压力",
   "sleep-naked": "luoshui 裸睡 睡觉不穿衣服 不穿内裤 睡衣 睡眠 体温 精子 透气",
+  "pilgrimage": "chaoshengzhilu 朝圣之路 男生 男人 成长 英雄之旅 男性 总览 成熟 男子汉",
+  "emotions": "chengzhang qingxu 成长 朝圣之路 情绪 愤怒 发火 焦虑 抑郁 心理咨询 求助 压力 男人哭 炼心",
+  "relationships": "chengzhang lianai 成长 朝圣之路 恋爱 婚姻 吵架 冷战 夫妻 伴侣 性 避孕 避孕套 性病 相守",
+  "purpose": "chengzhang mubiao 成长 朝圣之路 目标 方向 使命 意义 迷茫 担当 责任 职业",
   "leaving-home": "chengzhang yuanshengjiating 成长 朝圣之路 男生 男人 原生家庭 父母 独立 脱离父母 妈宝 边界 自我分化 心理",
   "self-improvement": "chengzhang tisheng 成长 朝圣之路 男生 男人 提升自己 自律 自我提升 健身 学习 存钱 习惯养成",
   "no-simping": "chengzhang tiangou 成长 朝圣之路 男生 男人 舔狗 讨好 恋爱 暧昧 依恋 自尊 自卑 追女生 失恋"
