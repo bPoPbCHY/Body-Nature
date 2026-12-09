@@ -138,7 +138,7 @@ if (i >= 0) {
     document.getElementById('crumb').textContent = o.region + '  ›  ' + o.name;
     document.documentElement.style.setProperty('--c', SYSTEMS[o.sys].color);
   } else {
-    var K = { good: ['好习惯与好食物', '#2f7d4f'], posture: ['体态', '#4f5bd5'] }[o.kind] || ['伤害身体的习惯', '#b4232a'];
+    var K = { good: ['好习惯与好食物', '#2f7d4f'], posture: ['体态', '#4f5bd5'], growth: ['成长与心理', '#b7791f'] }[o.kind] || ['伤害身体的习惯', '#b4232a'];
     document.getElementById('crumb').textContent = K[0] + '  ›  ' + o.name;
     document.documentElement.style.setProperty('--c', K[1]);
   }
@@ -183,10 +183,11 @@ function sideList(q) {
     if (items.length) html += '<h4>' + rg + '</h4>' + items.map(function (o) { return item(o, SYSTEMS[o.sys].color); }).join('');
   });
   var hs = (window.HABITS || []).filter(hit);
-  var bad = hs.filter(function (h) { return !h.kind; }), good = hs.filter(function (h) { return h.kind === 'good'; }), pos = hs.filter(function (h) { return h.kind === 'posture'; });
+  var bad = hs.filter(function (h) { return !h.kind; }), good = hs.filter(function (h) { return h.kind === 'good'; }), pos = hs.filter(function (h) { return h.kind === 'posture'; }), gro = hs.filter(function (h) { return h.kind === 'growth'; });
   if (bad.length) html += '<h4 class="bad">伤害身体的习惯</h4>' + bad.map(function (h) { return item(h, '#b4232a'); }).join('');
   if (good.length) html += '<h4 style="color:#2f7d4f">好习惯与好食物</h4>' + good.map(function (h) { return item(h, '#2f7d4f'); }).join('');
   if (pos.length) html += '<h4 style="color:#4f5bd5">体态</h4>' + pos.map(function (h) { return item(h, '#4f5bd5'); }).join('');
+  if (gro.length) html += '<h4 style="color:#b7791f">成长与心理</h4>' + gro.map(function (h) { return item(h, '#b7791f'); }).join('');
   document.getElementById('slist').innerHTML = html || '<p style="color:#888;padding:6px">没有找到</p>';
 }
 sideList('');

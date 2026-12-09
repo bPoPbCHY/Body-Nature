@@ -72,20 +72,21 @@
  .tabs button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.1)}
  .tabs button[data-t="habits"].on{color:var(--bad)}
  .tabs button[data-t="goods"].on{color:var(--good)}
- .tabs button[data-t="posture"].on{color:var(--pos)}
- :root{--pos:#4f5bd5;--pos-soft:#eceefc} [data-theme=dark]{--pos:#8f99ff;--pos-soft:rgba(143,153,255,.14)}
+ .tabs button[data-t="posture"].on{color:var(--pos)} .tabs button[data-t="growth"].on{color:var(--gro)}
+ :root{--pos:#4f5bd5;--pos-soft:#eceefc;--gro:#b7791f;--gro-soft:#f7eedd} [data-theme=dark]{--pos:#8f99ff;--pos-soft:rgba(143,153,255,.14);--gro:#e0a84a;--gro-soft:rgba(224,168,74,.14)}
+ #growth a svg{color:var(--gro);background:var(--gro-soft)} #growth a:hover{border-color:color-mix(in srgb,var(--gro) 35%,transparent)} #growth .n{color:var(--gro);background:var(--gro-soft)} .stat.gro b{color:var(--gro)}
  #posture a svg{color:var(--pos);background:var(--pos-soft)} #posture a:hover{border-color:color-mix(in srgb,var(--pos) 35%,transparent)} #posture .n{color:var(--pos);background:var(--pos-soft)}
  .stat.pos b{color:var(--pos)}
- #habits,#goods,#posture{display:none} aside.th #habits,aside.tg #goods,aside.tp #posture{display:block;animation:rise .35s var(--ease) both} aside.th #organsPane,aside.tg #organsPane,aside.tp #organsPane{display:none}
- #habits p.intro,#goods p.intro,#posture p.intro{font-size:13px;color:var(--muted);margin:0 4px 12px;line-height:1.7}
- #habits ul,#goods ul,#posture ul{grid-template-columns:1fr}
- #habits a,#goods a,#posture a{align-items:flex-start;padding:12px}
- #habits a svg,#goods a svg,#posture a svg{width:38px;height:38px;padding:6px;border-radius:12px}
+ #habits,#goods,#posture,#growth{display:none} aside.th #habits,aside.tg #goods,aside.tp #posture,aside.tr #growth{display:block;animation:rise .35s var(--ease) both} aside.th #organsPane,aside.tg #organsPane,aside.tp #organsPane,aside.tr #organsPane{display:none}
+ #habits p.intro,#goods p.intro,#posture p.intro,#growth p.intro{font-size:13px;color:var(--muted);margin:0 4px 12px;line-height:1.7}
+ #habits ul,#goods ul,#posture ul,#growth ul{grid-template-columns:1fr}
+ #habits a,#goods a,#posture a,#growth a{align-items:flex-start;padding:12px}
+ #habits a svg,#goods a svg,#posture a svg,#growth a svg{width:38px;height:38px;padding:6px;border-radius:12px}
  #habits a svg{color:var(--bad);background:var(--bad-soft)} #goods a svg{color:var(--good);background:var(--good-soft)}
  #habits a:hover{border-color:color-mix(in srgb,var(--bad) 35%,transparent)} #goods a:hover{border-color:color-mix(in srgb,var(--good) 35%,transparent)}
- #habits span,#goods span,#posture span{font-size:15px}
- #habits .orgs,#goods .orgs,#posture .orgs{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.6;font-weight:400}
- #habits .n,#goods .n,#posture .n{margin-left:auto;font-size:11px;border-radius:999px;padding:2px 9px;white-space:nowrap;font-style:normal;font-weight:600;flex:none}
+ #habits span,#goods span,#posture span,#growth span{font-size:15px}
+ #habits .orgs,#goods .orgs,#posture .orgs,#growth .orgs{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.6;font-weight:400}
+ #habits .n,#goods .n,#posture .n,#growth .n{margin-left:auto;font-size:11px;border-radius:999px;padding:2px 9px;white-space:nowrap;font-style:normal;font-weight:600;flex:none}
  #habits .n{color:var(--bad);background:var(--bad-soft)} #goods .n{color:var(--good);background:var(--good-soft)}
  .stage-head{display:flex;align-items:center;gap:12px;padding:4px 6px 12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
  .stage-head h2{margin:0;font-family:var(--serif);font-size:22px;letter-spacing:2px;color:var(--ink);white-space:nowrap}
@@ -134,7 +135,7 @@
   <div class="legend" id="legend"></div>
  </section>
  <aside id="aside">
-  <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="habits">坏习惯</button><button data-t="goods">好习惯</button><button data-t="posture">体态</button></div>
+  <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="habits">坏习惯</button><button data-t="goods">好习惯</button><button data-t="posture">体态</button><button data-t="growth">成长</button></div>
   <div id="organsPane">
    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="搜索：脖子、肚子、近视、熬夜、yao…" autocomplete="off"></label>
    <div id="list"></div>
@@ -150,6 +151,10 @@
   <div id="posture">
    <p class="intro">低头、圆肩、骨盆前倾、跷二郎腿……每一项都写了成因、怎么自测、怎么练回来，也说清哪些说法被夸大了。鼠标移到一项上，人体图会标出涉及的部位。</p>
    <ul id="plist"></ul>
+  </div>
+  <div id="growth">
+   <p class="intro">男生的“朝圣之路”：走出原生家庭、持续提升自己、不讨好别人。每篇都讲清楚心理学怎么说、和身体有什么关系、具体怎么做。</p>
+   <ul id="rlist"></ul>
   </div>
  </aside>
 </div>
@@ -229,7 +234,7 @@ function list(q) {
     }).join('') + '</ul>';
   });
   var hs = q ? HABITS.filter(function (h) { return fuzzyMatch(h, q); }) : [];
-  [[undefined, '伤害身体的习惯', '#b4232a'], ['good', '好习惯与好食物', '#2f7d4f'], ['posture', '体态', '#4f5bd5']].forEach(function (g) {
+  [[undefined, '伤害身体的习惯', '#b4232a'], ['good', '好习惯与好食物', '#2f7d4f'], ['posture', '体态', '#4f5bd5'], ['growth', '成长与心理', '#b7791f']].forEach(function (g) {
     var xs = hs.filter(function (h) { return h.kind === g[0]; });
     if (xs.length) html += '<h3 style="color:' + g[2] + '">' + g[1] + '</h3><ul>' + xs.map(function (h) {
       return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '"><svg viewBox="0 0 48 48" style="color:' + g[2] + '">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small></span></a></li>';
@@ -251,8 +256,8 @@ document.getElementById('q').oninput = function (e) { list(e.target.value.trim()
 document.getElementById('legend').innerHTML = Object.keys(SYSTEMS).map(function (k) { return '<span><i style="background:' + SYSTEMS[k].color + '"></i>' + SYSTEMS[k].name + '</span>'; }).join('');
 document.getElementById('count').textContent = '从头发到脚，每个部位一篇：它在哪、做什么、怎么保护和提升。点击人体或右侧列表开始。';
 (function () {
-  var bad = HABITS.filter(function (h) { return !h.kind; }).length, good = HABITS.filter(function (h) { return h.kind === 'good'; }).length, pos = HABITS.filter(function (h) { return h.kind === 'posture'; }).length;
-  document.getElementById('stats').innerHTML = '<div class="stat org"><b>' + ORGANS.length + '</b><span>器官与部位</span></div><div class="stat bad"><b>' + bad + '</b><span>伤害身体的习惯</span></div><div class="stat good"><b>' + good + '</b><span>好习惯与好食物</span></div><div class="stat pos"><b>' + pos + '</b><span>体态</span></div>';
+  var bad = HABITS.filter(function (h) { return !h.kind; }).length, good = HABITS.filter(function (h) { return h.kind === 'good'; }).length, pos = HABITS.filter(function (h) { return h.kind === 'posture'; }).length, gro = HABITS.filter(function (h) { return h.kind === 'growth'; }).length;
+  document.getElementById('stats').innerHTML = '<div class="stat org"><b>' + ORGANS.length + '</b><span>器官与部位</span></div><div class="stat bad"><b>' + bad + '</b><span>伤害身体的习惯</span></div><div class="stat good"><b>' + good + '</b><span>好习惯与好食物</span></div><div class="stat pos"><b>' + pos + '</b><span>体态</span></div><div class="stat gro"><b>' + gro + '</b><span>成长与心理</span></div>';
 })();
 document.getElementById('theme').onclick = function () {
   var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -319,7 +324,7 @@ document.getElementById('list').addEventListener('mouseout', function (e) {
 // ---- 伤害身体的习惯 ----
 var asideEl = document.getElementById('aside');
 function setTab(t) {
-  asideEl.classList.toggle('th', t === 'habits'); asideEl.classList.toggle('tg', t === 'goods'); asideEl.classList.toggle('tp', t === 'posture');
+  asideEl.classList.toggle('th', t === 'habits'); asideEl.classList.toggle('tg', t === 'goods'); asideEl.classList.toggle('tp', t === 'posture'); asideEl.classList.toggle('tr', t === 'growth');
   document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
   if (history.replaceState) history.replaceState(null, '', t !== 'organs' ? '#' + t : location.pathname + location.search);
 }
@@ -333,6 +338,7 @@ function habitItems(list, good) {
 document.getElementById('hlist').innerHTML = habitItems(HABITS.filter(function (h) { return !h.kind; }), false);
 document.getElementById('glist').innerHTML = habitItems(HABITS.filter(function (h) { return h.kind === 'good'; }), true);
 document.getElementById('plist').innerHTML = habitItems(HABITS.filter(function (h) { return h.kind === 'posture'; }), false);
+document.getElementById('rlist').innerHTML = habitItems(HABITS.filter(function (h) { return h.kind === 'growth'; }), false);
 var habitOn = null;
 function habitHot(h, on) {
   var is3d = stageEl.classList.contains('m3d') && window.V3 && window.V3.highlight;
@@ -366,14 +372,17 @@ document.getElementById('glist').addEventListener('mouseover', function (e) {
   habitOn = h; habitHot(h, true);
 });
 document.getElementById('glist').addEventListener('mouseleave', function () { if (habitOn) habitHot(habitOn, false); habitOn = null; });
-document.getElementById('plist').addEventListener('mouseover', function (e) {
-  var a = e.target.closest('a[data-h]'); if (!a) return;
-  var h = HABITS.find(function (x) { return x.id === a.dataset.h; });
-  if (habitOn === h) return; if (habitOn) habitHot(habitOn, false);
-  habitOn = h; habitHot(h, true);
+['plist', 'rlist'].forEach(function (lid) {
+  var L = document.getElementById(lid);
+  L.addEventListener('mouseover', function (e) {
+    var a = e.target.closest('a[data-h]'); if (!a) return;
+    var h = HABITS.find(function (x) { return x.id === a.dataset.h; });
+    if (habitOn === h) return; if (habitOn) habitHot(habitOn, false);
+    habitOn = h; habitHot(h, true);
+  });
+  L.addEventListener('mouseleave', function () { if (habitOn) habitHot(habitOn, false); habitOn = null; });
 });
-document.getElementById('plist').addEventListener('mouseleave', function () { if (habitOn) habitHot(habitOn, false); habitOn = null; });
-if (/^#(habits|goods|posture)$/.test(location.hash)) setTab(location.hash.slice(1));
+if (/^#(habits|goods|posture|growth)$/.test(location.hash)) setTab(location.hash.slice(1));
 setMode('3d');
 </script>
 </body>

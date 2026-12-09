@@ -72,7 +72,10 @@ window.ALIASES = {
   "pelvic-tilt": "titai pengu 体态 骨盆前倾 骨盆 塌腰 翘臀 小肚子 腰酸",
   "crossed-legs": "titai erlangtui 体态 跷二郎腿 翘二郎腿 跷腿 坐姿 腿麻",
   "shoulder-bag": "titai beibao 体态 单肩包 背包 书包 高低肩 斜挎包 包太重",
-  "stress": "yali 压力 焦虑 紧张 情绪 抑郁 内耗 累 精神压力"
+  "stress": "yali 压力 焦虑 紧张 情绪 抑郁 内耗 累 精神压力",
+  "leaving-home": "chengzhang yuanshengjiating 成长 朝圣之路 男生 男人 原生家庭 父母 独立 脱离父母 妈宝 边界 自我分化 心理",
+  "self-improvement": "chengzhang tisheng 成长 朝圣之路 男生 男人 提升自己 自律 自我提升 健身 学习 存钱 习惯养成",
+  "no-simping": "chengzhang tiangou 成长 朝圣之路 男生 男人 舔狗 讨好 恋爱 暧昧 依恋 自尊 自卑 追女生 失恋"
 };
 // 返回是否命中：先找整词（名称、英文、俗称、拼音），再退而求其次做逐字容错匹配。
 window.fuzzyMatch = function (o, q) {

@@ -27,5 +27,8 @@ window.HABITS = [
   { id: "rounded-shoulders", kind: "posture", name: "圆肩驼背", en: "Rounded shoulders & hunchback", path: "habits/rounded-shoulders.md", icon: "back-pain", organs: ["shoulders","upper-back","chest","spine","neck","lungs"] },
   { id: "pelvic-tilt", kind: "posture", name: "骨盆前倾", en: "Anterior pelvic tilt", path: "habits/pelvic-tilt.md", icon: "body", organs: ["hips","glutes","core","spine","thighs"] },
   { id: "crossed-legs", kind: "posture", name: "跷二郎腿", en: "Crossing legs", path: "habits/crossed-legs.md", icon: "joints", organs: ["hips","spine","knees","calves","blood-vessels"] },
-  { id: "shoulder-bag", kind: "posture", name: "长期单肩背包", en: "One-shoulder bags", path: "habits/shoulder-bag.md", icon: "back-pain", organs: ["shoulders","neck","upper-back","spine","hands-wrists"] }
+  { id: "shoulder-bag", kind: "posture", name: "长期单肩背包", en: "One-shoulder bags", path: "habits/shoulder-bag.md", icon: "back-pain", organs: ["shoulders","neck","upper-back","spine","hands-wrists"] },
+  { id: "leaving-home", kind: "growth", name: "走出原生家庭：心理上的独立", en: "Leaving home, growing up", path: "habits/leaving-home.md", icon: "people", organs: ["brain","heart","blood-vessels"] },
+  { id: "self-improvement", kind: "growth", name: "持续提升自己", en: "Self-improvement", path: "habits/self-improvement.md", icon: "weights", organs: ["brain","heart","lungs","bones","core","thighs"] },
+  { id: "no-simping", kind: "growth", name: "不讨好、不当“舔狗”", en: "Stop people-pleasing in love", path: "habits/no-simping.md", icon: "psychology", organs: ["brain","heart","blood-vessels"] }
 ];
