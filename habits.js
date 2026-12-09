@@ -24,6 +24,8 @@ window.HABITS = [
   { id: "nasal-sleep", kind: "good", name: "睡觉用鼻子呼吸", en: "Nasal breathing during sleep", path: "habits/nasal-sleep.md", icon: "nose", organs: ["nose","lungs","teeth","gums","tongue","throat-voice","brain"] },
   { id: "brushing", kind: "good", name: "正确刷牙和用牙线", en: "Brushing & flossing", path: "habits/brushing.md", icon: "dental-hygiene", organs: ["teeth","gums","tongue","heart","blood-vessels","pancreas"] },
   { id: "sleep-naked", kind: "good", name: "裸睡", en: "Sleeping naked", path: "habits/sleep-naked.md", icon: "thermometer", organs: ["brain","male-reproductive","female-reproductive","face-skin"] },
+  { id: "mold", kind: "good", name: "处理家里的霉菌", en: "Dealing with mold at home", path: "habits/mold.md", icon: "home", organs: ["lungs","nose","throat-voice","eyes","face-skin"] },
+  { id: "dust-mites", kind: "good", name: "清除被子里的螨虫", en: "Dust mites in bedding", path: "habits/dust-mites.md", icon: "allergies", organs: ["nose","lungs","eyes","face-skin","throat-voice"] },
   { id: "forward-head", kind: "posture", name: "低头族与头前伸", en: "Forward head posture", path: "habits/forward-head.md", icon: "spine", organs: ["neck","shoulders","upper-back","spine","brain"] },
   { id: "rounded-shoulders", kind: "posture", name: "圆肩驼背", en: "Rounded shoulders & hunchback", path: "habits/rounded-shoulders.md", icon: "back-pain", organs: ["shoulders","upper-back","chest","spine","neck","lungs"] },
   { id: "pelvic-tilt", kind: "posture", name: "骨盆前倾", en: "Anterior pelvic tilt", path: "habits/pelvic-tilt.md", icon: "body", organs: ["hips","glutes","core","spine","thighs"] },
