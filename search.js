@@ -82,7 +82,10 @@ window.ALIASES = {
   "purpose": "chengzhang mubiao 成长 朝圣之路 目标 方向 使命 意义 迷茫 担当 责任 职业",
   "leaving-home": "chengzhang yuanshengjiating 成长 朝圣之路 男生 男人 原生家庭 父母 独立 脱离父母 妈宝 边界 自我分化 心理",
   "self-improvement": "chengzhang tisheng 成长 朝圣之路 男生 男人 提升自己 自律 自我提升 健身 学习 存钱 习惯养成",
-  "no-simping": "chengzhang tiangou 成长 朝圣之路 男生 男人 舔狗 讨好 恋爱 暧昧 依恋 自尊 自卑 追女生 失恋"
+  "no-simping": "chengzhang tiangou 成长 朝圣之路 男生 男人 舔狗 讨好 恋爱 暧昧 依恋 自尊 自卑 追女生 失恋",
+  "water": "heshui 喝水 饮水 水 补水 口渴 尿 尿液 尿色 肾结石 便秘",
+  "coffee": "kafei 咖啡 咖啡因 能量饮料 功能饮料 奶茶 可乐 提神 失眠 心悸 浓缩 美式 拿铁",
+  "checkup": "tijian 体检 健康体检 体检报告 血压 血脂 血糖 肝功能 肾功能 尿常规 超声 疫苗 接种 流感 乙肝 HPV" 
 };
 // 返回是否命中：先找整词（名称、英文、俗称、拼音），再退而求其次做逐字容错匹配。
 window.fuzzyMatch = function (o, q) {
