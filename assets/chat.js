@@ -13,6 +13,20 @@
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function save() { localStorage.setItem(LS_CHATS, JSON.stringify(chats)); localStorage.setItem(LS_CUR, curId || ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sanitizeHtml(html) {
+    try {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('script,iframe,object,embed,style,link').forEach(function (n) { n.remove(); });
+      doc.querySelectorAll('*').forEach(function (el) {
+        Array.prototype.slice.call(el.attributes).forEach(function (a) {
+          var name = a.name.toLowerCase(), val = a.value.trim().toLowerCase();
+          if (name.indexOf('on') === 0) el.removeAttribute(a.name);
+          if ((name === 'href' || name === 'src' || name === 'xlink:href') && /^(javascript|vbscript|data:text\/html)/i.test(val)) el.removeAttribute(a.name);
+        });
+      });
+      return doc.body.innerHTML;
+    } catch (e) { return esc(html); }
+  }
   function abs(u) { return new URL(u, root).href; }
   function viewUrl(p) { return abs('viewer.html?p=' + encodeURIComponent(p)); }
   function need(src, test) { return test() ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = abs(src); s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
@@ -144,6 +158,11 @@
     status(null, set.model + ' · 连接中…');
     return listModels().then(function (ms) {
       var has = ms.indexOf(set.model) >= 0 || ms.some(function (m) { return m.replace(/:latest$/, '') === set.model; });
+      if (!has && ms.length && !localStorage.getItem(LS_SET)) {
+        set.model = ms[0];
+        has = true;
+        var wb = $('#ai-chat .ai-welcome b'); if (wb) wb.textContent = set.model;
+      }
       status(has, set.model + (has ? ' · 已连接' : ' · 已连接，但没找到这个模型'));
       return ms;
     }).catch(function () { status(false, set.model + ' · 未连接'); return null; });
@@ -155,7 +174,7 @@
     var html = '';
     if (m.thinking) html += '<details class="ai-think"><summary>思考过程</summary><div>' + esc(m.thinking) + '</div></details>';
     var txt = m.content || '';
-    var body = window.marked ? marked.parse(txt) : esc(txt).replace(/\n/g, '<br>');
+    var body = window.marked ? sanitizeHtml(marked.parse(txt)) : esc(txt).replace(/\n/g, '<br>');
     body = body.replace(/\[(\d{1,2})\]/g, function (all, n) {
       var s = (m.sources || [])[+n - 1]; if (!s) return all;
       return '<a class="cite" href="' + viewUrl(s.path) + '" title="《' + esc(s.title) + '》· ' + esc(s.sec) + '">' + n + '</a>';
@@ -229,7 +248,19 @@
       listModels().then(function (ms) {
         $('#s-models').innerHTML = ms.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('');
         var has = ms.some(function (m) { return m === set.model || m.replace(/:latest$/, '') === set.model; });
-        $('#s-status').innerHTML = '✅ 已连接，本机有 ' + ms.length + ' 个模型' + (has ? '，找到了 <b>' + esc(set.model) + '</b>' : '，<b style="color:var(--bad)">但没有 ' + esc(set.model) + '</b>。可在“模型”框里选一个：<br>' + ms.map(esc).join('<br>'));
+        var stEl = $('#s-status');
+        var chips = ms.length ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' + ms.map(function (m) {
+          var on = (m === set.model || m.replace(/:latest$/, '') === set.model);
+          return '<button type="button" class="ai-btn' + (on ? ' primary' : '') + '" data-m="' + esc(m) + '" style="padding:4px 10px;font-size:12.5px;border-radius:999px">' + esc(m) + '</button>';
+        }).join('') + '</div>' : '';
+        stEl.innerHTML = '✅ 已连接，本机有 ' + ms.length + ' 个模型' + (has ? '，找到了 <b>' + esc(set.model) + '</b>' : '，<b style="color:var(--bad)">但没有 ' + esc(set.model) + '</b>。点击下方模型即可选用：') + chips;
+        stEl.querySelectorAll('button[data-m]').forEach(function (b) {
+          b.onclick = function () {
+            $('#s-model').value = b.dataset.m;
+            $('#s-save').click();
+            stEl.querySelectorAll('button[data-m]').forEach(function (x) { x.classList.toggle('primary', x === b); });
+          };
+        });
       }).catch(function (e) { $('#s-status').innerHTML = connHelp(e); });
     };
   }

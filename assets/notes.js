@@ -25,6 +25,7 @@
 
   var IC = {
     note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    imp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>',
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
@@ -43,6 +44,8 @@
     el = document.createElement('div'); el.id = 'nb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '笔记');
     el.innerHTML =
       '<div class="ai-head"><div class="t"><b>我的笔记</b><small>想加、想改的都记在这里，离线也能用</small></div>' +
+      '<input type="file" id="nb-file" accept=".md,.txt,text/markdown" style="display:none">' +
+      '<button class="ai-iconbtn" id="nb-imp" title="导入 .md 笔记">' + IC.imp + '</button>' +
       '<button class="ai-iconbtn" id="nb-copy" title="复制全部（Markdown）">' + IC.copy + '</button>' +
       '<button class="ai-iconbtn" id="nb-dl" title="导出为 .md 文件">' + IC.dl + '</button>' +
       '<button class="ai-iconbtn" id="nb-close" title="关闭">' + IC.close + '</button></div>' +
@@ -54,7 +57,7 @@
       '</div>' +
       '<div class="nb-filter" id="nb-filter"><button data-f="open">未处理</button><button data-f="done">已处理</button><button data-f="all">全部</button></div>' +
       '<div class="nb-list" id="nb-list"></div>' +
-      '<div class="nb-foot">只保存在这个浏览器里。联网后点上面的 ⤓ 导出，或 复制，发给 Claude 处理；也可以直接写在仓库根目录的 INBOX.md 里。</div>';
+      '<div class="nb-foot">只保存在这个浏览器里。支持点上方 ⤒ 导入 .md，或点 ⤓ 导出后运行 <code>python3 tools/sync_notes.py 导出的文件.md</code> 合并进 INBOX.md。</div>';
     document.body.appendChild(el);
 
     // 点按钮时浏览器会先清掉选区，所以在 mousedown 时就记下选中的文字
@@ -66,6 +69,14 @@
     $('#nb-cancel').onclick = function () { editing = null; resetForm(); };
     $('#nb-text').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); } });
     $('#nb-dl').onclick = download;
+    $('#nb-imp').onclick = function () { $('#nb-file').click(); };
+    $('#nb-file').onchange = function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { importMd(String(r.result || '')); };
+      r.readAsText(f);
+    };
     $('#nb-copy').onclick = function () {
       var md = toMd(), b = $('#nb-copy');
       var done = function () { tip('已复制 ' + notes.length + ' 条笔记'); };
@@ -161,6 +172,50 @@
     tip('已导出 ' + name);
   }
 
-  window.BNNotes = { toMd: toMd };
+  function importMd(md) {
+    var NAME_TO_TYPE = {}; TYPES.forEach(function (t) { NAME_TO_TYPE[t[1]] = t[0]; });
+    var lines = md.replace(/\r\n?/g, '\n').split('\n'), items = [], curItem = null;
+    lines.forEach(function (ln) {
+      var m = ln.match(/^- \[( |x|X)\]\s*(.*)$/);
+      if (m) {
+        if (curItem) items.push(curItem);
+        curItem = { done: m[1].toLowerCase() === 'x', head: m[2].trim(), body: [] };
+      } else if (/^#{1,6}\s/.test(ln)) {
+        if (curItem) { items.push(curItem); curItem = null; }
+      } else if (curItem) {
+        if (/^\s*→/.test(ln)) return;
+        curItem.body.push(ln.replace(/^  /, ''));
+      }
+    });
+    if (curItem) items.push(curItem);
+    var existing = {};
+    notes.forEach(function (n) { existing[(n.page || '') + '\0' + n.text.trim()] = 1; });
+    var added = 0, skipped = 0, newNotes = [];
+    items.forEach(function (it) {
+      var h = it.head, type = 'other', page = '', created = Date.now();
+      var tm = h.match(/\*\*([^*]+)\*\*/);
+      if (tm && NAME_TO_TYPE[tm[1].trim()]) { type = NAME_TO_TYPE[tm[1].trim()]; h = h.replace(tm[0], ''); }
+      var pm = h.match(/`((?:organs|habits)\/[^`]+\.md)`/);
+      if (pm) { page = pm[1]; h = h.replace(/《[^》]*》\s*\(`[^`]+`\)/, ''); }
+      var dm = h.match(/(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})/);
+      if (dm) { var ts = Date.parse(dm[1].replace(' ', 'T')); if (!isNaN(ts)) created = ts; h = h.replace(dm[0], ''); }
+      h = h.replace(/^[·\s]+|[·\s]+$/g, '').replace(/\s*·\s*/g, ' ').trim();
+      var body = it.body.join('\n').trim();
+      var text = [h, body].filter(Boolean).join('\n').trim();
+      if (!text) return;
+      var key = page + '\0' + text;
+      if (existing[key]) { skipped++; return; }
+      existing[key] = 1;
+      newNotes.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: type, text: text, page: page, created: created, done: it.done });
+      added++;
+    });
+    if (added) {
+      notes = newNotes.concat(notes);
+      save(); render();
+    }
+    tip(added ? ('已导入 ' + added + ' 条笔记' + (skipped ? '（跳过 ' + skipped + ' 条重复）' : '')) : (skipped ? '没有新笔记（' + skipped + ' 条已存在）' : '未识别到可导入的笔记条目'));
+  }
+
+  window.BNNotes = { toMd: toMd, importMd: importMd };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
