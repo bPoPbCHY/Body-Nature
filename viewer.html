@@ -20,6 +20,16 @@
  #c .vcap{background:var(--card2);color:var(--muted);font-size:13px;line-height:1.7;padding:10px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px}
  .table-wrap{overflow-x:auto;margin:1em 0;border-radius:14px}
  .table-wrap table{margin:0}
+ .art-toc{margin:0 0 24px;padding:12px 16px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+ .art-toc-t{font-size:12px;color:var(--muted);letter-spacing:2px;font-weight:600;margin-bottom:8px}
+ .art-toc-list{display:flex;flex-wrap:wrap;gap:6px}
+ .art-toc button{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;transition:all .18s var(--ease)}
+ .art-toc button:hover{border-color:var(--c,var(--accent));color:var(--c,var(--accent))}
+ .rel-group{margin:10px 0 14px}
+ .rel-group b{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+ .rel-pills{display:flex;flex-wrap:wrap;gap:7px}
+ .rel-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none!important;background:var(--rc-bg,var(--bg2));color:var(--rc,var(--ink))!important;border:1px solid color-mix(in srgb,var(--rc,var(--muted)) 25%,transparent)!important;transition:transform .16s var(--ease),border-color .16s}
+ .rel-pill:hover{transform:translateY(-1px);border-color:var(--rc,var(--accent))!important}
  body{line-height:1.85}
  .topbar{padding:10px 20px;gap:12px;font-size:14px}
  .topbar .brand b{font-size:15px}
@@ -148,6 +158,7 @@ if (i < 0) { list = window.HABITS || []; i = list.findIndex(function (o) { retur
 function link(o, t) { return o ? '<a href="' + abs('viewer.html?p=' + encodeURIComponent(o.path)) + '">' + t.replace('%', o.name) + '</a>' : ''; }
 if (i >= 0) {
   var o = list[i];
+  var navList = list, ni = i;
   if (list === ORGANS) {
     document.getElementById('crumb').textContent = o.region + '  ›  ' + o.name;
     document.documentElement.style.setProperty('--c', SYSTEMS[o.sys].color);
@@ -155,16 +166,21 @@ if (i >= 0) {
     var K = { good: ['好习惯与好食物', '#2f7d4f'], posture: ['体态', '#4f5bd5'], growth: ['成长与心理', '#b7791f'] }[o.kind] || ['伤害身体的习惯', '#b4232a'];
     document.getElementById('crumb').textContent = K[0] + '  ›  ' + o.name;
     document.documentElement.style.setProperty('--c', K[1]);
+    navList = list.filter(function (x) { return (x.kind || 'bad') === (o.kind || 'bad'); });
+    ni = navList.indexOf(o);
   }
-  document.getElementById('prev').innerHTML = link(list[i - 1], '← %');
-  document.getElementById('next').innerHTML = link(list[i + 1], '% →');
-  [['fprev', list[i - 1]], ['fnext', list[i + 1]]].forEach(function (x) {
+  document.getElementById('prev').innerHTML = link(navList[ni - 1], '← %');
+  document.getElementById('next').innerHTML = link(navList[ni + 1], '% →');
+  [['fprev', navList[ni - 1]], ['fnext', navList[ni + 1]]].forEach(function (x) {
     var el = document.getElementById(x[0]), t = x[1]; if (!t) return;
     el.href = abs('viewer.html?p=' + encodeURIComponent(t.path)); el.title = t.name; el.querySelector('b').textContent = t.name; el.hidden = false;
   });
   // 键盘 ← → 也能切换
   addEventListener('keydown', function (e) {
-    if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+    var act = document.activeElement;
+    if (/INPUT|TEXTAREA|SELECT/.test(act.tagName) || act.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+    var ai = document.getElementById('ai'), nb = document.getElementById('nb');
+    if ((ai && ai.classList.contains('open')) || (nb && nb.classList.contains('open'))) return;
     var el = document.getElementById(e.key === 'ArrowLeft' ? 'fprev' : e.key === 'ArrowRight' ? 'fnext' : '');
     if (el && !el.hidden) location.href = el.href;
   });
@@ -206,11 +222,49 @@ function wrapTables() {
     tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
   });
 }
+function buildRelatedHabits() {
+  if (list !== ORGANS || i < 0) return;
+  var groups = [
+    ['伤害它的习惯', function (h) { return !h.kind; }, 'var(--bad)', 'var(--bad-soft)'],
+    ['保护它的好习惯', function (h) { return h.kind === 'good'; }, 'var(--good)', 'var(--good-soft)'],
+    ['相关体态', function (h) { return h.kind === 'posture'; }, 'var(--pos)', 'var(--pos-soft)'],
+    ['相关成长与心理', function (h) { return h.kind === 'growth'; }, 'var(--gro)', 'var(--gro-soft)']
+  ];
+  var hits = (window.HABITS || []).filter(function (h) { return (h.organs || []).indexOf(o.id) >= 0; });
+  if (!hits.length) return;
+  var html = '<h2>相关习惯与专题</h2>';
+  groups.forEach(function (g) {
+    var xs = hits.filter(g[1]); if (!xs.length) return;
+    html += '<div class="rel-group"><b>' + g[0] + '</b><div class="rel-pills">' + xs.map(function (h) {
+      return '<a class="rel-pill" style="--rc:' + g[2] + ';--rc-bg:' + g[3] + '" href="' + abs('viewer.html?p=' + encodeURIComponent(h.path)) + '">' + h.name + '</a>';
+    }).join('') + '</div></div>';
+  });
+  var sec = document.createElement('section'); sec.className = 'rel-habits'; sec.innerHTML = html;
+  var anchor = Array.prototype.find.call(c.querySelectorAll('h2'), function (h) { return /参考资料|更新记录/.test(h.textContent); });
+  if (anchor) c.insertBefore(sec, anchor); else c.appendChild(sec);
+}
+function buildToc() {
+  var h2s = Array.prototype.slice.call(c.querySelectorAll('h2'));
+  if (h2s.length < 3) return;
+  var nav = document.createElement('nav'); nav.className = 'art-toc'; nav.setAttribute('aria-label', '本文目录');
+  nav.innerHTML = '<div class="art-toc-t">本文目录</div><div class="art-toc-list">' + h2s.map(function (h, idx) {
+    var id = 'sec-' + idx; h.id = id;
+    return '<button type="button" data-sec="' + id + '">' + h.textContent.replace(/\[\d+\]/g, '').trim() + '</button>';
+  }).join('') + '</div>';
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-sec]'); if (!b) return;
+    var target = document.getElementById(b.dataset.sec);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var qbar = c.querySelector('.qbar'), bq = c.querySelector('blockquote'), h1 = c.querySelector('h1');
+  var after = bq || qbar || h1;
+  if (after) after.parentNode.insertBefore(nav, after.nextSibling); else c.insertBefore(nav, c.firstChild);
+}
 if (!/^(organs|habits)\/[\w\-\/]+\.md$/.test(p) || p.indexOf('..') >= 0) { c.textContent = '无效的页面路径'; }
 else {
   var base = document.createElement('base'); base.href = abs(p.replace(/[^\/]+$/, '')); document.head.appendChild(base);
   fetch(abs(p)).then(function (r) { if (!r.ok) throw 0; return r.text(); })
-    .then(function (t) { c.innerHTML = marked.parse(t); wrapTables(); fixLinks(); questBar(); document.title = ((c.querySelector('h1') || {}).textContent || '') + ' · Body-Nature'; })
+    .then(function (t) { c.innerHTML = marked.parse(t); wrapTables(); fixLinks(); questBar(); buildRelatedHabits(); buildToc(); document.title = ((c.querySelector('h1') || {}).textContent || '') + ' · Body-Nature'; })
     .catch(function () { c.textContent = '读取失败：' + p + '（本地请用 python3 -m http.server 打开）'; });
 }
 // ---- 侧边目录 ----
