@@ -57,8 +57,10 @@ export async function mount(el, opts = {}) {
   const rim = new THREE.DirectionalLight(0xffffff, 1.0); rim.position.set(-3, 2, -2); scene.add(rim);
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const cache = {};
   const state = { sex: opts.sex || 'male', layers: { skin: true, muscles: false, skeleton: false, organs: false, vessels: false, nerves: false }, root: null, meshes: [], markers: [], byOrgan: {} };
   const markerGeo = new THREE.SphereGeometry(0.012, 20, 14);
+  let focusAnim = null;
 
   function box(names) {
     const b = new THREE.Box3();
@@ -72,11 +74,22 @@ export async function mount(el, opts = {}) {
   }
 
   async function load(sex) {
+    focusAnim = null;
     if (state.root) { scene.remove(state.root); }
+    state.sex = sex;
+    if (cache[sex]) {
+      const c = cache[sex];
+      state.root = c.root; state.meshes = c.meshes; state.markers = c.markers; state.byOrgan = c.byOrgan;
+      scene.add(state.root);
+      applyLayers();
+      opts.onStatus && opts.onStatus('');
+      opts.onLoaded && opts.onLoaded(sex);
+      return;
+    }
     state.meshes = []; state.markers = []; state.byOrgan = {};
     opts.onStatus && opts.onStatus('正在加载 3D 模型…');
     const g = await loader.loadAsync(new URL('../models/anatomy-' + sex + '.glb', import.meta.url).href);
-    state.root = g.scene; state.sex = sex;
+    state.root = g.scene;
     state.root.traverse(o => {
       if (!o.isMesh) return;
       const group = o.parent && o.parent.name || '';
@@ -103,6 +116,7 @@ export async function mount(el, opts = {}) {
     addMarker('gums', new THREE.Vector3(c.x + 0.02, te.max.y - 0.012, te.max.z + 0.004), 'organs');
     addMarker('thyroid', new THREE.Vector3(c.x, sk.min.y - 0.11, (ey.min.z + ey.max.z) / 2 + 0.0), 'organs');
     [hl, hr].forEach(h => addMarker('nails', new THREE.Vector3((h.min.x + h.max.x) / 2, h.min.y + 0.01, h.max.z + 0.005), 'skin'));
+    cache[sex] = { root: state.root, meshes: state.meshes, markers: state.markers, byOrgan: state.byOrgan };
     scene.add(state.root);
     applyLayers();
     opts.onStatus && opts.onStatus('');
@@ -165,7 +179,7 @@ export async function mount(el, opts = {}) {
       if (o.userData.marker) o.scale.setScalar(on ? 1.7 : 1);
     });
   }
-  renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; controls.autoRotate = false; });
+  renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; controls.autoRotate = false; focusAnim = null; });
   renderer.domElement.addEventListener('pointermove', e => {
     const id = pick(e);
     if (id !== hovered) { if (hovered) highlight(hovered, false); hovered = id; if (id) highlight(id, true); }
@@ -184,7 +198,16 @@ export async function mount(el, opts = {}) {
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(el); resize();
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  renderer.setAnimationLoop(() => {
+    if (focusAnim) {
+      controls.target.lerp(focusAnim.target, 0.14);
+      camera.position.lerp(focusAnim.camPos, 0.14);
+      if (controls.target.distanceTo(focusAnim.target) < 0.002 && camera.position.distanceTo(focusAnim.camPos) < 0.004) {
+        controls.target.copy(focusAnim.target); camera.position.copy(focusAnim.camPos); focusAnim = null;
+      }
+    }
+    controls.update(); renderer.render(scene, camera);
+  });
 
   await load(state.sex);
   return {
@@ -195,9 +218,13 @@ export async function mount(el, opts = {}) {
     focus: id => {
       const b = new THREE.Box3(); (state.byOrgan[id] || []).forEach(o => b.expandByObject(o));
       if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3());
-      controls.target.copy(c); controls.autoRotate = false;
+      const dir = camera.position.clone().sub(controls.target);
+      const dist = Math.min(Math.max(dir.length(), 0.9), 1.8);
+      if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
+      const camPos = c.clone().add(dir.normalize().multiplyScalar(dist));
+      focusAnim = { target: c, camPos }; controls.autoRotate = false;
     },
-    reset: () => { controls.target.set(0, 0.88, 0); camera.position.set(0, 0.92, 3.6); controls.autoRotate = true; },
+    reset: () => { focusAnim = null; controls.target.set(0, 0.88, 0); camera.position.set(0, 0.92, 3.6); controls.autoRotate = true; },
     get sex() { return state.sex; }
   };
 }
