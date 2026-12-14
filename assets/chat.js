@@ -17,91 +17,10 @@
   function viewUrl(p) { return abs('viewer.html?p=' + encodeURIComponent(p)); }
   function need(src, test) { return test() ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = abs(src); s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 
-  // ---------- 检索 ----------
-  var IDX = null, idxP = null;
-  function docs() {
-    var out = [];
-    (window.ORGANS || []).forEach(function (o) { out.push({ id: o.id, title: o.name, en: o.en, path: o.path }); });
-    (window.HABITS || []).forEach(function (h) { out.push({ id: h.id, title: h.name, en: h.en, path: h.path }); });
-    return out;
-  }
-  function clean(md) {
-    return md.replace(/<figure[\s\S]*?<\/figure>/g, ' ').replace(/<details>[\s\S]*?<\/details>/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, ' ').replace(/^\*图[：:].*$/gm, '').replace(/^\*照片[：:].*$/gm, '')
-      .replace(/\[\d+\]/g, '').replace(/[*_`>|]/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
-  }
-  function toks(s) {
-    s = s.toLowerCase(); var t = [], m, re = /[a-z0-9]+|[一-鿿]+/g;
-    while ((m = re.exec(s))) {
-      var w = m[0];
-      if (/^[a-z0-9]/.test(w)) { if (w.length > 1) t.push(w); continue; }
-      for (var i = 0; i < w.length; i++) { t.push(w[i]); if (i + 1 < w.length) t.push(w.substr(i, 2)); }
-    }
-    return t;
-  }
-  var STOP = {}; '的 了 和 是 在 有 也 就 都 而 及 与 或 一 个 这 那 吗 呢 啊 吧 我 你 他 她 它 们 怎 么 什 么 如 何 为 什 要 会 能 可 以 该 不 没'.split(' ').forEach(function (w) { STOP[w] = 1; });
-  function buildIndex(onProgress) {
-    if (idxP) return idxP;
-    var list = docs(), chunks = [], done = 0;
-    idxP = Promise.all(list.map(function (d) {
-      return fetch(abs(d.path)).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }).then(function (md) {
-        done++; if (onProgress) onProgress(done, list.length);
-        if (!md) return;
-        var parts = md.split(/\n(?=## )/);
-        parts.forEach(function (part, pi) {
-          var sec = pi === 0 ? '概述' : part.match(/^## (.*)/)[1].replace(/\[\d+\]/g, '').trim();
-          if (/^(参考资料|更新记录)$/.test(sec)) return;
-          var body = clean(pi === 0 ? part.replace(/^# .*$/m, '') : part.replace(/^## .*$/m, ''));
-          if (body.length < 20) return;
-          // 长段落再切小，每段约 500 字，带一点重叠
-          for (var i = 0; i < body.length; i += 450) {
-            var text = body.slice(i, i + 520);
-            chunks.push({ doc: d, sec: sec, text: text });
-          }
-        });
-      });
-    })).then(function () {
-      var df = {}, N = chunks.length, total = 0;
-      chunks.forEach(function (c) {
-        var tf = {}, ts = toks(c.doc.title + ' ' + c.doc.title + ' ' + c.doc.en + ' ' + c.sec + ' ' + c.text);
-        ts.forEach(function (t) { if (!STOP[t]) tf[t] = (tf[t] || 0) + 1; });
-        c.tf = tf; c.len = ts.length; total += ts.length;
-        Object.keys(tf).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
-      });
-      IDX = { chunks: chunks, df: df, N: N, avg: total / Math.max(1, N) };
-      return IDX;
-    });
-    return idxP;
-  }
-  function expand(q) {
-    // 用 search.js 里的俗称/同义词：命中某个词，就把那篇文章的正式名称加进查询
-    var extra = [], A = window.ALIASES || {}, byId = {};
-    docs().forEach(function (d) { byId[d.id] = d; });
-    Object.keys(A).forEach(function (id) {
-      A[id].split(/\s+/).forEach(function (w) { if (w.length >= 2 && /[一-鿿]/.test(w) && q.indexOf(w) >= 0 && byId[id]) extra.push(byId[id].title); });
-    });
-    docs().forEach(function (d) { if (q.indexOf(d.title) >= 0) extra.push(d.title); });
-    return q + ' ' + extra.join(' ');
-  }
-  function retrieve(q, k) {
-    var qt = toks(expand(q)).filter(function (t) { return !STOP[t]; }), I = IDX, k1 = 1.2, b = 0.75;
-    var scored = I.chunks.map(function (c) {
-      var s = 0;
-      qt.forEach(function (t) {
-        var f = c.tf[t]; if (!f) return;
-        var idf = Math.log(1 + (I.N - I.df[t] + 0.5) / (I.df[t] + 0.5));
-        s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * c.len / I.avg)) * (t.length > 1 ? 1.6 : 1);
-      });
-      if (useCur() && c.doc.path === curPage) s *= 1.35;
-      return { c: c, s: s };
-    }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
-    // 同一篇文章最多取 2 段，让来源更多样
-    var per = {}, out = [];
-    for (var i = 0; i < scored.length && out.length < k; i++) {
-      var p = scored[i].c.doc.path; if ((per[p] = (per[p] || 0) + 1) > 2) continue; out.push(scored[i].c);
-    }
-    return out;
-  }
+  // ---------- 检索（复用 assets/search-index.js） ----------
+  function docs() { return window.BNSearch ? window.BNSearch.docs() : []; }
+  function buildIndex(onProgress) { return window.BNSearch ? window.BNSearch.buildIndex(onProgress) : Promise.resolve(null); }
+  function retrieve(q, k) { return window.BNSearch ? window.BNSearch.retrieve(q, k, curPage, useCur()) : []; }
 
   // ---------- 模型接口 ----------
   function sysPrompt() {
@@ -245,7 +164,6 @@
     if (m.stat && m.content) html += '<div class="ai-stat">' + esc(m.stat) + '</div>';
     if (m.error) html += '<div class="ai-err" ' + (body ? 'style="margin-top:8px"' : '') + '>' + m.error + '</div>';
     if (m.sources && m.sources.length && m.content) {
-      var seen = {};
       html += '<div class="ai-src">' + m.sources.map(function (s, i) {
         return '<a href="' + viewUrl(s.path) + '" title="' + esc(s.sec) + '"><b>' + (i + 1) + '</b>' + esc(s.title) + ' · ' + esc(s.sec) + '</a>';
       }).join('') + '</div>';
@@ -300,7 +218,7 @@
       '<label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="s-think" style="width:auto"' + (set.think ? ' checked' : '') + '>让模型先“思考”再回答（明显更慢；关闭时会让 Qwen3 等模型跳过思考）</label>' +
       '<div class="btns"><button class="ai-btn primary" id="s-save">保存</button><button class="ai-btn" id="s-test">测试连接</button><button class="ai-btn" id="s-reset">恢复默认</button></div>' +
       '<div class="status" id="s-status"></div>' +
-      '<div class="hint" style="margin-top:16px">知识库索引：<span id="s-idx">' + (IDX ? IDX.chunks.length + ' 段（来自 ' + docs().length + ' 篇文章）' : '尚未建立，首次提问时自动建立') + '</span></div>';
+      '<div class="hint" style="margin-top:16px">知识库索引：<span id="s-idx">' + ((function () { var idx = window.BNSearch && window.BNSearch.getIndex(); return idx ? idx.chunks.length + ' 段（来自 ' + docs().length + ' 篇文章）' : '尚未建立，首次提问或全文搜索时自动建立'; })()) + '</span></div>';
     $('#s-api').value = set.api;
     $('#s-api').onchange = function () { var v = this.value; $('#s-base').value = v === 'ollama' ? 'http://localhost:11434' : 'http://localhost:1234'; };
     function read() { set.api = $('#s-api').value; set.base = $('#s-base').value.trim(); set.model = $('#s-model').value.trim(); set.topk = Math.max(2, Math.min(12, +$('#s-topk').value || 6)); set.temperature = +$('#s-temp').value || 0; set.think = $('#s-think').checked; }

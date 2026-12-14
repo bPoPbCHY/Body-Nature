@@ -60,6 +60,10 @@
  #list a .loc{display:none;border:1px solid var(--line2);background:var(--card);color:var(--muted);width:24px;height:24px;border-radius:999px;font-size:13px;line-height:1;cursor:pointer;padding:0;place-items:center;flex:none;margin-left:4px;transition:color .15s,border-color .15s}
  .stage.m3d~aside #list a:hover .loc,.stage.m3d~aside #list a:focus-within .loc{display:inline-grid}
  #list a .loc:hover{color:var(--accent);border-color:var(--accent)}
+ .ft-list{grid-template-columns:1fr!important}
+ .ft-list a{align-items:flex-start}
+ .ft-snip{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.5;margin-top:3px;white-space:normal}
+ .ft-snip mark{background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 2px}
  .chips{display:flex;flex-wrap:wrap;gap:6px}
  .chips button,.ghost{border:1px solid var(--line2);background:var(--card);color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12px;cursor:pointer;transition:all .2s var(--ease)}
  .chips button:hover,.ghost:hover{color:var(--ink);border-color:var(--ink2)}
@@ -194,6 +198,7 @@
 <script src="organs.js"></script>
 <script src="habits.js"></script>
 <script src="search.js"></script>
+<script src="assets/search-index.js"></script>
 <script src="assets/chat.js"></script>
 <script src="assets/notes.js"></script>
 <script src="assets/body/muscles.js"></script>
@@ -262,11 +267,23 @@ function seg(id, key) {
 seg('view', 'view'); seg('layer', 'layer');
 
 // 右侧列表
+var ftTimer = 0, ftSeq = 0;
+function escHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function markSnippet(snip, q) {
+  var safe = escHtml(snip);
+  var terms = q.trim().split(/\s+/).filter(Boolean);
+  if (terms.length === 1 && terms[0].length >= 2) {
+    var re = new RegExp('(' + terms[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    safe = safe.replace(re, '<mark>$1</mark>');
+  }
+  return safe;
+}
 function list(q) {
-  var html = '';
+  var html = '', shown = {};
   REGIONS_ORDER.forEach(function (rg) {
     var items = ORGANS.filter(function (o) { return o.region === rg && fuzzyMatch(o, q); });
     if (!items.length) return;
+    items.forEach(function (o) { shown[o.path] = 1; });
     html += '<h3>' + rg + '</h3><ul>' + items.map(function (o) {
       return '<li><a href="' + url(o) + '" data-id="' + o.id + '" style="--oc:' + BodyMap.color(o) + '">' + iconSvg(o) + '<span>' + o.name + '<small>' + o.en + '</small></span><button type="button" class="loc" title="在 3D 中聚焦该部位" aria-label="聚焦">⌖</button><em class="tag">' + (o.layer === 'internal' ? '内' : '外') + '</em></a></li>';
     }).join('') + '</ul>';
@@ -274,11 +291,15 @@ function list(q) {
   var hs = q ? HABITS.filter(function (h) { return fuzzyMatch(h, q); }) : [];
   [[undefined, '伤害身体的习惯', '#b4232a'], ['good', '好习惯与好食物', '#2f7d4f'], ['posture', '体态', '#4f5bd5'], ['growth', '成长与心理', '#b7791f']].forEach(function (g) {
     var xs = hs.filter(function (h) { return h.kind === g[0]; });
-    if (xs.length) html += '<h3 style="color:' + g[2] + '">' + g[1] + '</h3><ul>' + xs.map(function (h) {
-      return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '"><svg viewBox="0 0 48 48" style="color:' + g[2] + '">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small></span></a></li>';
-    }).join('') + '</ul>';
+    if (xs.length) {
+      xs.forEach(function (h) { shown[h.path] = 1; });
+      html += '<h3 style="color:' + g[2] + '">' + g[1] + '</h3><ul>' + xs.map(function (h) {
+        return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '"><svg viewBox="0 0 48 48" style="color:' + g[2] + '">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small></span></a></li>';
+      }).join('') + '</ul>';
+    }
   });
-  document.getElementById('list').innerHTML = html || '<p style="color:#888">没有找到，换个说法试试，比如“脖子”“肚子”“熬夜”</p>';
+  var listEl = document.getElementById('list');
+  listEl.innerHTML = html + (q && q.length >= 2 ? '<div id="ft-res"></div>' : (html ? '' : '<p style="color:#888">没有找到，换个说法试试，比如“脖子”“肚子”“熬夜”</p>'));
   document.querySelectorAll('#list a[data-id]').forEach(function (a) {
     var o = byId[a.dataset.id];
     a.onmouseenter = function () {
@@ -289,6 +310,28 @@ function list(q) {
     };
     a.onmouseleave = function () { hot(o.id, false); };
   });
+  clearTimeout(ftTimer);
+  if (!q || q.length < 2 || !window.BNSearch) return;
+  var seq = ++ftSeq, ftBox = document.getElementById('ft-res');
+  if (ftBox && !window.BNSearch.getIndex()) ftBox.innerHTML = '<p style="color:var(--muted);font-size:12px;margin:12px 4px">正在检索正文…</p>';
+  ftTimer = setTimeout(function () {
+    window.BNSearch.searchDocs(q, 12).then(function (hits) {
+      if (seq !== ftSeq) return;
+      var box = document.getElementById('ft-res'); if (!box) return;
+      var extra = hits.filter(function (x) { return !shown[x.doc.path]; }).slice(0, 8);
+      if (extra.length) {
+        var colors = { bad: '#b4232a', good: '#2f7d4f', posture: '#4f5bd5', growth: '#b7791f' };
+        box.innerHTML = '<h3>正文全文匹配</h3><ul class="ft-list">' + extra.map(function (x) {
+          var d = x.doc, c = d.sys ? SYSTEMS[d.sys].color : (colors[d.kind] || 'var(--accent)');
+          return '<li><a href="viewer.html?p=' + encodeURIComponent(d.path) + '"><svg viewBox="0 0 48 48" style="color:' + c + '">' + (ICONS[d.icon] || '') + '</svg><span>' + escHtml(d.title) + '<small>' + escHtml(x.sec) + '</small><span class="ft-snip">' + markSnippet(x.snippet, q) + '</span></span></a></li>';
+        }).join('') + '</ul>';
+      } else if (!html) {
+        box.innerHTML = '<p style="color:#888">没有找到，换个说法试试，比如“脖子”“肚子”“熬夜”</p>';
+      } else {
+        box.innerHTML = '';
+      }
+    });
+  }, window.BNSearch.getIndex() ? 80 : 220);
 }
 document.getElementById('q').oninput = function (e) { list(e.target.value.trim().toLowerCase()); };
 document.getElementById('legend').innerHTML = Object.keys(SYSTEMS).map(function (k) { return '<span><i style="background:' + SYSTEMS[k].color + '"></i>' + SYSTEMS[k].name + '</span>'; }).join('');
