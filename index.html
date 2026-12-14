@@ -54,9 +54,10 @@
  aside a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card2);transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s,background .18s}
  aside a:hover,aside a.hot{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line2);background:var(--card)}
  aside a svg{width:30px;height:30px;flex:none;padding:4px;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent)}
- aside a span{display:flex;flex-direction:column;line-height:1.25;font-size:14px;font-weight:500;min-width:0}
+ aside a span{display:flex;flex-direction:column;line-height:1.25;font-size:14px;font-weight:500;min-width:0;flex:1}
  aside a small{color:var(--muted);font-size:11px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .tag{font-size:10px;padding:2px 7px;border-radius:999px;background:var(--bg2);color:var(--muted);margin-left:auto;font-style:normal;flex:none}
+ .rd{font-size:11px;font-weight:700;color:var(--good);background:var(--good-soft);border-radius:999px;padding:1px 6px;font-style:normal;flex:none}
  #list a .loc{display:none;border:1px solid var(--line2);background:var(--card);color:var(--muted);width:24px;height:24px;border-radius:999px;font-size:13px;line-height:1;cursor:pointer;padding:0;place-items:center;flex:none;margin-left:4px;transition:color .15s,border-color .15s}
  .stage.m3d~aside #list a:hover .loc,.stage.m3d~aside #list a:focus-within .loc{display:inline-grid}
  #list a .loc:hover{color:var(--accent);border-color:var(--accent)}
@@ -266,6 +267,8 @@ function seg(id, key) {
 }
 seg('view', 'view'); seg('layer', 'layer');
 
+var readMap = {}; try { readMap = JSON.parse(localStorage.getItem('bn-read')) || {}; } catch (e) {}
+function readBadge(p) { return readMap[p] ? '<em class="rd" title="已读">✓</em>' : ''; }
 // 右侧列表
 var ftTimer = 0, ftSeq = 0;
 function escHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -285,7 +288,7 @@ function list(q) {
     if (!items.length) return;
     items.forEach(function (o) { shown[o.path] = 1; });
     html += '<h3>' + rg + '</h3><ul>' + items.map(function (o) {
-      return '<li><a href="' + url(o) + '" data-id="' + o.id + '" style="--oc:' + BodyMap.color(o) + '">' + iconSvg(o) + '<span>' + o.name + '<small>' + o.en + '</small></span><button type="button" class="loc" title="在 3D 中聚焦该部位" aria-label="聚焦">⌖</button><em class="tag">' + (o.layer === 'internal' ? '内' : '外') + '</em></a></li>';
+      return '<li><a href="' + url(o) + '" data-id="' + o.id + '" style="--oc:' + BodyMap.color(o) + '">' + iconSvg(o) + '<span>' + o.name + '<small>' + o.en + '</small></span>' + readBadge(o.path) + '<button type="button" class="loc" title="在 3D 中聚焦该部位" aria-label="聚焦">⌖</button><em class="tag">' + (o.layer === 'internal' ? '内' : '外') + '</em></a></li>';
     }).join('') + '</ul>';
   });
   var hs = q ? HABITS.filter(function (h) { return fuzzyMatch(h, q); }) : [];
@@ -294,7 +297,7 @@ function list(q) {
     if (xs.length) {
       xs.forEach(function (h) { shown[h.path] = 1; });
       html += '<h3 style="color:' + g[2] + '">' + g[1] + '</h3><ul>' + xs.map(function (h) {
-        return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '"><svg viewBox="0 0 48 48" style="color:' + g[2] + '">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small></span></a></li>';
+        return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '"><svg viewBox="0 0 48 48" style="color:' + g[2] + '">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small></span>' + readBadge(h.path) + '</a></li>';
       }).join('') + '</ul>';
     }
   });
@@ -335,7 +338,11 @@ function list(q) {
 }
 document.getElementById('q').oninput = function (e) { list(e.target.value.trim().toLowerCase()); };
 document.getElementById('legend').innerHTML = Object.keys(SYSTEMS).map(function (k) { return '<span><i style="background:' + SYSTEMS[k].color + '"></i>' + SYSTEMS[k].name + '</span>'; }).join('');
-document.getElementById('count').textContent = '从头发到脚，每个部位一篇：它在哪、做什么、怎么保护和提升。点击人体或右侧列表开始。';
+(function () {
+  var total = ORGANS.length + HABITS.length;
+  var rc = ORGANS.concat(HABITS).filter(function (x) { return !!readMap[x.path]; }).length;
+  document.getElementById('count').textContent = '从头发到脚，每个部位一篇：它在哪、做什么、怎么保护和提升。点击人体或右侧列表开始。' + (rc > 0 ? ' · 已读 ' + rc + ' / ' + total + ' 篇' : '');
+})();
 (function () {
   var bad = HABITS.filter(function (h) { return !h.kind; }).length, good = HABITS.filter(function (h) { return h.kind === 'good'; }).length, pos = HABITS.filter(function (h) { return h.kind === 'posture'; }).length, gro = HABITS.filter(function (h) { return h.kind === 'growth'; }).length;
   document.getElementById('stats').innerHTML =
@@ -443,7 +450,7 @@ document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = fun
 function habitItems(list, good) {
   return list.map(function (h) {
     return '<li><a href="viewer.html?p=' + encodeURIComponent(h.path) + '" data-h="' + h.id + '"><svg viewBox="0 0 48 48">' + (ICONS[h.icon] || '') + '</svg><span>' + h.name + '<small>' + h.en + '</small><span class="orgs">' +
-      h.organs.map(function (id) { return byId[id] ? byId[id].name : id; }).join(' · ') + '</span></span><em class="n">' + (good ? '益 ' : '') + h.organs.length + ' 个部位</em></a></li>';
+      h.organs.map(function (id) { return byId[id] ? byId[id].name : id; }).join(' · ') + '</span></span>' + readBadge(h.path) + '<em class="n">' + (good ? '益 ' : '') + h.organs.length + ' 个部位</em></a></li>';
   }).join('');
 }
 document.getElementById('hlist').innerHTML = habitItems(HABITS.filter(function (h) { return !h.kind; }), false);
