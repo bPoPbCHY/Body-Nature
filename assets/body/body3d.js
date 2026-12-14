@@ -114,7 +114,7 @@ export async function mount(el, opts = {}) {
     state.meshes.forEach(m => {
       const g = m.userData.group;
       m.visible = !!L[g === 'organs' ? 'organs' : g];
-      if (g === 'skin') m.material.opacity = (L.muscles || L.organs || L.skeleton) ? 0.18 : 1;
+      if (g === 'skin') m.material.opacity = (L.muscles || L.organs || L.skeleton || L.vessels || L.nerves) ? 0.18 : 1;
       if (g === 'skin') m.material.depthWrite = m.material.opacity === 1;
     });
     state.markers.forEach(m => { m.visible = m.userData.layer === 'skin' ? L.skin : L.organs; });
@@ -197,7 +197,7 @@ export async function mount(el, opts = {}) {
       if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3());
       controls.target.copy(c); controls.autoRotate = false;
     },
-    reset: () => { controls.target.set(0, 0.9, 0); camera.position.set(0, 0.92, 3.6); controls.autoRotate = true; },
+    reset: () => { controls.target.set(0, 0.88, 0); camera.position.set(0, 0.92, 3.6); controls.autoRotate = true; },
     get sex() { return state.sex; }
   };
 }

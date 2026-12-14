@@ -66,8 +66,9 @@
  .hint{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
  .m3d .only2d{display:none!important}
  .m2d .only3d{display:none!important}
- .tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--bg2);border:1px solid var(--line);padding:4px;border-radius:14px;position:sticky;top:-16px;z-index:2}
- .tabs button{flex:1;padding:8px 10px;border:0;background:transparent;border-radius:10px;font-size:14px;cursor:pointer;color:var(--muted);font-weight:500;transition:all .2s var(--ease)}
+ .tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--bg2);border:1px solid var(--line);padding:4px;border-radius:14px;position:sticky;top:-16px;z-index:2;overflow-x:auto;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:1 0 auto;white-space:nowrap;padding:7px 8px;border:0;background:transparent;border-radius:10px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:500;transition:all .2s var(--ease)}
  .tabs button:hover{color:var(--ink)}
  .tabs button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.1)}
  .tabs button[data-t="habits"].on{color:var(--bad)}
@@ -161,7 +162,7 @@
  <aside id="aside">
   <div class="tabs" id="tabs"><button data-t="organs" class="on">器官与部位</button><button data-t="growth">★ 朝圣之路</button><button data-t="habits">坏习惯</button><button data-t="goods">好习惯</button><button data-t="posture">体态</button></div>
   <div id="organsPane">
-   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="搜索：脖子、肚子、近视、熬夜、yao…" autocomplete="off"></label>
+   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="搜器官、习惯、症状或拼音（如 脖子、yao）" autocomplete="off" style="font-size:13.5px"></label>
    <div id="list"></div>
   </div>
   <div id="habits">
@@ -333,11 +334,26 @@ document.querySelectorAll('#layers3d button').forEach(function (b) {
   };
 });
 document.getElementById('reset3d').onclick = function () { if (window.V3 && window.V3.reset) window.V3.reset(); };
+function layerForOrgan(o) {
+  if (!o) return null;
+  if (o.id === 'blood-vessels') return 'vessels';
+  if (o.id === 'bones' || o.id === 'spine') return 'skeleton';
+  if (o.layer === 'internal') return 'organs';
+  return null;
+}
+function ensure3dLayers(ids) {
+  var need = {};
+  ids.forEach(function (id) { var k = layerForOrgan(byId[id]); if (k) need[k] = 1; });
+  Object.keys(need).forEach(function (k) {
+    var b = document.querySelector('#layers3d button[data-k="' + k + '"]');
+    if (b && !b.classList.contains('on')) b.click();
+  });
+}
 // 列表悬停时 3D 中同步高亮
 document.getElementById('list').addEventListener('mouseover', function (e) {
   var a = e.target.closest('a[data-id]'); if (!a || !window.V3 || !window.V3.highlight || !stageEl.classList.contains('m3d')) return;
   var o = byId[a.dataset.id];
-  if (o.layer === 'internal') { ['organs'].forEach(function (k) { var b = document.querySelector('#layers3d button[data-k="' + k + '"]'); if (!b.classList.contains('on')) b.click(); }); }
+  ensure3dLayers([o.id]);
   if (/female/.test(o.id) && window.V3.sex !== 'female') document.querySelector('#sex button[data-s="female"]').click();
   if (/^male/.test(o.id) && window.V3.sex !== 'male') document.querySelector('#sex button[data-s="male"]').click();
   window.V3.highlight(o.id, true);
@@ -370,11 +386,7 @@ document.getElementById('stations').innerHTML = HABITS.filter(function (h) { ret
 var habitOn = null;
 function habitHot(h, on) {
   var is3d = stageEl.classList.contains('m3d') && window.V3 && window.V3.highlight;
-  if (on && is3d) {
-    var internal = h.organs.some(function (id) { return byId[id] && byId[id].layer === 'internal'; });
-    var b = document.querySelector('#layers3d button[data-k="organs"]');
-    if (internal && !b.classList.contains('on')) b.click();
-  }
+  if (on && is3d) ensure3dLayers(h.organs);
   if (on && !is3d) {
     var front = h.organs.filter(function (id) { return byId[id] && byId[id].view === 'front'; }).length;
     var v = front * 2 >= h.organs.length ? 'front' : 'back';
